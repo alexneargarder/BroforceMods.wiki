@@ -1,1 +1,1 @@
-placeholder
+If you have questions or need help, you can join the [Free Lives Discord Server](https://discord.gg/freelives) and post your questions in the bf-mods channel.
