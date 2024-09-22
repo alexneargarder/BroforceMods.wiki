@@ -5,6 +5,7 @@
   * This is used for loading and managing the mods. Other Unity mod-loaders such as BepInEx would also probably work, but all Broforce mods have been made with UMM so far, so I wouldn't recommend using anything else. See [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) if you have trouble installing it.
 * [Visual Studio 2022](https://visualstudio.microsoft.com/vs/)
   * Visual Studio 2019 or other IDEs would also work, but this wiki will assume you're using Visual Studio 2022
+* [.NET Framework 3.5 SP1](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks)
 * [dnSpy](https://github.com/dnSpy/dnSpy)
 
 ### Optional Tools
@@ -16,7 +17,7 @@
   * This tool can help with extracting assets such as sprites or sounds from the game.
 
 # Installation
-When installing Visual Studios 2022, be sure to check the ".NET desktop development" option under the "Desktop & Mobile" section. 
+When installing Visual Studios 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.
 
 The other tools should be self-explanatory to install. If you have trouble installing Unity Mod Manager or RuntimeUnityEditor, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
 
