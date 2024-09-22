@@ -82,4 +82,4 @@ static class Player_IsInvulnerable_Patch
 }
 ```
 
-Postfix patches work basically the same as prefix patches except they run after the original method. They cannot be used to control whether the original method is executed, but they can change the return value of the original method with the __result parameter.
+Postfix patches work basically the same as prefix patches except they run after the original method. They cannot be used to control whether the original method is executed or change the parameters of the original method, but they can change the return value of the original method with the __result parameter.
