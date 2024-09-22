@@ -16,3 +16,8 @@
   * This tool can help with extracting assets such as sprites or sounds from the game.
 
 # Installation
+When installing Visual Studios 2022, be sure to check the ".NET desktop development" option under the "Desktop & Mobile" section. 
+
+The other tools should be self-explanatory to install. If you have trouble installing Unity Mod Manager or RuntimeUnityEditor, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
+
+### After installing at least the Required tools, you can move on to [Creating a Unity Mod Manager mod](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
