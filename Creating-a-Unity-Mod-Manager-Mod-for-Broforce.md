@@ -190,3 +190,12 @@ The AssemblyName should match the name of the dll for your mod.
 The EntryMethod should be "the namespace of your mod.the main class of your mod.the function which loads UnityModManager"
 
 After you've copied the dll and created the Info.json file, you can open Broforce and see if your mod loads.
+
+# Automatically Loading Changes to .dll Files
+Copying the dll every time you make changes can be cumbersome, so I would recommend setting up a symbolic link between the .dll in your bin\Debug folder and the dll in your Broforce > mods folder. You can do that in the command prompt with a command like this:
+```
+mklink "C:\Program Files (x86)\Steam\steamapps\common\Broforce\mods\your mod folder\your mod.dll" "path to your project folder\bin\Debug\your mod.dll"
+```
+
+That way you don't have to manually copy the .dll file over every time you make a change. If you use this method you may notice that Windows likes to create these cache files though, which seem to get loaded instead of the actual linked .dll, so these will prevent your changes from showing up. To solve this I like to add a Post-build event command to my Visual Studio Projects that just deletes these caches, so every time I rebuild my project the cache files are erased, and I'm certain that I have the latest version of my mod ready to be loaded. You can find this option by right-clicking on your project in the Solution Explorer, clicking properties, and then going to Build Events. The command should look something like this:
+del "C:\Program Files (x86)\Steam\steamapps\common\Broforce\mods\your mod folder\*.cache"
