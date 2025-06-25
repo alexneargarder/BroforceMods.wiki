@@ -8,16 +8,16 @@
 * [.NET Framework 3.5 SP1](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks)
 * [dnSpy](https://github.com/dnSpy/dnSpy)
 
-### Optional Tools
+### Optional (but recommended) Tools
 * [RuntimeUnityEditor](https://github.com/ManlyMarco/RuntimeUnityEditor)
-  * This is a very useful tool for debugging Unity game objects in game. It is installed the same way [normal mods for Broforce are installed](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
+  * This is a very useful tool for debugging Unity game objects in game. It is installed the same way [normal mods for Broforce are installed](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447). See [this wiki page](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging) to see how to use it in-game.
 * [GitHub](https://github.com/)
   * I would recommend using Git or at least form of source control.
 * [Asset Studio](https://github.com/Perfare/AssetStudio)
   * This tool can help with extracting assets such as sprites or sounds from the game.
 
 # Installation
-When installing Visual Studios 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.
+When installing Visual Studio 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.
 
 The other tools should be self-explanatory to install. If you have trouble installing Unity Mod Manager or RuntimeUnityEditor, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
 
