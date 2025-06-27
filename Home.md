@@ -26,3 +26,5 @@ For reference, when I started making mods, I only had a little bit of experience
 # Other Resources
 * [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
 * [Unity Mod Manager Wiki](https://wiki.nexusmods.com/index.php/Category:Unity_Mod_Manager)
+* [BroMaker Wiki](https://github.com/Gorzontrok/Bro-Maker/wiki)
+  * If you're looking to make a custom bro specifically then you'll want to read this wiki instead.
