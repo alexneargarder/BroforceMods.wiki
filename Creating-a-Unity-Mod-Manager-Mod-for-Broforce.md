@@ -1,5 +1,5 @@
 # Creating a Visual Studios Project
-### If you don't want to bother with all of these steps, you can [download my ExampleMod](https://github.com/alexneargarder/BroforceMods/tree/master/ExampleMod) from my repo and use it as a starting off point
+### If you don't want to bother with all of these steps, you can [download my ExampleMod](https://github.com/alexneargarder/BroforceMods/tree/master/ExampleMod) from my repo and use it as a starting off point. Or you can use my [script I created](https://github.com/alexneargarder/Broforce-Templates)
 
 In Visual Studio 2022, click Create a new project.
 ![](https://github.com/alexneargarder/BroforceMods/blob/master/Wiki%20Screenshots/tutorial1.png)
