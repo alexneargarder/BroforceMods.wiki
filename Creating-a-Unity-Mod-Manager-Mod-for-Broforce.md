@@ -2,13 +2,13 @@
 ### If you don't want to bother with all of these steps, you can [download my ExampleMod](https://github.com/alexneargarder/BroforceMods/tree/master/ExampleMod) from my repo and use it as a starting off point. Or you can use my [script I created](https://github.com/alexneargarder/Broforce-Templates)
 
 In Visual Studio 2022, click Create a new project.
-![](https://github.com/alexneargarder/BroforceMods/blob/master/Wiki%20Screenshots/tutorial1.png)
+![tutorial1](https://github.com/user-attachments/assets/4e050e51-735a-40f5-9570-95105db4c69e)
 
 Choose the Class Library (.NET Framework) template
-![](https://github.com/alexneargarder/BroforceMods/blob/master/Wiki%20Screenshots/tutorial2.png)
+![tutorial2](https://github.com/user-attachments/assets/74f5b21d-072a-4bd0-ba17-1c9d9d24671f)
 
 Name your mod whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks)
-![](https://github.com/alexneargarder/BroforceMods/blob/master/Wiki%20Screenshots/tutorial3.png)
+![tutorial3](https://github.com/user-attachments/assets/892a021d-028a-4a47-bf03-ff5ee4b3f277)
 
 # Adding Required References
 Now you should have your project open in Visual Studios.
