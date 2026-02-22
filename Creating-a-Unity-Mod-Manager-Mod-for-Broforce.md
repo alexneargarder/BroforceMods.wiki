@@ -168,7 +168,7 @@ After you have copied that code, or written your own based off of it, you should
 # Loading Your Mod
 Next you should attempt to load your mod in-game. In order to do this you should go to your Broforce folder which will probably be here: C:\Program Files (x86)\Steam\steamapps\common\Broforce
 
-Go to the mods folder and create a folder for your mod. If you don't see the mods folder, make sure you've installed [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) to Broforce and run the game at least once after installing.
+Go to the mods folder and create a folder for your mod. If you don't see the mods folder, make sure you've installed [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) to Broforce and run the game at least once after installing.
 
 Copy the dll for your compiled mod to this folder. The dll should be located in the project folder for your mod under bin > Debug.
 

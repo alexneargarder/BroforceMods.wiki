@@ -1,7 +1,7 @@
 # Tools
 ### Required Tools
 * [A copy of Broforce](https://store.steampowered.com/app/274190/Broforce/)
-* [Unity Mod Manager](https://www.nexusmods.com/site/mods/21)
+* [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) (install via [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/))
   * This is used for loading and managing the mods. Other Unity mod-loaders such as BepInEx would also probably work, but all Broforce mods have been made with UMM so far, so I wouldn't recommend using anything else. See [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) if you have trouble installing it.
 * [Visual Studio 2022](https://visualstudio.microsoft.com/vs/)
   * Visual Studio 2019 or other IDEs would also work, but this wiki will assume you're using Visual Studio 2022
