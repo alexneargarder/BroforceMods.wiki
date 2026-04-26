@@ -1,23 +1,36 @@
-# Creating a Visual Studios Project
-### If you don't want to bother with all of these steps, you can [download my ExampleMod](https://github.com/alexneargarder/BroforceMods/tree/master/ExampleMod) from my repo and use it as a starting off point. Or you can use my [script I created](https://github.com/alexneargarder/Broforce-Templates)
+This page walks through setting up a mod project by hand. If you'd rather skip the manual setup, [[Using the broforce-tools Script]] creates a working project for you and sets up the build system so you don't have to copy your `.dll` to the mods folder on every build.
+
+# Creating a Visual Studio Project
+### If you don't want to bother with all of these steps, you can [download my ExampleMod](https://github.com/alexneargarder/BroforceMods/tree/master/ExampleMod) from my repo and use it as a starting off point.
 
 In Visual Studio 2022, click Create a new project.
-![tutorial1](https://github.com/user-attachments/assets/4e050e51-735a-40f5-9570-95105db4c69e)
+![tutorial1](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-create-new-project.png)
 
 Choose the Class Library (.NET Framework) template
-![tutorial2](https://github.com/user-attachments/assets/74f5b21d-072a-4bd0-ba17-1c9d9d24671f)
+![tutorial2](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-class-library-template.png)
 
 Name your mod whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](https://dotnet.microsoft.com/en-us/download/visual-studio-sdks)
-![tutorial3](https://github.com/user-attachments/assets/892a021d-028a-4a47-bf03-ff5ee4b3f277)
+![tutorial3](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-framework-version-mod.png)
 
 # Adding Required References
-Now you should have your project open in Visual Studios.
+Now you should have your project open in Visual Studio.
 
-Next you'll need to add the required references needed to compile the mod. To do this, first you should create a folder. It can be anywhere but I would place it in the same directory your Visual Studio Project is in. 
+Next you'll need to add the required references needed to compile the mod. To do this, first you should create a folder. It can be anywhere but I would place it in the same directory your Visual Studio Project is in.
 
-Download the dlls in [this folder on my repo](https://github.com/alexneargarder/BroforceMods/tree/master/libs/Core%20Libs) and place them in that folder.
+Download the DLLs in [this folder on my repo](https://github.com/alexneargarder/BroforceMods/tree/master/libs) and place them in that folder. You'll need these specific files:
 
-Next you'll need to right-click on References, Click Add Reference..., click Browse..., navigate to the folder you created, selected all the dlls, click Add, and then click Ok.
+* `0Harmony.dll`
+* `Assembly-CSharp.dll`
+* `UnityEngine.dll`
+* `UnityEngine.CoreModule.dll`
+* `UnityEngine.IMGUIModule.dll`
+* `UnityEngine.TextRenderingModule.dll`
+* `UnityEngine.UI.dll`
+* `UnityModManager.dll`
+
+The rest of the files in `libs/` (the extra `UnityEngine.*` modules, `Rewired_Core.dll`, `BitCode.dll`, `mcs.dll`, `Newtonsoft.Json.dll`) are for mods that need them. Add `Newtonsoft.Json.dll` if your mod does JSON work or depends on BroMakerLib or RocketLib. Otherwise, ignore them unless you find you need one.
+
+Next you'll need to right-click on References, Click Add Reference..., click Browse..., navigate to the folder you created, select the DLLs listed above, click Add, and then click Ok.
 
 # Creating a Basic Mod
 The code for a basic mod looks like this. You can copy and paste it into your project, but make sure you change the class name to match the name of your class file, or rename the file to match the class name. If you'd like to copy the code without all the comments, you can find the same code [here](https://github.com/alexneargarder/BroforceMods/blob/master/ExampleMod/MainNoComments.cs)
@@ -166,11 +179,11 @@ namespace EXAMPLE_MOD
 After you have copied that code, or written your own based off of it, you should click on Build > Build Solution to compile your project. 
 
 # Loading Your Mod
-Next you should attempt to load your mod in-game. In order to do this you should go to your Broforce folder which will probably be here: C:\Program Files (x86)\Steam\steamapps\common\Broforce
+Next you should attempt to load your mod in-game. Find your [[Broforce mods folder|Finding-the-Mods-Folder]].
 
-Go to the mods folder and create a folder for your mod. If you don't see the mods folder, make sure you've installed [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) to Broforce and run the game at least once after installing.
+Create a folder inside it for your mod. If you don't see a mods folder at all, make sure you've installed [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) to Broforce and run the game at least once after installing.
 
-Copy the dll for your compiled mod to this folder. The dll should be located in the project folder for your mod under bin > Debug.
+Copy the DLL for your compiled mod into the folder you just created. The DLL is in your project's `bin\Debug\` folder after building.
 
 Then create a file called Info.json. The Info.json file tells UnityModManager how to load your mod and other details about it. It should look something like this:
 ```json
@@ -189,13 +202,8 @@ The AssemblyName should match the name of the dll for your mod.
 
 The EntryMethod should be "the namespace of your mod.the main class of your mod.the function which loads UnityModManager"
 
-After you've copied the dll and created the Info.json file, you can open Broforce and see if your mod loads.
+After you've copied the DLL and created the Info.json file, you can open Broforce and see if your mod loads.
 
-# Automatically Loading Changes to .dll Files
-Copying the dll every time you make changes can be cumbersome, so I would recommend setting up a symbolic link between the .dll in your bin\Debug folder and the dll in your Broforce > mods folder. You can do that in the command prompt with a command like this:
-```
-mklink "C:\Program Files (x86)\Steam\steamapps\common\Broforce\mods\your mod folder\your mod.dll" "path to your project folder\bin\Debug\your mod.dll"
-```
+# Automating the Build and Install Step
 
-That way you don't have to manually copy the .dll file over every time you make a change. If you use this method you may notice that Windows likes to create these cache files though, which seem to get loaded instead of the actual linked .dll, so these will prevent your changes from showing up. To solve this I like to add a Post-build event command to my Visual Studio Projects that just deletes these caches, so every time I rebuild my project the cache files are erased, and I'm certain that I have the latest version of my mod ready to be loaded. You can find this option by right-clicking on your project in the Solution Explorer, clicking properties, and then going to Build Events. The command should look something like this:
-del "C:\Program Files (x86)\Steam\steamapps\common\Broforce\mods\your mod folder\*.cache"
+Copying the DLL every time you make a change is tedious. The [[Using the broforce-tools Script]] page covers the `BroforceModBuild.targets` build system, which compiles your project, copies the DLL into the mods folder, and cleans stale cache files every time you build, so you don't have to do it by hand.

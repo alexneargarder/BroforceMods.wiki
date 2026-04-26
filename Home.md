@@ -18,6 +18,9 @@ For reference, when I started making mods, I only had a little bit of experience
   * If you're experienced with programming and modding games, you may want to skip or just skim through this section.
 * [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
   * This section goes over how to set up the mod in Visual Studio 2022, compile it, and load it into the game
+* [Using the broforce-tools Script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
+  * Covers the `bt` CLI for creating new projects and packaging for Thunderstore, plus the `BroforceModBuild.targets` build system.
+* [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
 * [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
   * Harmony is what we use to actually change the game's code.
 * [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
