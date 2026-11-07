@@ -1,0 +1,206 @@
+When a mod isn't working there are two logs you can check, Unity Mod Manager's log and Unity's player log. Most mod problems show up in the UMM log. The player log is for crashes, and for anything the UMM log doesn't explain.
+
+# The UMM log
+
+The UMM log is `Core\Log.txt` in the `UMM` folder of [your r2modman profile](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder).
+
+You can also see the most recent lines in game. Open the UMM window (Ctrl+F10 by default) and go to the **Logs** tab. That tab has **Clear**, **Open Unity log**, and **Open UMM log** buttons as well.
+
+UMM clears `Log.txt` each time the game starts. If you need the log from a run where something went wrong, copy it somewhere before you start the game again.
+
+If you have [`bt`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
+
+While the game is running, UMM adds new lines to the file about twice a second. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
+
+UMM only writes the file once the main menu has loaded. So if the game crashes during startup the file can be missing or empty, and a crash later on can cut off the last lines. Check the player log in either of those cases.
+
+## Reading the UMM log
+
+Lines from UMM itself start with `[Manager]`. Lines from a mod start with that mod's `Id` in brackets. Here's part of the log from starting the game:
+
+```
+[Manager] Loading mods.
+[Swap Bros Mod] Version '2.1.5'. Loading.
+[Swap Bros Mod] Active.
+[Control Enemies Mod] To skip (disabled).
+[Utility Mod] Version '2.4.1'. Loading.
+[Utility Mod] Active.
+[Manager] FINISH. SUCCESSFUL LOADED 11/11 MODS.
+```
+
+The numbers on the last line are how many mods loaded without an error and how many mods UMM found. A mod that's switched off still counts as loaded. If the first number is lower than the second, a mod failed to load, and you'll find its `[Error]` lines above.
+
+These are some of the load errors you can get, for a mod whose `Id` is `My Mod`:
+
+- `[My Mod] [Error] Required mod 'RocketLib' missing.`
+- `[My Mod] [Error] File '...\My Mod.dll' not found.`
+- `[My Mod] [Error] Error trying to call 'My_Mod.Main.Load'.`, the first of the three lines in [Entry method](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#entry-method)
+
+They come from the mod's `Info.json` or its entry method. You can read more about both on the [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference) page.
+
+# The player log
+
+Unity writes the player log. It's located here, depending on your OS and which version of the game you're running:
+
+| Platform | Path |
+| --- | --- |
+| Windows | `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt` |
+| Linux, native version | `~/.config/unity3d/Free Lives/Broforce/Player.log` |
+| Linux, Windows version through Proton | `steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt` in the Steam library Broforce is installed in |
+
+With Proton it's the Windows path, just inside Broforce's Proton prefix. The default Steam library is `~/.local/share/Steam/`.
+
+The **Open Unity log** button in UMM's Logs tab opens this file too. Unity starts it fresh each time the game launches.
+
+The player log has Unity's own messages and errors, anything logged with Unity's `Debug.Log`, and any exception that nothing caught, along with its stack trace. If the game crashes, the crash is at the end of the file. With the native Linux version it also has a copy of each line from the UMM log. If you have [Utility Mod](https://thunderstore.io/c/broforce/p/AlexN/Utility_Mod/) installed, its "Capture Unity Logs" option (off by default) also copies Unity's log messages, warnings and errors into the UMM log.
+
+You'll want to check it when the game crashes or closes, when the UMM log is missing, or when the UMM log doesn't have anything about the problem.
+
+# Logging from your mod
+
+To log from your mod, use the logger on the `ModEntry` that UMM gives your entry method. If you followed [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce), that's kept in `Main.mod`, and there's a `Main.Log` helper on that page too. With `Main.mod` you can log messages, warnings, and errors like this:
+
+```csharp
+Main.mod.Logger.Log("Spawned the bro");
+Main.mod.Logger.Warning("No enemies left to target");
+Main.mod.Logger.Error("Couldn't load the sprite");
+```
+
+Those show up in the UMM log like this, for a mod whose `Id` is `My Mod`:
+
+```
+[My Mod] Spawned the bro
+[My Mod] [Warning] No enemies left to target
+[My Mod] [Error] Couldn't load the sprite
+```
+
+Unity's `Debug.Log` only goes to the player log, not the UMM log, so use your mod's logger instead.
+
+If you're making a custom bro, BroMaker has its own `BMLogger`, which is covered on the [Bro-Maker wiki's Debugging page](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging).
+
+## Getting the stack trace into the UMM log
+
+`Logger.LogException(ex)` only writes the exception's type and message to the UMM log, without the stack trace:
+
+```
+[My Mod] [Exception] NullReferenceException - Object reference not set to an instance of an object
+```
+
+If an exception is thrown inside one of your UMM callbacks, like `OnUpdate` or `OnGUI`, UMM catches it and writes one line with the name of the callback. That doesn't have the stack trace either:
+
+```
+[My Mod] [Exception] OnUpdate: NullReferenceException - Object reference not set to an instance of an object
+```
+
+UMM doesn't catch exceptions thrown inside Harmony patches, so they go to the player log with their stack trace instead of the UMM log. And if your entry method throws, the UMM log shows the `Error trying to call` line from above and your mod doesn't load.
+
+To get the whole stack trace into the UMM log, catch the exception yourself and log `ex.ToString()`:
+
+```csharp
+static void OnUpdate(UnityModManager.ModEntry modEntry, float dt)
+{
+    try
+    {
+        CheckWallBehind(0, 5);
+    }
+    catch (Exception ex)
+    {
+        Main.mod.Logger.Log("Error in OnUpdate: " + ex.ToString());
+    }
+}
+```
+
+You can do the same thing in a patch method or in your entry method.
+
+# Reading a stack trace
+
+A catch like that one logged this when it caught an exception in the game:
+
+```
+[Example Mod] Error in OnUpdate: System.IndexOutOfRangeException: Array index is out of range.
+  at Map.IsBlockInvulnerable (Int32 collumn, Int32 row) [0x00000] in <filename unknown>:0 
+  at ExampleMod.Main.CheckWallBehind (Int32 collumn, Int32 row) [0x00000] in <filename unknown>:0 
+  at ExampleMod.Main.OnUpdate (UnityModManagerNet.ModEntry modEntry, Single dt) [0x00000] in <filename unknown>:0 
+```
+
+The first line after your message is the exception's type and message. A `NullReferenceException` means something you used was null, and an `IndexOutOfRangeException` means an array index was outside of the array.
+
+Each `at` line is a method. The top one is where the exception was thrown, and each line was called by the line under it. The trace stops at the method that caught the exception, which is `OnUpdate` here.
+
+The game's classes don't have a namespace, like `Map.IsBlockInvulnerable`. Your classes will have your mod's namespace, like `ExampleMod.Main`.
+
+In this trace the exception is thrown inside the game's `Map.IsBlockInvulnerable`, but the bug is in the first line from the mod, `CheckWallBehind`, which passed it a column outside the map. You can look up the game's method in the [decompiled code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) to see what it expects.
+
+Parameter types use their .NET names, so `Int32` is `int` and `Single` is `float`.
+
+There aren't any line numbers. Each line ends with `[0x00000] in <filename unknown>:0`, so the method name is all you have to go by. If it's a long method, you can add some log lines to it to narrow down where it's failing.
+
+When a stack trace in the player log goes through a game method you've patched, the patched method shows up as a `(wrapper dynamic-method)` line. For example, with a patch on `Player.GetInput` you'd see this:
+
+```
+at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Player.GetInput_Patch2 (...)
+```
+
+Your patch method is the line above it.
+
+# Finding the mod causing the problem
+
+If the game breaks with several mods installed and it's not clear which one is doing it, you can narrow it down in r2modman.
+
+In r2modman's Installed list, switch off about half of your mods, then start the game and check if the problem is still there. Keep halving whichever group has the problem until you're down to one mod. UMM itself can't be switched off.
+
+If you switch off a library like RocketLib or BroMaker, r2modman will offer to switch off the mods that depend on it as well. Pick **Disable all (recommended)**.
+
+r2modman switches a mod off by renaming its files with `.old` on the end, so UMM doesn't find its `Info.json`. UMM also has its own on/off switch for each mod in the **Mods** tab of the UMM window, so check that tab too. [UMM window](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#umm-window) covers how it and r2modman's switch relate.
+
+Mods you built and installed yourself aren't r2modman packages, so they won't show up in its list. You can switch those off in UMM's Mods tab, which applies the next time you launch the game, or move their folder out of `Mods`.
+
+If the problem is two mods patching the same game method, [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony) has a section on that.
+
+Once you know which mod it is, check its Thunderstore page for who made it or a link to report the problem.
+
+# Asking for help
+
+You can ask for help in the `bf-mods` channel on the [Free Lives Discord](https://discord.gg/freelives). It helps to send:
+
+- The UMM log (`Log.txt`) from the run that had the problem. It gets cleared when the game starts, so copy it before you start the game again.
+- The player log as well if the game crashed or closed, or if the UMM log doesn't show anything.
+- Your mod list. In r2modman, click **Export profile** and then **Export to code**, which gives you a code someone else can import to get the same mods.
+- What you did and what happened.
+- If it's your own mod, the code for the method the stack trace points to.
+
+# Runtime Unity Editor
+
+If you want to look at or change the game's objects while it's running, without adding a bunch of log lines, you can use Runtime Unity Editor. You can install the Runtime Unity Editor package from [Thunderstore](https://thunderstore.io/c/broforce/p/AlexN/Runtime_Unity_Editor/) through r2modman like any other mod.
+
+It opens with F12 by default. I'd recommend changing that to F11, because F12 is also Steam's default screenshot key. You can change it in Runtime Unity Editor's options in the UMM window, under the "Open/close runtime editor" setting.
+
+The first time you open it there are several windows. You can close most of them, but keep the object browser on the right.
+
+![Runtime Unity Editor the first time it's opened](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-initial-window.png)
+
+## Object browser
+
+The object browser lists the GameObjects in the scene and their components. With **Mouse inspect** turned on in the bar at the bottom, you can middle-click something in the game to select it in the object browser. Middle-clicking again cycles through the other objects under the cursor. Here a bro is selected:
+
+![The object browser with a bro selected and its components listed](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-object-browser.png)
+
+The components listed (`Transform`, `MeshFilter`, `MeshRenderer`, `SpriteSM`, `Rambro`) are the ones on the bro's GameObject. The one named after the bro's class has the bro's logic. That's `Rambro` here, or your class name if it's a custom bro.
+
+## Inspector
+
+Click on a component to open it in the inspector. It shows the component's fields and methods, and you can change the fields and call the methods while the game is running.
+
+![The inspector showing the Rambro component](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-component-inspector.png)
+
+For example, if you want to try a different fire rate without restarting the game, you can type the field name into the filter at the top, or just scroll to it, and set a new value.
+
+![The inspector filtered down to one field with a new value set](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-inspector-filter.png)
+
+## Time controls
+
+The bar at the bottom also has time controls. `>` resumes the game, `||` pauses it, and the number is the game speed, so 0.5 is half speed and 2 is double speed.
+
+![The time controls in the bar at the bottom](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-time-controls.png)
+
+Slowing the game down is useful for watching fast projectiles, or for checking that each frame of an animation is playing. You can also pause the game and middle-click a projectile to select it, then change its values and resume to see what that does.

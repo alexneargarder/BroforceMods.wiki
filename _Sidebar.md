@@ -1,8 +1,21 @@
-* ### [Home](https://github.com/alexneargarder/BroforceMods/wiki/home)
-* ### [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
-* ### [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
-* ### [Using the broforce-tools Script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
-* ### [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
-* ### [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
-* ### [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
-* ### [Questions](https://github.com/alexneargarder/BroforceMods/wiki/Questions)
+### [Home](https://github.com/alexneargarder/BroforceMods/wiki/Home)
+
+### Getting started
+* [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
+* [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
+* [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
+* [The `bt` command](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
+* [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
+
+### The game's code
+* [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
+* [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
+
+### Testing
+* [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs)
+
+### Reference
+* [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference)
+* [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki)
+* [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
+* [Thunderstore Broforce community](https://thunderstore.io/c/broforce/)
