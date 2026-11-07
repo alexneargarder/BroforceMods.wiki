@@ -8,7 +8,7 @@ You can also see the most recent lines in game. Open the UMM window (Ctrl+F10 by
 
 UMM clears `Log.txt` each time the game starts. If you need the log from a run where something went wrong, copy it somewhere before you start the game again.
 
-If you have [`bt`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
+If you have [`bt`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-log) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
 
 While the game is running, UMM adds new lines to the file about twice a second. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
 

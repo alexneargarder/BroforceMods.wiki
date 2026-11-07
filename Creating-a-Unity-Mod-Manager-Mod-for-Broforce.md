@@ -206,4 +206,4 @@ After you've copied the DLL and created the Info.json file, you can open Broforc
 
 # Automating the Build and Install Step
 
-Copying the DLL every time you make a change is tedious. The [[Using the broforce-tools Script]] page covers the `BroforceModBuild.targets` build system, which compiles your project, copies the DLL into the mods folder, and cleans stale cache files every time you build, so you don't have to do it by hand.
+Copying the DLL every time you make a change is tedious. [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) page covers the `BroforceModBuild.targets` build system, which compiles your project, copies the DLL into the mods folder, and removes the files an earlier build installed that your project no longer has, plus any `.cache` files in the mod's folder, every time you build, so you don't have to do it by hand.

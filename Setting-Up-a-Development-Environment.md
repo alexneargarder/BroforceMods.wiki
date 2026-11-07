@@ -16,7 +16,7 @@
 * [Asset Studio](https://github.com/Perfare/AssetStudio)
   * This tool can help with extracting assets such as sprites or sounds from the game.
 * [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
-  * Provides the `bt` CLI for creating new mod projects and packaging for Thunderstore, plus the `BroforceModBuild.targets` build system that compiles your mod and installs it to the game on every build. See [[Using the broforce-tools Script]] for setup and usage.
+  * Provides the `bt` CLI for creating new mod projects and packaging for Thunderstore, plus the `BroforceModBuild.targets` build system that compiles your mod and installs it to the game on every build. See [[Using the broforce-tools Script]] for setup and usage, and [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) for how a build works.
 
 # Installation
 When installing Visual Studio 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.

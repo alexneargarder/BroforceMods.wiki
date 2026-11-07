@@ -5,6 +5,7 @@
 * [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment)
 * [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
 * [The `bt` command](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
+* [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System)
 * [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
 
 ### The game's code

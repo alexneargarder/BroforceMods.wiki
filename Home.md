@@ -22,7 +22,9 @@ For reference, when I started making mods, I only had a little bit of experience
   * If you're experienced with programming and modding games, you may want to skip or just skim through this page.
 * [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)
 * [The `bt` command](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script)
-  * Covers the `bt` CLI for creating new projects and packaging for Thunderstore, plus the `BroforceModBuild.targets` build system.
+  * Covers the `bt` CLI, which sets up your repo, creates new projects and packages them for Thunderstore. It can also install mods from Thunderstore and show the UMM log.
+* [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System)
+  * How `BroforceModBuild.targets` builds your mod and installs it into the game, and how to build on Windows and Linux.
 * [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
 
 ## The game's code
