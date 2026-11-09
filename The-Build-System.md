@@ -2,7 +2,7 @@ Every C# mod and bro project that [bt create](https://github.com/alexneargarder/
 
 # Overview
 
-When you [build a project](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro. It can also [start the game](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#build-options) once it's installed.
+When you [build a project](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro. It can also [start the game](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#build-options) once it's installed, with your r2modman profile's mods if you use r2modman.
 
 The one file you set up is [LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops), which tells the build where your game is. [bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it for you.
 
@@ -17,17 +17,21 @@ When you build a project, these steps run in order:
 3. The DLL is copied into the project's `_ModContent` folder.
 4. Everything in `_ModContent` is installed into the game. A project whose `_ModContent` has an `Info.json` is a mod and goes in `<BroforcePath>/Mods/<Name>/`. One with a `.mod.json` is a bro and goes in `<BroforcePath>/BroMaker_Storage/<Name>/`.
 5. On Linux, the build closes Broforce if it's running.
-6. If you've turned on `LaunchBroforceOnBuild`, the build starts Broforce through Steam.
+6. If you've turned on `LaunchBroforceOnBuild`, the build starts Broforce through Steam. If `BroforcePath` is in an r2modman profile, the game starts with that profile's mods, the same as it does from r2modman's Start modded button.
 
 `<Name>` is the project name, unless the `.csproj` sets `InstallFolderName`. `BroforcePath` is the folder your mods install into, which you set in [LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops). A `_ModContent` folder with neither file fails the build with "Could not determine project type". The build looks for the folder named `_ModContent`. If your project's metadata folder has another name, such as `_Mod`, set `<ModContentFolder>` to it in the `.csproj`. bt itself works with any name, since it finds the folder by looking for `Info.json` or a `.mod.json`.
 
 Closing the game is on by default (`CloseBroforceOnBuild`), since a running game keeps using the old DLL. If you turn it off and Broforce is running, the build tells you the game still has the previous build until you restart it. The build looks for `Broforce_beta.exe` on Windows, and on Linux for the native game or `Broforce_beta.exe` running under Proton. When the build runs inside a Claude Code session (the `CLAUDECODE` environment variable is set), it never closes or launches the game, and `make LAUNCH=yes` doesn't change that.
 
+To start the game with an r2modman profile's mods, the build first copies the profile's loader files into the game folder. That's everything in the profile folder except `mods.yml`, `UMM` and `_state`. Then it launches the game through Steam with the arguments that make it load the profile's Unity Mod Manager, and adds your `LaunchArgs` after them. Under Proton it also sets the `winhttp` DLL override in the game's Proton prefix. Any other `BroforcePath` gets a plain Steam launch with `LaunchArgs` as the game's arguments.
+
+On Linux the build goes by Broforce's Steam launch options when it launches a profile, like r2modman does. If they run the Flatpak r2modman's `web_start_wrapper.sh`, the build writes its arguments to the `wrapper_args.txt` next to that wrapper, which is where the wrapper reads them from, and then starts the game through Steam. If they run r2modman's `linux_wrapper.sh`, the build passes the arguments on Steam's command line. Under Proton the game still launches with neither of them. The native game needs one of them to load the profile's mods, so without one the build warns `BRO0016` and doesn't launch anything. To fix that, set Broforce's launch options in Steam to the line r2modman's Linux setup page gives, which the warning also names. That's `"<folder>/linux_wrapper.sh" %command%`, with `<folder>` the full path of the folder your `profiles` folder is in, which is `~/.config/r2modmanPlus-local/Broforce` by default. The Flatpak r2modman's line runs its `web_start_wrapper.sh` instead.
+
 When the build installs over an earlier build, it removes the files the earlier build installed that aren't in `_ModContent` any more. Files it didn't install, like a settings file your mod saves in its folder, are left alone. On Linux the folder it replaces is moved to `~/.local/share/broforce-install-backup/`, which keeps the latest one for each folder.
 
 The same mod or bro can also be installed in another folder. For a mod that means another folder in `Mods` with the same `Id` in its `Info.json`. UMM only loads the first of those it reads and skips the other with `Id '<Id>' already uses another mod.` in the log, so the game might be running the Thunderstore copy instead of your build. For a bro it means another folder in `BroMaker_Storage` with the same `.mod.json` file name, and BroMaker loads both of them. The build removes that folder when the build system installed it. Otherwise it leaves it and warns `BRO0014`. You'll see that warning if the Thunderstore release of your mod is also installed through r2modman. Uninstall it in r2modman while you work on the mod.
 
-When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first.
+When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first. If the build installs your project but can't launch a profile, it warns `BRO0016` and the build still succeeds. You get that when it can't find or start Steam, can't find the game folder, or can't copy the profile's files into the game folder, which can happen while Broforce is running. On Linux it also warns when the profile doesn't have Unity Mod Manager installed, or when the native game's Steam launch options don't run one of r2modman's wrappers or the build can't read them. You get it too when the wrapper is from a different r2modman install than your profile, because the wrapper would run that install's profile with the same name. The build checks that for `linux_wrapper.sh`, and for `web_start_wrapper.sh` with the native game. A space in the profile's path only gets the warning when the build passes the arguments on Steam's command line, which it does with `linux_wrapper.sh` or under Proton with no wrapper. Steam splits those arguments at spaces. The message says what to fix, which is usually setting `SteamPath`, `BroforceGamePath` or Broforce's launch options in Steam.
 
 To build without installing, closing or launching anything, pass `-p:SkipInstall=true` to `msbuild`, or use `INSTALL=no` with the [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper).
 
@@ -35,7 +39,7 @@ To build without installing, closing or launching anything, pass `-p:SkipInstall
 
 `LocalBroforcePath.props` is at the root of your repo and tells the build where your game is. It's different on every machine, so `.gitignore` leaves it out of git.
 
-[bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. The build options in it show their default values, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
+[bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. Every build option is in it with its default value, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
 
 ## BroforcePath
 
@@ -45,6 +49,8 @@ To build without installing, closing or launching anything, pass `-p:SkipInstall
 * **Linux:** `$(HOME)/.config/r2modmanPlus-local/Broforce/profiles/Default/UMM`
 
 For another profile, replace `Default` with its name. [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder) shows how to get to it from r2modman.
+
+When `BroforcePath` is a profile's `UMM` folder, [launching from the build](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does) starts the game with that profile's mods. The build treats `BroforcePath` as a profile when the folder above it has a `mods.yml` in it.
 
 If you installed Unity Mod Manager into the game without r2modman, use the game's Steam install folder, such as `C:/Program Files (x86)/Steam/steamapps/common/Broforce`. That's also what the build uses when nothing sets `BroforcePath`, or `$(HOME)/.steam/steam/steamapps/common/Broforce` on Linux. Forward slashes work on Windows too.
 
@@ -78,8 +84,10 @@ These go in `LocalBroforcePath.props` or `BroforceGlobal.props` as well:
 | Property | Default | What it does |
 | --- | --- | --- |
 | `CloseBroforceOnBuild` | `true` | Closes the game when a build installs |
-| `LaunchBroforceOnBuild` | `false` | Starts the game through Steam after the install |
+| `LaunchBroforceOnBuild` | `false` | Starts the game through Steam after the install. With an r2modman profile, it [starts with that profile's mods](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does) |
 | `LaunchArgs` | (empty) | Arguments to start the game with when the build launches it |
+| `SteamPath` | (found automatically) | The Steam folder for an r2modman profile launch. Nothing else uses it |
+| `BroforceGamePath` | (found automatically) | The game's install folder, which an r2modman profile launch copies the profile's loader files into. Only that launch uses it |
 | `UseHardLinksForInstall` | `false` | Windows only. Hard-links the files into the install folder |
 | `VerboseBuildOutput` | `false` | Prints the project type, the install folder and what the build did |
 | `SkipInstall` | `false` | Builds without installing, closing or launching the game |
