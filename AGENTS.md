@@ -8,7 +8,7 @@ The wiki covers Broforce modding in general. What a reader needs BroMakerLib for
 
 - Write for a programmer new to Broforce modding: explain the game, Unity Mod Manager (UMM), r2modman and the tools, not C#.
 - Address the reader as "you", in plain sentences with contractions. First person is the wiki author speaking: a recommendation ("I'd leave it out unless you need it") or the author's own mods and repos.
-- Describe what the code and the released packages do now. No change history, no "new in" or "as of" labels.
+- Describe what the code does now. A page that documents a version of a mod or library that isn't released yet opens with one notice line, followed by a blank line: `> This page describes <name> <version>, which isn't released yet.`, or `> Parts of this page describe <name> <version>, which isn't released yet.` on a page mostly about the game or tools. With two versions it's `> This page describes <name> <version> and <version>, which aren't released yet.` Remove the line in the change that goes out with that release. No other change history, no "new in" or "as of" labels.
 - Write a caveat as a plain sentence, not a bold imperative.
 - Cite only public sources, never private notes, benchmarks or tracking. State a number as a fact or leave it out.
 - No superlatives ("easiest", "best", "fastest") without a comparison behind them, and no completeness words ("complete", "every", "all", "full list") unless the page is the exhaustive source.

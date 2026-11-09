@@ -29,17 +29,20 @@ For reference, when I started making mods, I only had a little bit of experience
 
 ## The game's code
 * [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
+* [Game Code Structure](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure)
 * [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
   * Harmony is what we use to actually change the game's code.
 
 ## Testing
 * [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs)
+* [Multiplayer and Online Play](https://github.com/alexneargarder/BroforceMods/wiki/Multiplayer-and-Online-Play)
 
 ## Reference
 * [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference)
 * [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki)
 * [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
 * [Thunderstore Broforce community](https://thunderstore.io/c/broforce/)
+* [FAQ](https://github.com/alexneargarder/BroforceMods/wiki/FAQ)
 
 # Getting Help
 If you have questions or need help, you can join the [Free Lives Discord Server](https://discord.gg/freelives) and post your questions in the bf-mods channel.
