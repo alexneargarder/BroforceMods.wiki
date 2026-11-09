@@ -10,7 +10,7 @@ UMM clears `Log.txt` each time the game starts. If you need the log from a run w
 
 If you have [`bt`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-log) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
 
-While the game is running, UMM adds new lines to the file about twice a second. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
+While the game is running, UMM adds new lines to the file about twice a second. That timer counts game time, so at half speed it's about once a second. While the game is paused with [Runtime Unity Editor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor)'s `||` button, the file doesn't update until 100 new lines have built up or the game closes, but the Logs tab still shows them. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
 
 UMM only writes the file once the main menu has loaded. So if the game crashes during startup the file can be missing or empty, and a crash later on can cut off the last lines. Check the player log in either of those cases.
 
@@ -28,7 +28,7 @@ Lines from UMM itself start with `[Manager]`. Lines from a mod start with that m
 [Manager] FINISH. SUCCESSFUL LOADED 11/11 MODS.
 ```
 
-The numbers on the last line are how many mods loaded without an error and how many mods UMM found. A mod that's switched off still counts as loaded. If the first number is lower than the second, a mod failed to load, and you'll find its `[Error]` lines above.
+The numbers on the last line are how many mods loaded without an error and how many mods UMM found. A mod that's switched off still counts as loaded. If the first number is lower than the second, a mod failed to load, and you'll usually find its `[Error]` lines above. Some failures don't log an `[Error]` line under the mod's `Id`, though. An entry method that returns `false` or can't be found only logs `Not loaded.` (along with `Method '...' not found.` for the second one), so search for `Not loaded.` too. An `Info.json` that can't be read, or a second mod with the same `Id`, shows up as a `[Manager] [Error]` line instead.
 
 These are some of the load errors you can get, for a mod whose `Id` is `My Mod`:
 
@@ -127,7 +127,7 @@ The first line after your message is the exception's type and message. A `NullRe
 
 Each `at` line is a method. The top one is where the exception was thrown, and each line was called by the line under it. The trace stops at the method that caught the exception, which is `OnUpdate` here.
 
-The game's classes don't have a namespace, like `Map.IsBlockInvulnerable`. Your classes will have your mod's namespace, like `ExampleMod.Main`.
+Most of the game's classes don't have a namespace, like `Map.IsBlockInvulnerable`. Your classes will have your mod's namespace, like `ExampleMod.Main`. Some of the game's classes do have one though, like `Networking.Networking` or the ones under `World.Generation` and `Localisation`, so a line with a namespace isn't always from a mod.
 
 In this trace the exception is thrown inside the game's `Map.IsBlockInvulnerable`, but the bug is in the first line from the mod, `CheckWallBehind`, which passed it a column outside the map. You can look up the game's method in the [decompiled code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) to see what it expects.
 
@@ -135,25 +135,27 @@ Parameter types use their .NET names, so `Int32` is `int` and `Single` is `float
 
 There aren't any line numbers. Each line ends with `[0x00000] in <filename unknown>:0`, so the method name is all you have to go by. If it's a long method, you can add some log lines to it to narrow down where it's failing.
 
-When a stack trace in the player log goes through a game method you've patched, the patched method shows up as a `(wrapper dynamic-method)` line. For example, with a patch on `Player.GetInput` you'd see this:
+When a stack trace in the player log goes through a game method you've patched, the patched method shows up as a `(wrapper dynamic-method)` line. For example, with one patch on `Player.GetInput` you'd see this:
 
 ```
-at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Player.GetInput_Patch2 (...)
+at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Player.GetInput_Patch1 (...)
 ```
 
-Your patch method is the line above it.
+The number after `_Patch` counts the prefixes, postfixes and finalizers on the method from every mod.
+
+If the exception came from your prefix, postfix or finalizer, or something it called, your patch method is the line above it. If the game method's own code threw, there's no line for it, because Harmony copies the original method's code into that wrapper. The line above is then a game method it called, or nothing if the exception was thrown right in the method.
 
 # Finding the mod causing the problem
 
 If the game breaks with several mods installed and it's not clear which one is doing it, you can narrow it down in r2modman.
 
-In r2modman's Installed list, switch off about half of your mods, then start the game and check if the problem is still there. Keep halving whichever group has the problem until you're down to one mod. UMM itself can't be switched off.
+In r2modman's Installed list, switch off about half of your mods, then start the game and check if the problem is still there. Keep halving whichever group has the problem until you're down to one mod. UMM itself can't be switched off. To check the game without UMM or any mods, pick **Start vanilla** from the arrow next to r2modman's **Start modded** button.
 
 If you switch off a library like RocketLib or BroMaker, r2modman will offer to switch off the mods that depend on it as well. Pick **Disable all (recommended)**.
 
 r2modman switches a mod off by renaming its files with `.old` on the end, so UMM doesn't find its `Info.json`. UMM also has its own on/off switch for each mod in the **Mods** tab of the UMM window, so check that tab too. [UMM window](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#umm-window) covers how it and r2modman's switch relate.
 
-Mods you built and installed yourself aren't r2modman packages, so they won't show up in its list. You can switch those off in UMM's Mods tab, which applies the next time you launch the game, or move their folder out of `Mods`.
+Mods you built and installed yourself aren't r2modman packages, so they won't show up in its list. You can switch those off in UMM's Mods tab, or move their folder out of `Mods`. A mod with an `OnToggle` callback switches off right away, and others the next time you launch the game. The switch is only saved when you click Save or the game closes normally though, and a mod that another enabled mod lists in `Requirements` gets switched back on. Moving the folder out always works.
 
 If the problem is two mods patching the same game method, [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony) has a section on that.
 
@@ -181,7 +183,7 @@ The first time you open it there are several windows. You can close most of them
 
 ## Object browser
 
-The object browser lists the GameObjects in the scene and their components. With **Mouse inspect** turned on in the bar at the bottom, you can middle-click something in the game to select it in the object browser. Middle-clicking again cycles through the other objects under the cursor. Here a bro is selected:
+The object browser lists the GameObjects in the scene and their components. With **Mouse inspect** turned on in the bar at the bottom, you can middle-click something in the game to select it in the object browser. Middle-clicking again cycles between that object and any UI elements under the cursor. It only picks the nearest object with a collider, so you can't get to objects behind it this way. To get to one of those, type its name, or the name of one of its components, into the **Search** box at the top of the object browser. Here a bro is selected:
 
 ![The object browser with a bro selected and its components listed](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-object-browser.png)
 
@@ -203,4 +205,4 @@ The bar at the bottom also has time controls. `>` resumes the game, `||` pauses 
 
 ![The time controls in the bar at the bottom](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-time-controls.png)
 
-Slowing the game down is useful for watching fast projectiles, or for checking that each frame of an animation is playing. You can also pause the game and middle-click a projectile to select it, then change its values and resume to see what that does.
+Slowing the game down is useful for watching fast projectiles, or for checking that each frame of an animation is playing. You can also pause the game and middle-click a projectile to select it, then change its values and resume to see what that does. That only works for projectiles with a collider. A grenade has one, on its `HeroMeshTrail` child, but Rambro's bullets (`BulletRambro`) don't, so you can't middle-click those. You can still select one by pausing the game, typing `BulletRambro` into the **Search** box at the top of the object browser, and clicking it in the list.

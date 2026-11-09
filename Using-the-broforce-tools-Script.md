@@ -73,7 +73,7 @@ The file also holds `repos`, the list of registered repos, and `ignore`, which m
 }
 ```
 
-A repo directly under `repos_parent` is stored by name, and any other repo by its full path. Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead.
+A repo directly under `repos_parent` is stored by name, and any other repo by its full path. Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead. Run outside any repo, they look at every registered repo. A project you give by name is found in any registered repo, with the one you're in checked first.
 
 If you haven't set `repos_parent`, bt uses the folder your Broforce-Templates checkout is in. That only works when bt takes its templates from a checkout, either because it's running from one or because `templates_dir` points to one. A plain pipx install takes them from the install, so it needs `repos_parent`, which `bt init-repo` sets for you.
 
@@ -274,7 +274,7 @@ The [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Deb
 
 # Releasing on Thunderstore
 
-The release commands work on a project's release folder, `Releases/<Name>/`. bt also looks in `Release/<Name>/`, and still reads a flat layout with `manifest.json` directly in `Releases` or `Release`, for the one project in the repo that has no folder of its own. When you don't give a project name they show a menu of the projects in the repo you're in, and `--all-repos` shows projects from every registered repo instead. If the repos it looks in hold only one project between them, bt uses it without asking.
+The release commands work on a project's release folder, `Releases/<Name>/`. bt also looks in `Release/<Name>/`, and still reads a flat layout with `manifest.json` directly in `Releases` or `Release`, for the one project in the repo that has no folder of its own. When you don't give a project name they show a menu of the projects in the repo you're in, and `--all-repos` shows projects from every registered repo instead. Run outside any repo, the menu already has every registered repo's projects. If the repos it looks in hold only one project between them, bt uses it without asking.
 
 ## bt init-thunderstore
 
@@ -294,7 +294,7 @@ bt init-thunderstore "My Mod" -y -n YourName -d "What the mod does" -w https://g
 Every project depends on UMM. bt adds RocketLib and BroMaker when the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro. The versions are the latest ones on Thunderstore.
 
 * `-n, --namespace`: your Thunderstore namespace. Defaults to `defaults.namespace`
-* `-p, --package-name`: the package name. Defaults to the project name with spaces turned into `_`
+* `-p, --package-name`: the package name. Defaults to the project name with spaces turned into `_` and any other character that isn't a letter, digit or `_` removed, so `My-Mod.v2` becomes `MyModv2`
 * `-d, --description`: the package description, cut to 250 characters
 * `-w, --website-url`: the website URL. Defaults to `defaults.website_url`
 * `-y, --non-interactive`: don't ask anything. You need to pass the project name and `-d`, and `-n` if you haven't set `defaults.namespace`
@@ -323,7 +323,7 @@ The version you're working on is the top header of `Changelog.md`, marked `(unre
 
 `bt changelog add` adds a line under that header. With one argument it's the message and bt asks which project, and with two it's the project and the message. If the top header isn't marked `(unreleased)` it fails and prints the header to add, such as `## v1.0.1 (unreleased)`.
 
-`bt changelog show` prints the latest version's entries, and `bt changelog edit` opens the changelog in `$EDITOR` (Notepad or nano if that isn't set). All three take `--all-repos` and `-y`.
+`bt changelog show` prints the latest version's entries, and `bt changelog edit` opens the changelog in `$EDITOR`, or `$VISUAL` if that isn't set, and Notepad or nano if neither is. All three take `--all-repos` and `-y`.
 
 ## bt package
 
@@ -349,7 +349,7 @@ The checks that fail the command, before anything is written, are:
 
 * `icon.png` isn't a 256x256 PNG
 * `manifest.json` breaks Thunderstore's rules: a package name with characters other than letters, digits and `_`, a description over 250 characters, or a dependency that isn't `Namespace-Name-x.y.z`
-* `manifest.json` has no author (in an interactive run bt offers to set one)
+* `manifest.json` has no author, when you run with `-y` or `--check`. In an interactive run bt offers to set one instead, and if you say no it packages with `Unknown` as the author
 * the project's DLL isn't in `_ModContent`
 * the `BroMakerVersion` in a bro's `.mod.json` is higher than the latest BroMaker published on Thunderstore
 * a wardrobe's `Wearer` is empty
@@ -362,7 +362,7 @@ These only print a warning:
 * for a `wardrobe` or `json-bro`, one of its images is still the template's placeholder. A C# bro's template sprites don't get this warning
 * the DLL in `_ModContent` is older than your build output or your source files
 
-bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match. A bro's `BroMakerVersion` raises the BroMaker dependency the same way. These two raises happen even with `--no-update-deps`.
+bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-deps) first so bt sees it. A bro's `BroMakerVersion` raises the BroMaker dependency the same way. These two raises happen even with `--no-update-deps`.
 
 The zip is `<Namespace>-<PackageName>-<Version>.zip` in the release folder. Older zips there get moved into a `Previous Versions` folder. Inside the zip, the files from `_ModContent` (or the project folder for a wardrobe or JSON bro) are under `UMM/Mods/<Name>/`, `UMM/BroMaker_Storage/<Name>/` or `UMM/DM_Wardrobes/<Name>/`, depending on the type. `<Name>` is the project name, or `InstallFolderName` if the `.csproj` sets it. If you set `release_dir` in your config, the zip is copied there too, replacing the package's older zips there. Last, bt removes `(unreleased)` from the header in `Changelog.md`.
 
@@ -388,7 +388,7 @@ bt unreleased --package "My Mod" --package "My Bro"
 bt unreleased --package-all
 ```
 
-`bt unreleased` lists the projects whose changelog has an `(unreleased)` version, then lets you package some or all of them. These are its options:
+`bt unreleased` lists the projects whose changelog has an `(unreleased)` version, then lets you package some or all of them. It only lists projects that already have a `manifest.json`, so a project without Thunderstore files doesn't show up until you run [bt init-thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-thunderstore) on it. These are its options:
 
 * `--package NAME`: package this project without asking. You can pass it more than once
 * `--package-all`: package every unreleased project without asking
@@ -404,7 +404,7 @@ bt list
 bt list --all-repos --json
 ```
 
-`bt list` prints every project in the repo you're in, whether it has Thunderstore files or not. Each line has the project's type, its `.csproj`, its metadata folder, its release folder, its version in `Changelog.md`, `manifest.json` and `Info.json` or `.mod.json`, and which release files it has. The fields are separated by tabs.
+`bt list` prints every project in the repo you're in, or in every registered repo when you run it outside one, whether it has Thunderstore files or not. Each line has the project's type, its `.csproj`, its metadata folder, its release folder, its version in `Changelog.md`, `manifest.json` and `Info.json` or `.mod.json`, and which release files it has. The fields are separated by tabs.
 
 ## bt deps
 

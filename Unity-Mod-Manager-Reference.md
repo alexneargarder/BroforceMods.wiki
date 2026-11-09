@@ -8,7 +8,7 @@ The fork's source is at [alexneargarder/unity-mod-manager](https://github.com/al
 
 The Thunderstore package is version 1.1.0, but UMM reports itself as 0.32.4. You can see this in the `Version:` line at the top of the UMM log (`Version: 0.32.4.0`). It's also the version `ManagerVersion` gets compared against.
 
-The upstream [UMM wiki](https://github.com/newman55/unity-mod-manager/wiki), including [How to create a mod for unity game](https://github.com/newman55/unity-mod-manager/wiki/How-to-create-a-mod-for-unity-game), applies to this fork as far as the API goes. Where it doesn't match this page, this page is describing the fork. The differences are where settings are saved, the `Id` not having to match the folder name, and `GameVersion` and the session callbacks not being used in Broforce.
+The upstream [UMM wiki](https://github.com/newman55/unity-mod-manager/wiki), including [How to create a mod for unity game](https://github.com/newman55/unity-mod-manager/wiki/How-to-create-a-mod-for-unity-game), applies to this fork as far as the API goes. Where it doesn't match this page, this page is describing the fork. The differences are where settings are saved, the `Id` not having to match the folder name, and `GameVersion` and the session callbacks not being used in Broforce. The fork also has no update checking, so the upstream docs' notes on `Version`, `HomePage` and `Repository` being used to check for updates don't apply. If you release on Thunderstore, r2modman shows players when there's a new version.
 
 # Folders
 
@@ -61,7 +61,7 @@ When two mods have the same `Id`, UMM loads the first one it reaches and skips t
 
 ## Version and ManagerVersion
 
-A mod without a `Version`, or with a version that isn't numbers, fails to load with `Error parsing file` in the log.
+A mod without a `Version` fails to load with `Error parsing file` in the log. So does a version where one of the dot-separated parts has no digits at all, like `1.0.a`. Other letters just get stripped, so `v1.0.0` and `1.0.0-beta` both load as 1.0.0.
 
 `ManagerVersion` is compared against 0.32.4, not the Thunderstore version. A value above 0.32.4, like `1.1.0`, stops the mod from loading with the error `Mod Manager must be version '1.1.0' or higher.` I'd leave it out unless you need it.
 
@@ -82,7 +82,7 @@ The example mod on [Creating a Unity Mod Manager Mod for Broforce](https://githu
 }
 ```
 
-Released mods do it the same way. Utility Mod, Control Enemies Mod, and DresserMod on Thunderstore all list `"Requirements": [ "RocketLib" ]` and `"LoadAfter": [ "RocketLib" ]`.
+Released mods do it the same way. Utility Mod and DresserMod on Thunderstore both list `"Requirements": [ "RocketLib" ]` and `"LoadAfter": [ "RocketLib" ]`.
 
 # Entry method
 
@@ -130,6 +130,8 @@ If you subclass `UnityModManager.ModSettings`, calling `Save` saves it to `UMM\C
 string statsPath = Path.Combine(modEntry.ConfigPath, "Stats.json");
 ```
 
+UMM only creates the folder when `ModSettings.Save` runs. If your mod writes its own file there first, or doesn't use `ModSettings` at all, call `Directory.CreateDirectory(modEntry.ConfigPath)` before writing, or you'll get a `DirectoryNotFoundException`.
+
 You can draw settings with attributes, which the upstream page [How to render mod options](https://github.com/newman55/unity-mod-manager/wiki/How-to-render-mod-options) explains.
 
 # ModEntry
@@ -147,7 +149,7 @@ UMM passes a `UnityModManager.ModEntry` to the entry method. Keep it in a static
 
 # Callbacks
 
-You set callbacks in the entry method. UMM only calls them while the mod is active. When one throws, UMM catches it and writes one line to the [UMM log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) with the exception type and message.
+You set callbacks in the entry method. UMM only calls the GUI and update callbacks while the mod is active. `OnToggle` gets called while the mod is still inactive, since UMM switches the mod on by calling it, and `OnUnload` runs after the mod is switched off for a reload. When one throws, UMM catches it and writes one line to the [UMM log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) with the exception type and message.
 
 | Callback | Type | When UMM calls it |
 | --- | --- | --- |
@@ -156,10 +158,10 @@ You set callbacks in the entry method. UMM only calls them while the mod is acti
 | `OnShowGUI` / `OnHideGUI` | `Action<ModEntry>` | When the mod's options open / close. |
 | `OnFixedGUI` | `Action<ModEntry>` | Every GUI frame, whether the UMM window is open or not. |
 | `OnSaveGUI` | `Action<ModEntry>` | When the player clicks Save in the UMM window, and when the game exits. Save settings here. |
-| `OnUpdate`, `OnLateUpdate`, `OnFixedUpdate` | `Action<ModEntry, float>` | Every frame, from Unity's `Update`, `LateUpdate`, and `FixedUpdate`. The float is the frame's delta time. |
+| `OnUpdate`, `OnLateUpdate`, `OnFixedUpdate` | `Action<ModEntry, float>` | `OnUpdate` and `OnLateUpdate` run every frame, from Unity's `Update` and `LateUpdate`, with `Time.deltaTime`. `OnFixedUpdate` runs from `FixedUpdate` once per physics step, which can be zero or several times a frame, with `Time.fixedDeltaTime`. |
 | `OnUnload` | `Func<ModEntry, bool>` | Before UMM reloads the mod's DLL from the Reload button. |
 
-`OnSessionStart` and `OnSessionStop` are never called in Broforce. UMM's Broforce config doesn't define any session points, and the player log shows `IsSupportOnSessionStart: False`.
+`OnSessionStart` and `OnSessionStop` are never called in Broforce. UMM's Broforce config doesn't define any session points, and on Linux the player log shows `IsSupportOnSessionStart: False`.
 
 Reloading with the Reload button needs `[EnableReloading]` on a class in the mod and a `ManagerVersion` of `0.13.0` or higher in `Info.json`. The upstream page [How to reload mod at runtime](https://github.com/newman55/unity-mod-manager/wiki/How-to-reload-mod-at-runtime) goes over it.
 
@@ -202,8 +204,8 @@ namespace My_Mod
 
 # UMM window
 
-Ctrl+F10 opens the UMM window by default, and you can change that in its Settings tab. It has Mods, Logs, and Settings tabs.
+Ctrl+F10 opens the UMM window. Its Settings tab lets you set another hotkey, but Ctrl+F10 keeps working whatever you pick. It has Mods, Logs, and Settings tabs.
 
 The Mods tab shows each mod's name, version, requirements, on/off switch, and status. A mod that failed to load has `!!!` next to its status. If you turn off "Show this window on startup", UMM still opens the window at startup when a mod fails to load.
 
-UMM's on/off switch and r2modman's enable/disable are separate, so a mod switched off in one still shows as on in the other. UMM shows a warning about this the first time you switch a mod off. I'd pick one of them and only manage mods from there. Turning a mod off in UMM is saved in `Config\UMM\Params.xml`, and the mod is skipped the next time you launch the game.
+UMM's on/off switch and r2modman's enable/disable are separate. A mod switched off in UMM still shows as on in r2modman. r2modman disables a mod by renaming its files (`Info.json` becomes `Info.json.old`), so UMM doesn't find it and it's missing from the Mods tab. UMM shows a warning about this the first time you switch a mod off. I'd pick one of them and only manage mods from there. Turning a mod off in UMM is saved in `Config\UMM\Params.xml` when you click Save or the game closes normally, and the mod is skipped the next time you launch the game. If the game crashes before that, the change is lost. A mod that another enabled mod lists in `Requirements` still loads, because UMM turns it back on. To keep it off, switch off the mods that require it too.

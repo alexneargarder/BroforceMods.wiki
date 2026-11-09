@@ -1,4 +1,4 @@
-Every mod and bro project that [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself.
+Every C# mod and bro project that [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself. A `json-bro` project has no `.csproj`, so it isn't built at all. To try one in the game, copy its folder into the `BroMaker_Storage` folder next to your `Mods` folder.
 
 # Overview
 
@@ -25,7 +25,7 @@ Closing the game is on by default (`CloseBroforceOnBuild`), since a running game
 
 When the build installs over an earlier build, it removes the files the earlier build installed that aren't in `_ModContent` any more. Files it didn't install, like a settings file your mod saves in its folder, are left alone. On Linux the folder it replaces is moved to `~/.local/share/broforce-install-backup/`, which keeps the latest one for each folder.
 
-If the same mod is also installed in another folder, the game loads it twice. For a mod that means another folder in `Mods` with the same `Id` in its `Info.json`, and for a bro, another folder in `BroMaker_Storage` with the same `.mod.json` file name. The build removes that folder when the build system installed it. Otherwise it leaves it and warns `BRO0014`. You'll see that warning if the Thunderstore release of your mod is also installed through r2modman. Uninstall it in r2modman while you work on the mod.
+The same mod or bro can also be installed in another folder. For a mod that means another folder in `Mods` with the same `Id` in its `Info.json`. UMM only loads the first of those it reads and skips the other with `Id '<Id>' already uses another mod.` in the log, so the game might be running the Thunderstore copy instead of your build. For a bro it means another folder in `BroMaker_Storage` with the same `.mod.json` file name, and BroMaker loads both of them. The build removes that folder when the build system installed it. Otherwise it leaves it and warns `BRO0014`. You'll see that warning if the Thunderstore release of your mod is also installed through r2modman. Uninstall it in r2modman while you work on the mod.
 
 When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first.
 
@@ -35,7 +35,7 @@ To build without installing, closing or launching anything, pass `-p:SkipInstall
 
 `LocalBroforcePath.props` is at the root of your repo and tells the build where your game is. It's different on every machine, so `.gitignore` leaves it out of git.
 
-[bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has every other setting commented out, with its default value, and the sections below explain what each one means.
+[bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. The build options in it show their default values, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
 
 ## BroforcePath
 
@@ -98,11 +98,11 @@ You can also put two more files next to `BroforceGlobal.props` for the repos bel
 
 ## Visual Studio 2022
 
-Open `<Name>/<Name>.sln` and use **Build > Build Solution**. You'll need the .NET desktop development workload, which [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment) covers. The project gets the .NET Framework 3.5 reference assemblies from the `Microsoft.NETFramework.ReferenceAssemblies.net35` NuGet package, and Visual Studio restores it for you.
+Open `<Name>/<Name>.sln` and use **Build > Build Solution**. You'll need the .NET desktop development workload and .NET Framework 3.5 installed, which [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment) covers. Without .NET Framework 3.5, Visual Studio won't load the project and offers to retarget it to a newer framework instead. The project also gets the .NET Framework 3.5 reference assemblies from the `Microsoft.NETFramework.ReferenceAssemblies.net35` NuGet package, and that package lets `dotnet build` and `msbuild -restore` build it without .NET Framework 3.5 installed.
 
 ## msbuild on Windows
 
-Outside Visual Studio, MSBuild doesn't restore NuGet packages unless you tell it to, so pass `-restore`:
+MSBuild doesn't restore NuGet packages unless you tell it to, so pass `-restore`:
 
 ```bash
 msbuild -restore "My Mod/My Mod/My Mod.csproj"
