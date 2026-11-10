@@ -4,6 +4,7 @@
   - [How do I install mods?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-install-mods)
   - [How do I find my mods folder?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-find-my-mods-folder)
   - [How do I fix missing references when I build?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-fix-missing-references-when-i-build)
+  - [Can I make a mod without knowing how to code?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#can-i-make-a-mod-without-knowing-how-to-code)
 - [The game's code](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#the-games-code)
   - [How do I find where the game does something?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-find-where-the-game-does-something)
   - [How do I get each player's bro?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-each-players-bro)
@@ -14,6 +15,13 @@
   - [How do I write to the log from my mod?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-write-to-the-log-from-my-mod)
 - [Multiplayer](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#multiplayer)
   - [How do I make my mod work online?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-make-my-mod-work-online)
+- [Sprites and sounds](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#sprites-and-sounds)
+  - [How do I get the game's sprites and sounds?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-the-games-sprites-and-sounds)
+  - [How do I draw sprites for a bro or a reskin?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-draw-sprites-for-a-bro-or-a-reskin)
+- [Releasing](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#releasing)
+  - [How do I release my mod on Thunderstore?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-release-my-mod-on-thunderstore)
+  - [How do I update my mod when a RocketLib or BroMaker update breaks it?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-update-my-mod-when-a-rocketlib-or-bromaker-update-breaks-it)
+  - [Why isn't my mod showing up on Thunderstore after uploading it?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#why-isnt-my-mod-showing-up-on-thunderstore-after-uploading-it)
 
 ---
 
@@ -45,6 +53,12 @@ See [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wik
 The build compiles against the game and Unity DLLs in `LibPath` (`Assembly-CSharp.dll`, `UnityEngine.dll`, `UnityModManager.dll` and others), and by default `LibPath` is `BroforceMods/libs` in the folder your repo is in. So either clone [BroforceMods](https://github.com/alexneargarder/BroforceMods) next to your repo, or set `LibPath` in `LocalBroforcePath.props`. If `LibPath` doesn't exist you'll get a `BRO0003` warning, and if your project references RocketLib or BroMakerLib and the build can't find that DLL you'll get `BRO0002` or `BRO0001`. Fix the path the warning names first, the missing reference errors come after it. `bt doctor` also checks that `LibPath` exists.
 
 See [LibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#libpath) and [RocketLibPath and BroMakerLibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#rocketlibpath-and-bromakerlibpath).
+
+<br>
+
+### Can I make a mod without knowing how to code?
+
+Yes, you can make a JSON bro with BroMaker ([Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)) or a DresserMod wardrobe ([Reskinning with DresserMod](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod)). DresserMod replaces the textures of bros, enemies and other units with your own PNG images, and a reskin is just a JSON file plus the images, so there's nothing to build. If you want to write mods with code instead, you can learn C# from Microsoft's [C# documentation](https://learn.microsoft.com/dotnet/csharp/).
 
 ## The game's code
 
@@ -126,3 +140,43 @@ See [Logging from your mod](https://github.com/alexneargarder/BroforceMods/wiki/
 For an RPC, mark the method `[AllowedRPC]` and call `Networking.Networking.RPC` with a `PID` target. `Networking.RPC` won't compile, because the class is inside a namespace with the same name, unless your `using Networking;` is inside your `namespace` block. Then it's the other way around, and `global::Networking.Networking.RPC` works either way. `IsMine` is true on the game that owns the object. `Networking.Instantiate` only works for the game's own spawnable prefabs, so a prefab your mod made can only be spawned locally, with `Object.Instantiate` or `SpawnProjectileLocally`.
 
 See [Making a mod work online](https://github.com/alexneargarder/BroforceMods/wiki/Multiplayer-and-Online-Play#making-a-mod-work-online).
+
+## Sprites and sounds
+
+### How do I get the game's sprites and sounds?
+
+Use [AssetStudioMod](https://github.com/aelurum/AssetStudioMod) (the GUI on Windows, the command line version on Linux), which exports textures as PNG and sounds as WAV. Most of them are in Unity asset bundles in `StreamingAssets` in the game's data folder (`Broforce_beta_Data` on Windows, `Broforce_Data` for the native Linux version), and the main ones are `sharedtextures.assetbundle` and `sharedsounds.assetbundle`. Texture names use the game's own spelling, so Rambro's main sheet is `RAMBO_anim`.
+
+See [Extracting Sprites and Sounds](https://github.com/alexneargarder/BroforceMods/wiki/Extracting-Sprites-and-Sounds).
+
+<br>
+
+### How do I draw sprites for a bro or a reskin?
+
+Start from an exported vanilla sheet and draw over it, that way every frame is already in place. The game draws sheets without smoothing, so use the pencil tool with anti-aliasing off, and save it as a PNG with a transparent background. The Bro-Maker wiki's [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets) page shows which frame is which.
+
+See [Producing sprite art](https://github.com/alexneargarder/BroforceMods/wiki/Extracting-Sprites-and-Sounds#producing-sprite-art).
+
+## Releasing
+
+### How do I release my mod on Thunderstore?
+
+You need a Thunderstore account and a team, and the team name is the namespace in your package's dependency string, which you can't change later. `bt init-thunderstore` creates `manifest.json`, `README.md`, a changelog and a placeholder `icon.png` (replace it with your own 256x256 PNG), `bt package` makes the zip, and `bt package "<name>" --check` runs its checks without writing anything. Before you upload it on the [upload page](https://thunderstore.io/package/create/), remove the copy you've been testing with and test the zip with r2modman's Import local mod option in Settings.
+
+See [Releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore).
+
+<br>
+
+### How do I update my mod when a RocketLib or BroMaker update breaks it?
+
+Update the library in your r2modman profile, rebuild against it, fix whatever broke, and test it. If a player already has the library, r2modman won't update it, no matter what version your manifest names. So when your update needs the newer library, raise the minimum in `Requirements` in your `Info.json` (like `"RocketLib-2.4.3"`) and mention in the changelog that players need to update.
+
+See [Dependency updates](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore#dependency-updates).
+
+<br>
+
+### Why isn't my mod showing up on Thunderstore after uploading it?
+
+Normally your mod will show up right away, so if it doesn't, check its page for a "Package rejected" notice. Thunderstore sometimes rejects packages that are fine, and you can get yours approved by posting in the `rejected-uploads` forum on [Thunderstore's Discord](https://discord.thunderstore.io/) with a link to it.
+
+See [Rejected uploads](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore#rejected-uploads).

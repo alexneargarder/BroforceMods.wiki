@@ -108,7 +108,7 @@ Without `Requirements` or `LoadAfter`, UMM has nothing to order mods by, so a mo
 
 [broforce-tools](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script) (`bt`) never writes `Requirements` or `LoadAfter`. The `Info.json` that `bt create` makes has neither, even when it adds a RocketLib reference to the project. You'll need to add them by hand for RocketLib, BroMakerLib (Id `BroMaker`), or any other mod your code calls.
 
-The dependencies you set on your Thunderstore package are separate. They make r2modman download [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/), but UMM never reads them, so they don't change load order.
+The dependencies you set on your package when [releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore) are separate. They make r2modman download [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/), but UMM never reads them, so they don't change load order.
 
 ## Requirements
 

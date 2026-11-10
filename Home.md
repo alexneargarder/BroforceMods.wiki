@@ -15,6 +15,8 @@ I would recommend having some amount of programming experience, ideally in C#, b
 
 For reference, when I started making mods, I only had a little bit of experience with C#, but a decent amount of experience with Java and C++. I had no modding experience and no experience with the Unity Engine. There were also no existing mods for Broforce to work off of. Despite that I was able to figure it out and make some fairly complex mods. So I would say it's not quite as hard as it might sound at first, and it should be even easier for you hopefully, since you have my mods and this wiki to work off of.
 
+If you don't want to write code, there are two routes that don't need any: a [JSON bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) or a wardrobe made with [DresserMod](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod).
+
 # Table of Contents
 ## Getting started
 * [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
@@ -32,10 +34,18 @@ For reference, when I started making mods, I only had a little bit of experience
 * [Game Code Structure](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure)
 * [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
   * Harmony is what we use to actually change the game's code.
+* [Extracting Sprites and Sounds](https://github.com/alexneargarder/BroforceMods/wiki/Extracting-Sprites-and-Sounds)
+
+## Without code
+* [Reskinning with DresserMod](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod)
+* [Creating a Bro Via a JSON File (Bro-Maker wiki)](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)
 
 ## Testing
 * [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs)
 * [Multiplayer and Online Play](https://github.com/alexneargarder/BroforceMods/wiki/Multiplayer-and-Online-Play)
+
+## Releasing
+* [Releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore)
 
 ## Reference
 * [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference)
