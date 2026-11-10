@@ -5,6 +5,8 @@
   - [How do I find my mods folder?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-find-my-mods-folder)
   - [How do I fix missing references when I build?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-fix-missing-references-when-i-build)
   - [Can I make a mod without knowing how to code?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#can-i-make-a-mod-without-knowing-how-to-code)
+  - [How do I get Visual Studio to show descriptions of methods?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-visual-studio-to-show-descriptions-of-methods)
+  - [Which versions of Unity, .NET and C# does the game use?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#which-versions-of-unity-net-and-c-does-the-game-use)
 - [The game's code](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#the-games-code)
   - [How do I find where the game does something?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-find-where-the-game-does-something)
   - [How do I get each player's bro?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-each-players-bro)
@@ -60,11 +62,27 @@ See [LibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-Syst
 
 Yes, you can make a JSON bro with BroMaker ([Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)) or a DresserMod wardrobe ([Reskinning with DresserMod](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod)). DresserMod replaces the textures of bros, enemies and other units with your own PNG images, and a reskin is just a JSON file plus the images, so there's nothing to build. If you want to write mods with code instead, you can learn C# from Microsoft's [C# documentation](https://learn.microsoft.com/dotnet/csharp/).
 
+<br>
+
+### How do I get Visual Studio to show descriptions of methods?
+
+Visual Studio shows a method's or field's description on hover and in autocomplete when there's an `.xml` documentation file with the same name next to the DLL, and it has to be next to the same copy of the DLL your project references. The BroforceMods `libs` folder has the `.xml` files for Harmony, UnityModManager, the UnityEngine modules, Newtonsoft.Json and the game's classes (`Assembly-CSharp.xml`, which comes from [Broforce-Docs](https://github.com/alexneargarder/Broforce-Docs)). BroMaker's and RocketLib's Thunderstore packages install `BroMakerLib.xml` and `RocketLib.xml` next to their DLLs. The copy in `libs` can be behind the latest one, so to get the newest descriptions, or if your project references a different `Assembly-CSharp.dll` like the game's own copy, download [Assembly-CSharp.xml](https://github.com/alexneargarder/Broforce-Docs/blob/master/Assembly-CSharp.xml) from Broforce-Docs and put it next to the DLL your project references.
+
+See [IntelliSense descriptions](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#intellisense-descriptions).
+
+<br>
+
+### Which versions of Unity, .NET and C# does the game use?
+
+The game is on Unity 2017.4 (2017.4.7f1) and uses the Mono runtime with the .NET Framework 3.5 class library, so mods target .NET Framework 3.5. The C# version is 7.3 by default.
+
+See [What the game runs on](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#what-the-game-runs-on), and [Unity version and API limits](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure#unity-version-and-api-limits) for Unity APIs the game doesn't have.
+
 ## The game's code
 
 ### How do I find where the game does something?
 
-First find the class the object uses, [RuntimeUnityEditor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor) shows you the GameObject and its components while the game is running. Then open that class in a decompiler ([Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)) and look for the method, and if it isn't there it's inherited, so check the base classes. To find what triggers a method, search for its callers. Also the class names don't always match what things are called in-game.
+First find the class the object uses, [RuntimeUnityEditor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor) shows you the GameObject and its components while the game is running. Then open that class in a decompiler ([Decompiling and Searching the Game's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)) and look for the method, and if it isn't there it's inherited, so check the base classes. To find what triggers a method, search for its callers. Also the class names don't always match what things are called in-game.
 
 See [Finding where the game does something](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure#finding-where-the-game-does-something).
 

@@ -157,6 +157,8 @@ r2modman switches a mod off by renaming its files with `.old` on the end, so UMM
 
 Mods you built and installed yourself aren't r2modman packages, so they won't show up in its list. You can switch those off in UMM's Mods tab, or move their folder out of `Mods`. A mod with an `OnToggle` callback switches off right away, and others the next time you launch the game. The switch is only saved when you click Save or the game closes normally though, and a mod that another enabled mod lists in `Requirements` gets switched back on. Moving the folder out always works.
 
+If the native Linux version freezes when your mods load, with a `malloc()` or `free()` error in the game's output, the likely cause is the game's own Steam library rather than one of your mods. The Linux part of the Steam guide [How to Install Mods for Broforce](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) covers the ways around it, under "If the Linux version freezes with mods".
+
 If the problem is two mods patching the same game method, [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony) has a section on that.
 
 Once you know which mod it is, check its Thunderstore page for who made it or a link to report the problem.

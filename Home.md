@@ -30,7 +30,7 @@ If you don't want to write code, there are two routes that don't need any: a [JS
 * [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder)
 
 ## The game's code
-* [Viewing Broforce's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
+* [Decompiling and Searching the Game's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code)
 * [Game Code Structure](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure)
 * [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony)
   * Harmony is what we use to actually change the game's code.
