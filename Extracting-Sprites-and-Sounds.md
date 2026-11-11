@@ -90,4 +90,4 @@ Any editor that can do that works. Some options:
 
 BroMaker loads WAV files, so you can use the exported sounds in a custom bro as they are. [Loading Custom Sprites & Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-&-Custom-Audio) shows how.
 
-[DresserMod](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod) wardrobes replace the sprites of vanilla bros, enemies and other objects without any code, and you can draw those from exported sheets the same way.
+[DresserMod](Reskinning-with-DresserMod) wardrobes replace the sprites of vanilla bros, enemies and other objects without any code, and you can draw those from exported sheets the same way.

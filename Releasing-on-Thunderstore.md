@@ -37,11 +37,11 @@ Then `bt package` creates `<Namespace>-<Name>-<Version>.zip` in that same folder
 - a mod in `UMM/Mods/<folder>/`
 - a bro in `UMM/BroMaker_Storage/<folder>/`
 - a JSON bro, the project type `bt create -t json-bro` makes, in `UMM/BroMaker_Storage/<folder>/` too
-- a [DresserMod wardrobe](https://github.com/alexneargarder/BroforceMods/wiki/Reskinning-with-DresserMod) in `UMM/DM_Wardrobes/<folder>/`
+- a [DresserMod wardrobe](Reskinning-with-DresserMod) in `UMM/DM_Wardrobes/<folder>/`
 
 `bt package` checks your files before it writes the zip and stops on a failure, and it only warns about leftovers like placeholder text or images.
 
-`bt package "<name>" --check` runs the checks without writing anything. The [bt package](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-package) section of the `bt` page lists its options and the main checks.
+`bt package "<name>" --check` runs the checks without writing anything. The [bt package](Using-the-broforce-tools-Script#bt-package) section of the `bt` page lists its options and the main checks.
 
 # Dependencies
 
@@ -51,7 +51,7 @@ A dependency has to name a package version that's already on Thunderstore, other
 
 When a player installs your mod in r2modman, r2modman installs the latest version of each dependency, whatever version your manifest names. It also skips any dependency that's already in the profile, even if it's an older version. So the version in your manifest won't make a player update a library they already have.
 
-To require a minimum version of a library, put that version in the library's entry in `Requirements` in your `Info.json`, using the format shown on [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference). If a player has an older copy installed, UMM doesn't load your mod. For example, with RocketLib 2.4.3 as the requirement, UMM writes this to its log:
+To require a minimum version of a library, put that version in the library's entry in `Requirements` in your `Info.json`, using the format shown on [Unity Mod Manager Reference](Unity-Mod-Manager-Reference). If a player has an older copy installed, UMM doesn't load your mod. For example, with RocketLib 2.4.3 as the requirement, UMM writes this to its log:
 
 ```
 Required mod 'RocketLib' must be version '2.4.3' or higher.
@@ -63,7 +63,7 @@ When BroMaker loads a bro, it checks the bro's DLLs and refuses to load it if th
 
 Before uploading, you can install the zip into r2modman the same way a player's r2modman would install it from Thunderstore.
 
-Remove the copy you've been testing with first (the one your build installed, or a wardrobe folder you copied in), so the game loads the one from the zip. For a mod, UMM only loads one mod per `Id` and skips the other, with this line in its [log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs):
+Remove the copy you've been testing with first (the one your build installed, or a wardrobe folder you copied in), so the game loads the one from the zip. For a mod, UMM only loads one mod per `Id` and skips the other, with this line in its [log](Debugging-and-Logs):
 
 ```
 Id 'YourModId' already uses another mod.
@@ -115,7 +115,7 @@ Add your changes under a new heading at the top of the project's `Changelog.md`,
 
 ## Dependency updates
 
-When a RocketLib or BroMaker update breaks your mod, update the library in your r2modman profile, [rebuild against it](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#rocketlibpath-and-bromakerlibpath), fix what broke, and test. For UMM, the build compiles against the `UnityModManager.dll` in [LibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#libpath), so after a UMM update you'd replace that copy.
+When a RocketLib or BroMaker update breaks your mod, update the library in your r2modman profile, [rebuild against it](The-Build-System#rocketlibpath-and-bromakerlibpath), fix what broke, and test. For UMM, the build compiles against the `UnityModManager.dll` in [LibPath](The-Build-System#libpath), so after a UMM update you'd replace that copy.
 
 `bt package` asks whether you want to raise outdated dependency strings to the latest versions on Thunderstore. It raises one on its own when your DLL was built against a newer version than the manifest names, as long as that version is on Thunderstore. If it isn't published yet, bt only warns and leaves the dependency as it is. For a JSON bro, which has no DLL, `bt package` raises the BroMaker dependency to the bro's `BroMakerVersion` instead. If that BroMaker version isn't on Thunderstore yet though, `bt package` fails. You'll need to lower `BroMakerVersion`, or run `bt deps --refresh` once that BroMaker version is published.
 

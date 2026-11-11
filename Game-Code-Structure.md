@@ -1,10 +1,10 @@
 This page covers the game classes you'll run into first when making a mod and how they relate to each other. It also goes over the physics layers, getting a prefab by its resource name, and the parts of the Unity API that the game's version of Unity doesn't have.
 
-The [Decompiling and Searching the Game's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) page explains how to decompile the game and search through its code. For the methods and fields of a specific class, see the [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki). It has pages for `HeroController`, `Player`, `Map`, `Unit`, `TestVanDammeAnim`, `BroBase`, `Rambro`, `Mook`, `Projectile`, `ProjectileController`, `Grenade` and others, and the URL for a class's page is `https://github.com/alexneargarder/Broforce-Docs/wiki/<ClassName>`.
+The [Decompiling and Searching the Game's Code](Viewing-Broforce's-Code) page explains how to decompile the game and search through its code. For the methods and fields of a specific class, see the [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki). It has pages for `HeroController`, `Player`, `Map`, `Unit`, `TestVanDammeAnim`, `BroBase`, `Rambro`, `Mook`, `Projectile`, `ProjectileController`, `Grenade` and others, and the URL for a class's page is `https://github.com/alexneargarder/Broforce-Docs/wiki/<ClassName>`.
 
 ## Finding where the game does something
 
-First you need to know which class the object you're interested in uses. [RuntimeUnityEditor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor) shows you the `GameObject` and its components while the game is running, and the [Decompiling and Searching the Game's Code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) page explains how to use it for this.
+First you need to know which class the object you're interested in uses. [RuntimeUnityEditor](Debugging-and-Logs#runtime-unity-editor) shows you the `GameObject` and its components while the game is running, and the [Decompiling and Searching the Game's Code](Viewing-Broforce's-Code) page explains how to use it for this.
 
 Class names don't always match what things are called in game. `HeroType.HaleTheBro` uses the `BroCeasar` class for example. Most enemy classes start with `Mook` (`MookTrooper`, `MookBigGuy`, `MookDog`).
 
@@ -14,7 +14,7 @@ Method names usually describe the action, like `UseFire`, `FireWeapon`, `UseSpec
 
 Some names in the code are misspelled, like `Map.GetCollumn` or the `turnAroundWhhileUsingSpecials` field, so you'll probably have better luck searching for part of a word.
 
-To change what the code does you'll need a Harmony patch, which is covered on the [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony) page. Patching a method on a base class like `BroBase` changes every derived class that doesn't override it, plus any override that calls `base`. A method on `TestVanDammeAnim` also runs for enemies. To only change the bros, have your patch check `__instance is BroBase` first and do nothing if it isn't.
+To change what the code does you'll need a Harmony patch, which is covered on the [Patching Functions Using Harmony](Patching-Functions-Using-Harmony) page. Patching a method on a base class like `BroBase` changes every derived class that doesn't override it, plus any override that calls `base`. A method on `TestVanDammeAnim` also runs for enemies. To only change the bros, have your patch check `__instance is BroBase` first and do nothing if it isn't.
 
 ## The main classes
 
@@ -47,7 +47,7 @@ for ( int i = 0; i < HeroController.players.Length; i++ )
 }
 ```
 
-`Main.Log` is the logging method from the mod template's `Main` class (see [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce)).
+`Main.Log` is the logging method from the mod template's `Main` class (see [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce)).
 
 ### `Map`
 
@@ -125,7 +125,7 @@ Online play goes through the static `Networking` class. It's in a namespace that
 
 `Networking.RPC` calls a method over the network and `Networking.Instantiate` spawns a prefab over the network. To tell whether your machine owns an object, check its `IsMine`.
 
-The [Multiplayer and Online Play](https://github.com/alexneargarder/BroforceMods/wiki/Multiplayer-and-Online-Play) page has more details.
+The [Multiplayer and Online Play](Multiplayer-and-Online-Play) page has more details.
 
 ## Getting a prefab by its resource name
 
@@ -233,7 +233,7 @@ Hits on units mostly don't use layers. `Map.HitUnits` and the other helpers loop
 
 ## Unity version and API limits
 
-The game runs on an old version of Unity, so Unity's current docs list APIs it doesn't have. Use the [Unity 2017.4 Scripting Reference](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/) instead. [What the Game Runs On](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#what-the-game-runs-on) has the exact Unity, .NET and C# versions.
+The game runs on an old version of Unity, so Unity's current docs list APIs it doesn't have. Use the [Unity 2017.4 Scripting Reference](https://docs.unity3d.com/2017.4/Documentation/ScriptReference/) instead. [What the Game Runs On](Setting-Up-a-Development-Environment#what-the-game-runs-on) has the exact Unity, .NET and C# versions.
 
 These give you a compile error if you use them:
 

@@ -1,12 +1,12 @@
-Every C# mod and bro project that [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself. A `json-bro` project has no `.csproj`, so it isn't built at all. To try one in the game, copy its folder into the `BroMaker_Storage` folder next to your `Mods` folder.
+Every C# mod and bro project that [bt create](Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself. A `json-bro` project has no `.csproj`, so it isn't built at all. To try one in the game, copy its folder into the `BroMaker_Storage` folder next to your `Mods` folder.
 
 # Overview
 
-When you [build a project](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro. It can also [start the game](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#build-options) once it's installed, with your r2modman profile's mods if you use r2modman.
+When you [build a project](#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro. It can also [start the game](#build-options) once it's installed, with your r2modman profile's mods if you use r2modman.
 
-The one file you set up is [LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops), which tells the build where your game is. [bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it for you.
+The one file you set up is [LocalBroforcePath.props](#localbroforcepathprops), which tells the build where your game is. [bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) writes it for you.
 
-It works the same whichever way you build. On Windows that's [Visual Studio](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#visual-studio-2022), [msbuild](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#msbuild-on-windows) or [dotnet build](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#only-the-net-sdk). On Linux you run `make <target>` from the [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper), or [Mono's msbuild](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#linux).
+It works the same whichever way you build. On Windows that's [Visual Studio](#visual-studio-2022), [msbuild](#msbuild-on-windows) or [dotnet build](#only-the-net-sdk). On Linux you run `make <target>` from the [Makefile wrapper](#makefile-wrapper), or [Mono's msbuild](#linux).
 
 # What a build does
 
@@ -19,7 +19,7 @@ When you build a project, these steps run in order:
 5. On Linux, the build closes Broforce if it's running.
 6. If you've turned on `LaunchBroforceOnBuild`, the build starts Broforce through Steam. If `BroforcePath` is in an r2modman profile, the game starts with that profile's mods, the same as it does from r2modman's Start modded button.
 
-`<Name>` is the project name, unless the `.csproj` sets `InstallFolderName`. `BroforcePath` is the folder your mods install into, which you set in [LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops). A `_ModContent` folder with neither file fails the build with "Could not determine project type". The build looks for the folder named `_ModContent`. If your project's metadata folder has another name, such as `_Mod`, set `<ModContentFolder>` to it in the `.csproj`. bt itself works with any name, since it finds the folder by looking for `Info.json` or a `.mod.json`.
+`<Name>` is the project name, unless the `.csproj` sets `InstallFolderName`. `BroforcePath` is the folder your mods install into, which you set in [LocalBroforcePath.props](#localbroforcepathprops). A `_ModContent` folder with neither file fails the build with "Could not determine project type". The build looks for the folder named `_ModContent`. If your project's metadata folder has another name, such as `_Mod`, set `<ModContentFolder>` to it in the `.csproj`. bt itself works with any name, since it finds the folder by looking for `Info.json` or a `.mod.json`.
 
 Closing the game is on by default (`CloseBroforceOnBuild`), since a running game keeps using the old DLL. If you turn it off and Broforce is running, the build tells you the game still has the previous build until you restart it. The build looks for `Broforce_beta.exe` on Windows, and on Linux for the native game or `Broforce_beta.exe` running under Proton. When the build runs inside a Claude Code session (the `CLAUDECODE` environment variable is set), it never closes or launches the game, and `make LAUNCH=yes` doesn't change that.
 
@@ -33,13 +33,13 @@ The same mod or bro can also be installed in another folder. For a mod that mean
 
 When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first. If the build installs your project but can't launch a profile, it warns `BRO0016` and the build still succeeds. You get that when it can't find or start Steam, can't find the game folder, or can't copy the profile's files into the game folder, which can happen while Broforce is running. On Linux it also warns when the profile doesn't have Unity Mod Manager installed, or when the native game's Steam launch options don't run one of r2modman's wrappers or the build can't read them. You get it too when the wrapper is from a different r2modman install than your profile, because the wrapper would run that install's profile with the same name. The build checks that for `linux_wrapper.sh`, and for `web_start_wrapper.sh` with the native game. A space in the profile's path only gets the warning when the build passes the arguments on Steam's command line, which it does with `linux_wrapper.sh` or under Proton with no wrapper. Steam splits those arguments at spaces. The message says what to fix, which is usually setting `SteamPath`, `BroforceGamePath` or Broforce's launch options in Steam.
 
-To build without installing, closing or launching anything, pass `-p:SkipInstall=true` to `msbuild`, or use `INSTALL=no` with the [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper).
+To build without installing, closing or launching anything, pass `-p:SkipInstall=true` to `msbuild`, or use `INSTALL=no` with the [Makefile wrapper](#makefile-wrapper).
 
 # LocalBroforcePath.props
 
 `LocalBroforcePath.props` is at the root of your repo and tells the build where your game is. It's different on every machine, so `.gitignore` leaves it out of git.
 
-[bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. Every build option is in it with its default value, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
+[bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. Every build option is in it with its default value, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
 
 ## BroforcePath
 
@@ -48,9 +48,9 @@ To build without installing, closing or launching anything, pass `-p:SkipInstall
 * **Windows:** `C:/Users/YourName/AppData/Roaming/r2modmanPlus-local/Broforce/profiles/Default/UMM`
 * **Linux:** `$(HOME)/.config/r2modmanPlus-local/Broforce/profiles/Default/UMM`
 
-For another profile, replace `Default` with its name. [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder) shows how to get to it from r2modman.
+For another profile, replace `Default` with its name. [Finding the Mods Folder](Finding-the-Mods-Folder) shows how to get to it from r2modman.
 
-When `BroforcePath` is a profile's `UMM` folder, [launching from the build](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does) starts the game with that profile's mods. The build treats `BroforcePath` as a profile when the folder above it has a `mods.yml` in it.
+When `BroforcePath` is a profile's `UMM` folder, [launching from the build](#what-a-build-does) starts the game with that profile's mods. The build treats `BroforcePath` as a profile when the folder above it has a `mods.yml` in it.
 
 If you installed Unity Mod Manager into the game without r2modman, use the game's Steam install folder, such as `C:/Program Files (x86)/Steam/steamapps/common/Broforce`. That's also what the build uses when nothing sets `BroforcePath`, or `$(HOME)/.steam/steam/steamapps/common/Broforce` on Linux. Forward slashes work on Windows too.
 
@@ -58,7 +58,7 @@ If you installed Unity Mod Manager into the game without r2modman, use the game'
 
 `LibPath` is the folder with the game and Unity DLLs your project compiles against, such as `Assembly-CSharp.dll`, `UnityEngine.dll` and `UnityModManager.dll`. Both [BroforceMods](https://github.com/alexneargarder/BroforceMods) and [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) have them in their `libs` folder.
 
-By default the build uses `BroforceMods/libs` in the folder your repo is in (or in the folder with your `BroforceGlobal.props`, if you have one), so cloning BroforceMods next to your repo is enough. When bt writes `LocalBroforcePath.props` it can also set `LibPath` for you, as [bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) describes.
+By default the build uses `BroforceMods/libs` in the folder your repo is in (or in the folder with your `BroforceGlobal.props`, if you have one), so cloning BroforceMods next to your repo is enough. When bt writes `LocalBroforcePath.props` it can also set `LibPath` for you, as [bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) describes.
 
 A Developer PowerShell for Visual Studio sets an environment variable called `LIBPATH`, and MSBuild would read it as `LibPath`. The build ignores a `LibPath` that's the same as that variable, so the default still works there.
 
@@ -84,7 +84,7 @@ These go in `LocalBroforcePath.props` or `BroforceGlobal.props` as well:
 | Property | Default | What it does |
 | --- | --- | --- |
 | `CloseBroforceOnBuild` | `true` | Closes the game when a build installs |
-| `LaunchBroforceOnBuild` | `false` | Starts the game through Steam after the install. With an r2modman profile, it [starts with that profile's mods](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#what-a-build-does) |
+| `LaunchBroforceOnBuild` | `false` | Starts the game through Steam after the install. With an r2modman profile, it [starts with that profile's mods](#what-a-build-does) |
 | `LaunchArgs` | (empty) | Arguments to start the game with when the build launches it |
 | `SteamPath` | (found automatically) | The Steam folder for an r2modman profile launch. Nothing else uses it |
 | `BroforceGamePath` | (found automatically) | The game's install folder, which an r2modman profile launch copies the profile's loader files into. Only that launch uses it |
@@ -100,13 +100,13 @@ The build looks for the nearest `BroforceGlobal.props` and the nearest `LocalBro
 
 `bt init-repo` always writes `BroforcePath` into the `LocalBroforcePath.props` it creates. If you set `BroforcePath` in `BroforceGlobal.props`, delete that line from the repo's file or it overrides yours.
 
-You can also put two more files next to `BroforceGlobal.props` for the repos below it. `BroforceGlobal.targets` is imported at the very end of `BroforceModBuild.targets`, so it can override properties and replace targets. `BroforceGlobal.mk` is included by `Makefile.common` after it sets its flags, so it can add to them and add make targets. bt's own commands don't read `BroforceGlobal.targets`, as [How bt reads your props files](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#how-bt-reads-your-props-files) explains.
+You can also put two more files next to `BroforceGlobal.props` for the repos below it. `BroforceGlobal.targets` is imported at the very end of `BroforceModBuild.targets`, so it can override properties and replace targets. `BroforceGlobal.mk` is included by `Makefile.common` after it sets its flags, so it can add to them and add make targets. bt's own commands don't read `BroforceGlobal.targets`, as [How bt reads your props files](Using-the-broforce-tools-Script#how-bt-reads-your-props-files) explains.
 
 # Building on Windows and Linux
 
 ## Visual Studio 2022
 
-Open `<Name>/<Name>.sln` and use **Build > Build Solution**. You'll need the .NET desktop development workload and .NET Framework 3.5 installed, which [Setting Up a Development Environment](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment) covers. Without .NET Framework 3.5, Visual Studio won't load the project and offers to retarget it to a newer framework instead. The project also gets the .NET Framework 3.5 reference assemblies from the `Microsoft.NETFramework.ReferenceAssemblies.net35` NuGet package, and that package lets `dotnet build` and `msbuild -restore` build it without .NET Framework 3.5 installed.
+Open `<Name>/<Name>.sln` and use **Build > Build Solution**. You'll need the .NET desktop development workload and .NET Framework 3.5 installed, which [Setting Up a Development Environment](Setting-Up-a-Development-Environment) covers. Without .NET Framework 3.5, Visual Studio won't load the project and offers to retarget it to a newer framework instead. The project also gets the .NET Framework 3.5 reference assemblies from the `Microsoft.NETFramework.ReferenceAssemblies.net35` NuGet package, and that package lets `dotnet build` and `msbuild -restore` build it without .NET Framework 3.5 installed.
 
 ## msbuild on Windows
 
@@ -187,11 +187,11 @@ Without `LAUNCH`, the `CloseBroforceOnBuild` and `LaunchBroforceOnBuild` setting
 
 `AUTO_DISCOVER := 1` builds every project at `<Name>/<Name>/<Name>.csproj` or `<Name>/<Name>.csproj`. To leave projects out, add `override EXCLUDE += <project>` before the `include` line. A `Makefile` can set one of these in its place:
 
-* `SOLUTION := <path>` builds one `.sln` or `.csproj`. A library repo with one solution can also set `COMPAT_PROJECT` to get a `make compat-check` target that runs [bt compat-check](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-compat-check)
+* `SOLUTION := <path>` builds one `.sln` or `.csproj`. A library repo with one solution can also set `COMPAT_PROJECT` to get a `make compat-check` target that runs [bt compat-check](Using-the-broforce-tools-Script#bt-compat-check)
 * `PROJECTS := <target>=<path> ...` lists the projects and their make targets yourself
 * `CUSTOM_BUILD := 1` lets you write your own `build`, `clean` and `rebuild` targets
 
-`make compat-check` builds the library without installing, closing or launching anything, then runs [bt compat-check](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-compat-check). `CORPUS=`, `WITH=` and `LIBS=` are passed through as bt's `--corpus`, `--with` and `--libs`, which that section explains. `CORPUS` and `WITH` take several paths separated by commas, as in `make compat-check WITH=path/to/RocketLib.dll,path/to/dnlib.dll`.
+`make compat-check` builds the library without installing, closing or launching anything, then runs [bt compat-check](Using-the-broforce-tools-Script#bt-compat-check). `CORPUS=`, `WITH=` and `LIBS=` are passed through as bt's `--corpus`, `--with` and `--libs`, which that section explains. `CORPUS` and `WITH` take several paths separated by commas, as in `make compat-check WITH=path/to/RocketLib.dll,path/to/dnlib.dll`.
 
 The [BroforceMods Makefile](https://github.com/alexneargarder/BroforceMods/blob/master/Makefile) is a working example.
 
@@ -205,6 +205,6 @@ These files in your repo come from Broforce-Templates:
 * `LocalBroforcePath.example.props`
 * `.editorconfig`
 
-Each one has a `Revision:` comment near the top, like `<!-- Revision: 1 -->` or `# Revision: 1`, and the number goes up whenever the file changes in Broforce-Templates. [bt doctor](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-doctor) tells you when your copy differs from bt's, and [bt update-build-files](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-update-build-files) updates it by the revision rules described there.
+Each one has a `Revision:` comment near the top, like `<!-- Revision: 1 -->` or `# Revision: 1`, and the number goes up whenever the file changes in Broforce-Templates. [bt doctor](Using-the-broforce-tools-Script#bt-doctor) tells you when your copy differs from bt's, and [bt update-build-files](Using-the-broforce-tools-Script#bt-update-build-files) updates it by the revision rules described there.
 
 Updating a file you've edited throws your edit away. So leave these files as they are, and put a repo's settings in its `LocalBroforcePath.props` or `Makefile`, and your machine's in `BroforceGlobal.props`, `BroforceGlobal.targets` or `BroforceGlobal.mk`.

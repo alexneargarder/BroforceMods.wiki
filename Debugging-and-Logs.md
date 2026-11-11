@@ -2,15 +2,15 @@ When a mod isn't working there are two logs you can check, Unity Mod Manager's l
 
 # The UMM log
 
-The UMM log is `Core\Log.txt` in the `UMM` folder of [your r2modman profile](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder).
+The UMM log is `Core\Log.txt` in the `UMM` folder of [your r2modman profile](Finding-the-Mods-Folder).
 
 You can also see the most recent lines in game. Open the UMM window (Ctrl+F10 by default) and go to the **Logs** tab. That tab has **Clear**, **Open Unity log**, and **Open UMM log** buttons as well.
 
 UMM clears `Log.txt` each time the game starts. If you need the log from a run where something went wrong, copy it somewhere before you start the game again.
 
-If you have [`bt`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-log) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
+If you have [`bt`](Using-the-broforce-tools-Script#bt-log) installed, `bt log` prints the UMM log in your terminal and can keep following it as the game writes to it.
 
-While the game is running, UMM adds new lines to the file about twice a second. That timer counts game time, so at half speed it's about once a second. While the game is paused with [Runtime Unity Editor](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#runtime-unity-editor)'s `||` button, the file doesn't update until 100 new lines have built up or the game closes, but the Logs tab still shows them. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
+While the game is running, UMM adds new lines to the file about twice a second. That timer counts game time, so at half speed it's about once a second. While the game is paused with [Runtime Unity Editor](#runtime-unity-editor)'s `||` button, the file doesn't update until 100 new lines have built up or the game closes, but the Logs tab still shows them. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
 
 UMM only writes the file once the main menu has loaded. So if the game crashes during startup the file can be missing or empty, and a crash later on can cut off the last lines. Check the player log in either of those cases.
 
@@ -34,9 +34,9 @@ These are some of the load errors you can get, for a mod whose `Id` is `My Mod`:
 
 - `[My Mod] [Error] Required mod 'RocketLib' missing.`
 - `[My Mod] [Error] File '...\My Mod.dll' not found.`
-- `[My Mod] [Error] Error trying to call 'My_Mod.Main.Load'.`, the first of the three lines in [Entry method](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#entry-method)
+- `[My Mod] [Error] Error trying to call 'My_Mod.Main.Load'.`, the first of the three lines in [Entry method](Unity-Mod-Manager-Reference#entry-method)
 
-They come from the mod's `Info.json` or its entry method. You can read more about both on the [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference) page.
+They come from the mod's `Info.json` or its entry method. You can read more about both on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page.
 
 # The player log
 
@@ -58,7 +58,7 @@ You'll want to check it when the game crashes or closes, when the UMM log is mis
 
 # Logging from your mod
 
-To log from your mod, use the logger on the `ModEntry` that UMM gives your entry method. If you followed [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce), that's kept in `Main.mod`, and there's a `Main.Log` helper on that page too. With `Main.mod` you can log messages, warnings, and errors like this:
+To log from your mod, use the logger on the `ModEntry` that UMM gives your entry method. If you followed [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce), that's kept in `Main.mod`, and there's a `Main.Log` helper on that page too. With `Main.mod` you can log messages, warnings, and errors like this:
 
 ```csharp
 Main.mod.Logger.Log("Spawned the bro");
@@ -110,7 +110,7 @@ static void OnUpdate(UnityModManager.ModEntry modEntry, float dt)
 }
 ```
 
-You can do the same thing in a patch method or in your entry method. If the exception comes from a game method you've patched, a [finalizer](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#finalizers) gets it and can log it the same way.
+You can do the same thing in a patch method or in your entry method. If the exception comes from a game method you've patched, a [finalizer](Patching-Functions-Using-Harmony#finalizers) gets it and can log it the same way.
 
 # Reading a stack trace
 
@@ -129,7 +129,7 @@ Each `at` line is a method. The top one is where the exception was thrown, and e
 
 Most of the game's classes don't have a namespace, like `Map.IsBlockInvulnerable`. Your classes will have your mod's namespace, like `ExampleMod.Main`. Some of the game's classes do have one though, like `Networking.Networking` or the ones under `World.Generation` and `Localisation`, so a line with a namespace isn't always from a mod.
 
-In this trace the exception is thrown inside the game's `Map.IsBlockInvulnerable`, but the bug is in the first line from the mod, `CheckWallBehind`, which passed it a column outside the map. You can look up the game's method in the [decompiled code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) to see what it expects.
+In this trace the exception is thrown inside the game's `Map.IsBlockInvulnerable`, but the bug is in the first line from the mod, `CheckWallBehind`, which passed it a column outside the map. You can look up the game's method in the [decompiled code](Viewing-Broforce's-Code) to see what it expects.
 
 Parameter types use their .NET names, so `Int32` is `int` and `Single` is `float`.
 
@@ -153,13 +153,13 @@ In r2modman's Installed list, switch off about half of your mods, then start the
 
 If you switch off a library like RocketLib or BroMaker, r2modman will offer to switch off the mods that depend on it as well. Pick **Disable all (recommended)**.
 
-r2modman switches a mod off by renaming its files with `.old` on the end, so UMM doesn't find its `Info.json`. UMM also has its own on/off switch for each mod in the **Mods** tab of the UMM window, so check that tab too. [UMM window](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#umm-window) covers how it and r2modman's switch relate.
+r2modman switches a mod off by renaming its files with `.old` on the end, so UMM doesn't find its `Info.json`. UMM also has its own on/off switch for each mod in the **Mods** tab of the UMM window, so check that tab too. [UMM window](Unity-Mod-Manager-Reference#umm-window) covers how it and r2modman's switch relate.
 
 Mods you built and installed yourself aren't r2modman packages, so they won't show up in its list. You can switch those off in UMM's Mods tab, or move their folder out of `Mods`. A mod with an `OnToggle` callback switches off right away, and others the next time you launch the game. The switch is only saved when you click Save or the game closes normally though, and a mod that another enabled mod lists in `Requirements` gets switched back on. Moving the folder out always works.
 
 If the native Linux version freezes when your mods load, with a `malloc()` or `free()` error in the game's output, the likely cause is the game's own Steam library rather than one of your mods. The Linux part of the Steam guide [How to Install Mods for Broforce](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) covers the ways around it, under "If the Linux version freezes with mods".
 
-If the problem is two mods patching the same game method, [Patching Functions Using Harmony](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony) has a section on that.
+If the problem is two mods patching the same game method, [Patching Functions Using Harmony](Patching-Functions-Using-Harmony) has a section on that.
 
 Once you know which mod it is, check its Thunderstore page for who made it or a link to report the problem.
 

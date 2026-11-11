@@ -12,11 +12,11 @@ The upstream [UMM wiki](https://github.com/newman55/unity-mod-manager/wiki), inc
 
 # Folders
 
-UMM is installed in the `UMM` folder of your r2modman profile. If you're not sure where your profile is, [Finding the Mods Folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder) shows how to get to it. It contains these folders:
+UMM is installed in the `UMM` folder of your r2modman profile. If you're not sure where your profile is, [Finding the Mods Folder](Finding-the-Mods-Folder) shows how to get to it. It contains these folders:
 
-- `UMM\Core\` contains `UnityModManager.dll`, `Config.xml`, and `Log.txt`. `Config.xml` has Broforce's injection settings, so don't edit it. `Log.txt` is the UMM log, which [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) goes over.
+- `UMM\Core\` contains `UnityModManager.dll`, `Config.xml`, and `Log.txt`. `Config.xml` has Broforce's injection settings, so don't edit it. `Log.txt` is the UMM log, which [Debugging and Logs](Debugging-and-Logs) goes over.
 - `UMM\Mods\` contains your installed mods.
-- `UMM\Config\` contains mod settings, which [Settings](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#settings) covers. `UMM\Config\UMM\Params.xml` is UMM's own settings (which mods are on or off, hotkeys, and window size).
+- `UMM\Config\` contains mod settings, which [Settings](#settings) covers. `UMM\Config\UMM\Params.xml` is UMM's own settings (which mods are on or off, hotkeys, and window size).
 
 # How UMM finds mods
 
@@ -40,8 +40,8 @@ The folder name doesn't matter, and the `Id` doesn't have to match it. The upstr
 | `Version` | Required | Numbers separated by dots (`1.0.0`). Compared against the minimum versions in other mods' `Requirements`. |
 | `ManagerVersion` | Optional | Minimum UMM version, compared against 0.32.4. |
 | `GameVersion` | Optional | No effect in Broforce. UMM's Broforce config doesn't define how to read the game's version. |
-| `Requirements` | Recommended if your mod uses another mod | Array of mod Ids the mod needs, optionally with a minimum version. See [Load order](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#load-order) for why. |
-| `LoadAfter` | Recommended if your mod uses another mod | Array of mod Ids to load before this one when they're present. See [Load order](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#load-order) for why. |
+| `Requirements` | Recommended if your mod uses another mod | Array of mod Ids the mod needs, optionally with a minimum version. See [Load order](#load-order) for why. |
+| `LoadAfter` | Recommended if your mod uses another mod | Array of mod Ids to load before this one when they're present. See [Load order](#load-order) for why. |
 | `AssemblyName` | Recommended | File name of the mod's DLL in the mod folder. If you leave it out and there's a `<Id>.dll` there, UMM uses that. If there isn't one either, a mod with an `EntryMethod` fails to load with the error `AssemblyName is null.` |
 | `EntryMethod` | Required for a mod with code | Static method UMM calls to start the mod, written as `Namespace.Class.Method`. |
 | `HomePage` | Optional | A URL. UMM shows a web button next to the mod's name in the Mods tab that opens it. |
@@ -67,7 +67,7 @@ A mod without a `Version` fails to load with `Error parsing file` in the log. So
 
 ## Example
 
-The example mod on [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce) has a basic `Info.json`. This one is for a mod that uses RocketLib:
+The example mod on [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce) has a basic `Info.json`. This one is for a mod that uses RocketLib:
 
 ```json
 {
@@ -98,7 +98,7 @@ If the method throws an exception, the mod doesn't load and the log shows three 
 [My Mod] Not loaded.
 ```
 
-The `[Exception]` line only has the type and message of the outer exception, which wraps the one your method threw, so it doesn't tell you what went wrong. [Getting the stack trace into the UMM log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log) shows how to log the actual exception.
+The `[Exception]` line only has the type and message of the outer exception, which wraps the one your method threw, so it doesn't tell you what went wrong. [Getting the stack trace into the UMM log](Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log) shows how to log the actual exception.
 
 `AssemblyName` and `EntryMethod` go together. Setting one without the other is an error, and the mod doesn't load. The `<Id>.dll` default counts as setting `AssemblyName`. A mod with neither loads no code.
 
@@ -106,9 +106,9 @@ The `[Exception]` line only has the type and message of the outer exception, whi
 
 Without `Requirements` or `LoadAfter`, UMM has nothing to order mods by, so a mod that uses RocketLib can end up loading before RocketLib.
 
-[broforce-tools](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script) (`bt`) never writes `Requirements` or `LoadAfter`. The `Info.json` that `bt create` makes has neither, even when it adds a RocketLib reference to the project. You'll need to add them by hand for RocketLib, BroMakerLib (Id `BroMaker`), or any other mod your code calls.
+[broforce-tools](Using-the-broforce-tools-Script) (`bt`) never writes `Requirements` or `LoadAfter`. The `Info.json` that `bt create` makes has neither, even when it adds a RocketLib reference to the project. You'll need to add them by hand for RocketLib, BroMakerLib (Id `BroMaker`), or any other mod your code calls.
 
-The dependencies you set on your package when [releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore) are separate. They make r2modman download [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/), but UMM never reads them, so they don't change load order.
+The dependencies you set on your package when [releasing on Thunderstore](Releasing-on-Thunderstore) are separate. They make r2modman download [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/), but UMM never reads them, so they don't change load order.
 
 ## Requirements
 
@@ -122,7 +122,7 @@ Required mods load first. When a required mod isn't installed, your mod doesn't 
 
 # Settings
 
-If you subclass `UnityModManager.ModSettings`, calling `Save` saves it to `UMM\Config\<Id>\Settings.xml`, and you load it with `ModSettings.Load<T>(modEntry)`. The example mod on the [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce) page does it this way. The upstream docs say settings are saved in the mod folder, but the fork saves them in the `Config` folder so updating a mod doesn't delete its settings.
+If you subclass `UnityModManager.ModSettings`, calling `Save` saves it to `UMM\Config\<Id>\Settings.xml`, and you load it with `ModSettings.Load<T>(modEntry)`. The example mod on the [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce) page does it this way. The upstream docs say settings are saved in the mod folder, but the fork saves them in the `Config` folder so updating a mod doesn't delete its settings.
 
 `modEntry.ConfigPath` is that `Config\<Id>` folder. Use it for any other files your mod saves:
 
@@ -143,13 +143,13 @@ UMM passes a `UnityModManager.ModEntry` to the entry method. Keep it in a static
 | `Info` | The parsed `Info.json` |
 | `Path` | The mod folder |
 | `ConfigPath` | The settings folder |
-| `Logger` | Writes to the UMM log, covered in [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) |
+| `Logger` | Writes to the UMM log, covered in [Debugging and Logs](Debugging-and-Logs) |
 | `Active` | Whether the mod is running |
 | `Enabled` | The on/off switch in UMM's Mods tab |
 
 # Callbacks
 
-You set callbacks in the entry method. UMM only calls the GUI and update callbacks while the mod is active. `OnToggle` gets called while the mod is still inactive, since UMM switches the mod on by calling it, and `OnUnload` runs after the mod is switched off for a reload. When one throws, UMM catches it and writes one line to the [UMM log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) with the exception type and message.
+You set callbacks in the entry method. UMM only calls the GUI and update callbacks while the mod is active. `OnToggle` gets called while the mod is still inactive, since UMM switches the mod on by calling it, and `OnUnload` runs after the mod is switched off for a reload. When one throws, UMM catches it and writes one line to the [UMM log](Debugging-and-Logs) with the exception type and message.
 
 | Callback | Type | When UMM calls it |
 | --- | --- | --- |

@@ -4,13 +4,13 @@ The [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) r
 
 This is the order you'll usually use it in:
 
-1. Set up your repo once with [bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo), then run [bt doctor](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-doctor) to check that it's set up to build.
-2. Create a mod or bro project from a template with [bt create](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-create).
-3. Build it, which [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) page covers. bt doesn't build anything itself.
-4. While you test, [bt log](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-log) prints the Unity Mod Manager log.
-5. To release it on Thunderstore, [bt init-thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-thunderstore) sets up the project's Thunderstore files and [bt package](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-package) makes the zip you upload.
+1. Set up your repo once with [bt init-repo](#bt-init-repo), then run [bt doctor](#bt-doctor) to check that it's set up to build.
+2. Create a mod or bro project from a template with [bt create](#bt-create).
+3. Build it, which [The Build System](The-Build-System) page covers. bt doesn't build anything itself.
+4. While you test, [bt log](#bt-log) prints the Unity Mod Manager log.
+5. To release it on Thunderstore, [bt init-thunderstore](#bt-init-thunderstore) sets up the project's Thunderstore files and [bt package](#bt-package) makes the zip you upload.
 
-The other commands find and install mods from Thunderstore ([bt search](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-search), [bt install](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-install)), keep track of your releases ([bt changelog](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-changelog), [bt unreleased](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-unreleased), [bt list](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-list), [bt deps](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-deps)), and check which published mods a change to RocketLib or BroMakerLib would break ([bt compat-check](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-compat-check)). For scripts, several commands can print JSON with `--json`, which [Scripting with bt](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#scripting-with-bt) covers.
+The other commands find and install mods from Thunderstore ([bt search](#bt-search), [bt install](#bt-install)), keep track of your releases ([bt changelog](#bt-changelog), [bt unreleased](#bt-unreleased), [bt list](#bt-list), [bt deps](#bt-deps)), and check which published mods a change to RocketLib or BroMakerLib would break ([bt compat-check](#bt-compat-check)). For scripts, several commands can print JSON with `--json`, which [Scripting with bt](#scripting-with-bt) covers.
 
 # Installing bt
 
@@ -85,7 +85,7 @@ If you installed bt through the NixOS module, the settings you set there (`repos
 
 # Setting up a repo
 
-A repo needs a few shared files before its projects can build. `bt init-repo` writes them, `bt doctor` checks that the setup works, and `bt update-build-files` keeps the shared files current. What those files do is covered on [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) page.
+A repo needs a few shared files before its projects can build. `bt init-repo` writes them, `bt doctor` checks that the setup works, and `bt update-build-files` keeps the shared files current. What those files do is covered on [The Build System](The-Build-System) page.
 
 ## bt init-repo
 
@@ -96,7 +96,7 @@ bt init-repo ../MyMods --game-path "C:/Users/YourName/AppData/Roaming/r2modmanPl
 
 `bt init-repo` sets up the repo in the current folder, or in the folder you give it, which it creates if it doesn't exist. It writes:
 
-* the [shared build files](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#build-file-revisions) from Broforce-Templates, `Scripts/BroforceModBuild.targets` among them
+* the [shared build files](The-Build-System#build-file-revisions) from Broforce-Templates, `Scripts/BroforceModBuild.targets` among them
 * a `Makefile` that builds every project it finds
 * a `.gitignore`, or the lines a `.gitignore` you already have is missing (`LocalBroforcePath.props`, `bin/`, `obj/` and `**/_ModContent/*.dll`)
 * `LocalBroforcePath.props`, with `BroforcePath` set to the folder your mods install into
@@ -129,7 +129,7 @@ bt doctor --json
 
 For the build tool, Linux needs `msbuild` on your PATH, or the command in the `MSBUILD` environment variable. On WSL it checks for the Visual Studio MSBuild that `Makefile.common` uses. On Windows any of these passes: `msbuild` on your PATH, a Visual Studio MSBuild that `vswhere` can find, or the .NET SDK.
 
-It exits with 1 when a check fails and 0 otherwise, warnings included. It reads the props files the way [the other commands do](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#how-bt-reads-your-props-files), so it won't see paths you set in `BroforceGlobal.targets`.
+It exits with 1 when a check fails and 0 otherwise, warnings included. It reads the props files the way [the other commands do](#how-bt-reads-your-props-files), so it won't see paths you set in `BroforceGlobal.targets`.
 
 Each check prints one line, and a failed check prints its fix on the line under it. Here's part of the output for a repo with no `BroforceMods` clone next to it, where `<repos>` is your `repos_parent`:
 
@@ -154,7 +154,7 @@ Each of these files has a `Revision:` comment near the top, and a file only gets
 * `--overwrite`: also replace a file that's at the same revision as bt's copy but has different content
 * `--force`: write even when a file it would replace has uncommitted changes
 
-Without `--force` it refuses to write anything when a file it would replace has uncommitted changes in git, and exits with 1. The [Build file revisions](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#build-file-revisions) section has more on these files.
+Without `--force` it refuses to write anything when a file it would replace has uncommitted changes in git, and exits with 1. The [Build file revisions](The-Build-System#build-file-revisions) section has more on these files.
 
 # Mods from Thunderstore
 
@@ -185,7 +185,7 @@ bt install UMM-UMM --version 1.1.0
 * `--version VERSION`: install this version instead of the latest. Dependencies always get their latest version, as in r2modman.
 * `--profile NAME`: install into this profile
 
-Without `--profile` it installs into the profile that `BroforcePath` points to, read from [your props files](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#how-bt-reads-your-props-files). If no props file sets `BroforcePath` it uses `Default`. If your `BroforcePath` points to the Steam game folder instead of a profile, you have to pass `--profile`.
+Without `--profile` it installs into the profile that `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files). If no props file sets `BroforcePath` it uses `Default`. If your `BroforcePath` points to the Steam game folder instead of a profile, you have to pass `--profile`.
 
 The profiles are in r2modman's own folder:
 
@@ -231,9 +231,9 @@ A `mod` or `bro` goes in `<repo>/<Name>/`, with the solution there and the proje
 
 Every type also gets a `Changelog.md` in `Releases/<Name>/` (or `Release/<Name>/` if the repo only has a `Release` folder). That's the project's release folder, where the Thunderstore files go.
 
-When you create a `mod` or `bro` in a repo without `Scripts/BroforceModBuild.targets`, `bt create` writes the same files [bt init-repo](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) does, each only if it's missing, `LibPath` included. It only writes `LocalBroforcePath.props` when it has a path to put in it, from `--game-path` or r2modman's Default profile, and it doesn't ask. When it can't, the next steps tell you to run `bt init-repo` with `--game-path`. It also doesn't register the repo, it prints the `bt config add-repo` command for that instead. In a repo that's already set up, `--game-path` isn't used, and bt warns you about any shared build file that differs from its copy.
+When you create a `mod` or `bro` in a repo without `Scripts/BroforceModBuild.targets`, `bt create` writes the same files [bt init-repo](#bt-init-repo) does, each only if it's missing, `LibPath` included. It only writes `LocalBroforcePath.props` when it has a path to put in it, from `--game-path` or r2modman's Default profile, and it doesn't ask. When it can't, the next steps tell you to run `bt init-repo` with `--game-path`. It also doesn't register the repo, it prints the `bt config add-repo` command for that instead. In a repo that's already set up, `--game-path` isn't used, and bt warns you about any shared build file that differs from its copy.
 
-Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-thunderstore) on the new project.
+Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](#bt-init-thunderstore) on the new project.
 
 For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it.
 
@@ -243,15 +243,15 @@ At the end it prints the next steps for that type, such as installing a library 
 
 `bt create -t bro` makes a bro in C#, built against BroMakerLib. `bt create -t json-bro` makes a bro defined only in JSON, with nothing to build. You write the JSON file as the Bro-Maker wiki's [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) page describes. In the folder your mods install into, a C# bro installs into `BroMaker_Storage/<Name>/` when you build it. A JSON bro installed from its Thunderstore package lands in `BroMaker_Storage/<Namespace>-<PackageName>/<Name>/`, because the package manager puts the package's files in a folder named after the package.
 
-A C# bro needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Gorzontrok/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper) for a repo that builds one solution.
+A C# bro needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Gorzontrok/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](The-Build-System#makefile-wrapper) for a repo that builds one solution.
 
 A new JSON bro starts with the template's placeholder sprites (`sprite.png`, `gunSprite.png`, `special.png`, `avatar.png` and `cutscene.png`). Replace them with your own and edit the bro's `.json` before you package it. `bt package` warns while the sprites are unchanged.
 
-Packaging works the same as for a mod, with the BroMaker rules [bt package](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-package) lists. The [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki) covers making the bro itself.
+Packaging works the same as for a mod, with the BroMaker rules [bt package](#bt-package) lists. The [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki) covers making the bro itself.
 
 # Building
 
-bt doesn't build projects itself. You build with Visual Studio, `msbuild`, `dotnet build` or `make`, and `BroforceModBuild.targets` copies the DLL into `_ModContent` and installs the project into your game every time. [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) page covers what a build does, [LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops), building on Windows and Linux, and the [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper).
+bt doesn't build projects itself. You build with Visual Studio, `msbuild`, `dotnet build` or `make`, and `BroforceModBuild.targets` copies the DLL into `_ModContent` and installs the project into your game every time. [The Build System](The-Build-System) page covers what a build does, [LocalBroforcePath.props](The-Build-System#localbroforcepathprops), building on Windows and Linux, and the [Makefile wrapper](The-Build-System#makefile-wrapper).
 
 # Reading the log
 
@@ -263,14 +263,14 @@ bt log --tail 50
 bt log --mod "My Mod" -f
 ```
 
-`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log.
+`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log.
 
 * `--tail N`: print only the last N lines
 * `--mod ID`: print only the lines the mod with this UMM `Id` logged, with the stack traces under them
 * `-f, --follow`: keep printing new lines until you press Ctrl+C. UMM empties the log when the game starts, and `-f` keeps following it across restarts
 * `--profile NAME`: read this r2modman profile's log instead
 
-The [Debugging and Logs](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs) page explains what's in the log.
+The [Debugging and Logs](Debugging-and-Logs) page explains what's in the log.
 
 # Releasing on Thunderstore
 
@@ -362,7 +362,7 @@ These only print a warning:
 * for a `wardrobe` or `json-bro`, one of its images is still the template's placeholder. A C# bro's template sprites don't get this warning
 * the DLL in `_ModContent` is older than your build output or your source files
 
-bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-deps) first so bt sees it. A bro's `BroMakerVersion` raises the BroMaker dependency the same way. These two raises happen even with `--no-update-deps`.
+bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](#bt-deps) first so bt sees it. A bro's `BroMakerVersion` raises the BroMaker dependency the same way. These two raises happen even with `--no-update-deps`.
 
 The zip is `<Namespace>-<PackageName>-<Version>.zip` in the release folder. Older zips there get moved into a `Previous Versions` folder. Inside the zip, the files from `_ModContent` (or the project folder for a wardrobe or JSON bro) are under `UMM/Mods/<Name>/`, `UMM/BroMaker_Storage/<Name>/` or `UMM/DM_Wardrobes/<Name>/`, depending on the type. `<Name>` is the project name, or `InstallFolderName` if the `.csproj` sets it. If you set `release_dir` in your config, the zip is copied there too, replacing the package's older zips there. Last, bt removes `(unreleased)` from the header in `Changelog.md`.
 
@@ -388,7 +388,7 @@ bt unreleased --package "My Mod" --package "My Bro"
 bt unreleased --package-all
 ```
 
-`bt unreleased` lists the projects whose changelog has an `(unreleased)` version, then lets you package some or all of them. It only lists projects that already have a `manifest.json`, so a project without Thunderstore files doesn't show up until you run [bt init-thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-thunderstore) on it. These are its options:
+`bt unreleased` lists the projects whose changelog has an `(unreleased)` version, then lets you package some or all of them. It only lists projects that already have a `manifest.json`, so a project without Thunderstore files doesn't show up until you run [bt init-thunderstore](#bt-init-thunderstore) on it. These are its options:
 
 * `--package NAME`: package this project without asking. You can pass it more than once
 * `--package-all`: package every unreleased project without asking
@@ -428,7 +428,7 @@ This one is for working on RocketLib or BroMakerLib. It checks which published m
 * `--with PATH`: use this `RocketLib.dll`, `BroMakerLib.dll` or `dnlib.dll` instead of the published one. You can pass it more than once
 * `--libs DIR`: the folder with the game's DLLs. Defaults to `BroforceMods/libs` in `repos_parent`
 
-The [Makefile wrapper](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#makefile-wrapper) has a `make compat-check` target for library repos.
+The [Makefile wrapper](The-Build-System#makefile-wrapper) has a `make compat-check` target for library repos.
 
 # Scripting with bt
 

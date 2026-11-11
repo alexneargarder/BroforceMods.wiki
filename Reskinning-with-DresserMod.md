@@ -6,7 +6,7 @@ DresserMod's docs call one look for one kind of object an attire. The kind of ob
 
 # Where DresserMod looks for wardrobes
 
-DresserMod reads attires from a folder called `DM_Wardrobes`, which is located next to the `Mods` folder. If you're using r2modman, it'll be at `UMM\DM_Wardrobes` in your [profile folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder). If the folder doesn't exist, DresserMod creates it when the game starts. It reads subfolders too, and wardrobe packages from Thunderstore are each installed in their own folder in there.
+DresserMod reads attires from a folder called `DM_Wardrobes`, which is located next to the `Mods` folder. If you're using r2modman, it'll be at `UMM\DM_Wardrobes` in your [profile folder](Finding-the-Mods-Folder). If the folder doesn't exist, DresserMod creates it when the game starts. It reads subfolders too, and wardrobe packages from Thunderstore are each installed in their own folder in there.
 
 How DresserMod reads a file depends on how its name ends:
 
@@ -32,11 +32,11 @@ Neither tab shows up until at least one attire has loaded. Until then the menu o
 - **Use Attires Stats** has to be on for `Stats` values to be applied. It's off by default.
 - **Create 'Attire' JSON File** and **Create 'Attire Collection' JSON File** write a blank `<name>.fa.json` or `<name>.ac.json` into `DM_Wardrobes`, using the name you enter in the text field.
 
-If a file fails to load, DresserMod writes its path and the error to [UMM's log](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs).
+If a file fails to load, DresserMod writes its path and the error to [UMM's log](Debugging-and-Logs).
 
 # Creating a wardrobe
 
-You can create a new wardrobe project with the [broforce-tools script](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script):
+You can create a new wardrobe project with the [broforce-tools script](Using-the-broforce-tools-Script):
 
 ```bash
 bt create -t wardrobe
@@ -53,13 +53,13 @@ If you aren't using `bt`, write the first attire file by hand or copy the one fr
 
 # Finding wearer and field names
 
-`Wearer` is the name of the object's class in the game's code, like `Rambro` or `MookTrooper`. A few objects share a class with other objects, so they get their own wearer names, for example `Scientist`, `MookStrong` and `SickPig`. The full list of those is in [Wearers.cs](https://github.com/Gorzontrok/Mods-Broforce/blob/main/DresserMod/Wearers.cs). To find an object's class, [look through the game's code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code).
+`Wearer` is the name of the object's class in the game's code, like `Rambro` or `MookTrooper`. A few objects share a class with other objects, so they get their own wearer names, for example `Scientist`, `MookStrong` and `SickPig`. The full list of those is in [Wearers.cs](https://github.com/Gorzontrok/Mods-Broforce/blob/main/DresserMod/Wearers.cs). To find an object's class, [look through the game's code](Viewing-Broforce's-Code).
 
 The keys in `Clothes` are fields on the wearer's class or one of its base classes that hold a `SpriteSM`, a `Material`, a texture, or an object with a renderer. For bros this includes `sprite` and `gunSprite`, which are both declared on `TestVanDammeAnim`, which every bro inherits from. `sprite` is protected, but DresserMod reads private and protected fields too.
 
 Other fields go in `Stats`, like `speed`.
 
-For the images, start from the vanilla texture, which you can [extract from the game](https://github.com/alexneargarder/BroforceMods/wiki/Extracting-Sprites-and-Sounds), and paint over it. DresserMod only swaps the texture, and the game still cuts each frame from the same pixel position as before, so you'll need to keep the same layout as the vanilla sheet.
+For the images, start from the vanilla texture, which you can [extract from the game](Extracting-Sprites-and-Sounds), and paint over it. DresserMod only swaps the texture, and the game still cuts each frame from the same pixel position as before, so you'll need to keep the same layout as the vanilla sheet.
 
 # Testing
 
@@ -73,10 +73,10 @@ To package a wardrobe for Thunderstore, run:
 bt package
 ```
 
-If you didn't set up Thunderstore metadata when you ran `bt create`, run `bt init-thunderstore` first. The options for both are on the `bt` page, under [bt init-thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-thunderstore) and [bt package](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-package).
+If you didn't set up Thunderstore metadata when you ran `bt create`, run `bt init-thunderstore` first. The options for both are on the `bt` page, under [bt init-thunderstore](Using-the-broforce-tools-Script#bt-init-thunderstore) and [bt package](Using-the-broforce-tools-Script#bt-package).
 
 The zip contains the wardrobe folder at `UMM/DM_Wardrobes/<project name>/`. Its manifest lists UMM and DresserMod as dependencies, so when someone installs your wardrobe, r2modman installs DresserMod for them, and RocketLib along with it.
 
 `bt package` stops with an error if a `.fa.json` file's `Wearer` is empty (it doesn't check `.ac.json` files), and warns you if `placeholder.png` is still the template's image.
 
-To upload the zip and release updates, follow [Releasing on Thunderstore](https://github.com/alexneargarder/BroforceMods/wiki/Releasing-on-Thunderstore).
+To upload the zip and release updates, follow [Releasing on Thunderstore](Releasing-on-Thunderstore).

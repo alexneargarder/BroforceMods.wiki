@@ -1,6 +1,6 @@
 > Parts of this page describe RocketLib 2.4.4, which isn't released yet.
 
-The class and method names on this page are from the game's code (`Assembly-CSharp.dll`), and [Game-Code-Structure](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure) shows how to find them.
+The class and method names on this page are from the game's code (`Assembly-CSharp.dll`), and [Game-Code-Structure](Game-Code-Structure) shows how to find them.
 
 ## Testing with a second player
 
@@ -103,7 +103,7 @@ When the class isn't found, the receiving game fails reading that batch of RPCs 
 
 `Networking.Networking.Instantiate` creates the object on your game, and `InstantiateSceneOwned` gives the object to the host's game, like enemies.
 
-It only takes the game's own spawnable prefabs, the ones in `InstantiationController.PrefabList`, loaded from the game's `spawnables` asset ([Game-Code-Structure](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure) shows how to find a prefab by name). A prefab your mod created or copied at runtime isn't in the list, so `Networking.Instantiate` spawns nothing and returns `null`. `ProjectileController.SpawnProjectileOverNetwork` and `SpawnGrenadeOverNetwork` use it, so they throw a `NullReferenceException`.
+It only takes the game's own spawnable prefabs, the ones in `InstantiationController.PrefabList`, loaded from the game's `spawnables` asset ([Game-Code-Structure](Game-Code-Structure) shows how to find a prefab by name). A prefab your mod created or copied at runtime isn't in the list, so `Networking.Instantiate` spawns nothing and returns `null`. `ProjectileController.SpawnProjectileOverNetwork` and `SpawnGrenadeOverNetwork` use it, so they throw a `NullReferenceException`.
 
 ### `IsMine`
 

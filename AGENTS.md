@@ -31,7 +31,7 @@ The wiki covers Broforce modding in general. What a reader needs BroMakerLib for
 ## Navigation
 
 - Home's `# Table of Contents` and `_Sidebar` list the same entries, in the same order and with the same link text, under the same sections, which follow the order a modder needs the pages in. The sections are `##` headings in Home and `###` in `_Sidebar`, below its Home link. Home may put a one-line description under an entry as a nested bullet, `_Sidebar` never.
-- Every page other than Home, `_Sidebar`, `_Footer`, the squash-merge message template and this file is linked from both Home and `_Sidebar` by absolute URL. A new page adds its entry to both, in the section where a modder needs it, or in a new section placed at the same position in both.
+- Every page other than Home, `_Sidebar`, `_Footer`, the squash-merge message template and this file is linked from both Home and `_Sidebar`. A new page adds its entry to both, in the section where a modder needs it, or in a new section placed at the same position in both.
 - Navigation text may differ from the filename. To rename a page for readers, change its link text in Home and `_Sidebar`, never its filename: other repos' docs and posts outside GitHub link the filename, and nothing here updates them.
 - Deleting a page removes its entries from Home and `_Sidebar` and every link to it from the other pages and from the Bro-Maker wiki (search both for its filename).
 - Keep Home's first line, which sends custom-bro makers to the Bro-Maker wiki. `_Footer` holds only the Discord help line and the Bro-Maker wiki link.
@@ -39,9 +39,9 @@ The wiki covers Broforce modding in general. What a reader needs BroMakerLib for
 
 ## Links
 
-- Link this wiki's pages and sections by absolute URL, sections of the same page included: `[LocalBroforcePath.props](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#localbroforcepathprops)`. The page part is the filename without `.md`, spelled exactly, case and apostrophe included. `[[Page Name]]` links render too, but write new links as absolute URLs. No relative links.
+- Link this wiki's pages and sections with a relative markdown link, the page's filename without `.md` and then the anchor if there is one: `[LocalBroforcePath.props](The-Build-System#localbroforcepathprops)`. Spell the filename exactly, case and apostrophe included, and leave `.md` off, since a link that has it opens the page's raw markdown instead of the page. A section of the same page is `[text](#anchor)`. Never link this wiki's own pages by full URL or with `[[Page Name]]`.
 - A heading's anchor is its text lowercased, with every character other than letters, digits, spaces, `-` and `_` dropped (backticks and dots included) and each space turned into `-`. A repeated heading gets `-1`, `-2` and so on. Rewording a heading changes its anchor: search the pages for the old `#anchor` and fix each link.
-- Link Bro-Maker wiki pages the same way, like [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File).
+- Link Bro-Maker wiki pages by full URL, like [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File).
 
 ## Images
 

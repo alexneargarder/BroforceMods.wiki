@@ -1,4 +1,4 @@
-This page walks through setting up a mod project by hand. If you'd rather skip the manual setup, `bt create -t mod` from [broforce-tools](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script) creates the project for you and sets up the build system so you don't have to copy your `.dll` to the mods folder on every build. [`bt init-repo`](https://github.com/alexneargarder/BroforceMods/wiki/Using-the-broforce-tools-Script#bt-init-repo) writes `LocalBroforcePath.props` with your `BroforcePath`, asking for the folder if it can't find one, and `bt create` in a repo that isn't set up yet writes it too when it finds one. For the reference DLLs, have a BroforceMods or Broforce-Templates clone next to your repo (or set `LibPath`), as [LibPath](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System#libpath) on The Build System page describes.
+This page walks through setting up a mod project by hand. If you'd rather skip the manual setup, `bt create -t mod` from [broforce-tools](Using-the-broforce-tools-Script) creates the project for you and sets up the build system so you don't have to copy your `.dll` to the mods folder on every build. [`bt init-repo`](Using-the-broforce-tools-Script#bt-init-repo) writes `LocalBroforcePath.props` with your `BroforcePath`, asking for the folder if it can't find one, and `bt create` in a repo that isn't set up yet writes it too when it finds one. For the reference DLLs, have a BroforceMods or Broforce-Templates clone next to your repo (or set `LibPath`), as [LibPath](The-Build-System#libpath) on The Build System page describes.
 
 # Creating a Visual Studio Project
 In Visual Studio 2022, click Create a new project.
@@ -7,7 +7,7 @@ In Visual Studio 2022, click Create a new project.
 Choose the Class Library (.NET Framework) template
 ![tutorial2](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-class-library-template.png)
 
-Name your mod whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#installing-visual-studio)
+Name your mod whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](Setting-Up-a-Development-Environment#installing-visual-studio)
 ![tutorial3](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-framework-version-mod.png)
 
 # Adding Required References
@@ -26,7 +26,7 @@ Download the DLLs in [this folder on my repo](https://github.com/alexneargarder/
 * `UnityEngine.UI.dll`
 * `UnityModManager.dll`
 
-The other DLLs in `libs/` (such as the extra `UnityEngine.*` modules, `Assembly-CSharp-firstpass.dll`, `Rewired_Core.dll`, `BitCode.dll`, `BitCode.AssetManagement.dll`, `mcs.dll`, `Newtonsoft.Json.dll`) are for mods that need them. Add `Newtonsoft.Json.dll` if your mod does JSON work or depends on BroMakerLib or RocketLib. Otherwise, ignore them unless you find you need one. The `.xml` files with the same names as the DLLs give Visual Studio its [descriptions of methods and fields](https://github.com/alexneargarder/BroforceMods/wiki/Setting-Up-a-Development-Environment#intellisense-descriptions), so download those into the same folder too.
+The other DLLs in `libs/` (such as the extra `UnityEngine.*` modules, `Assembly-CSharp-firstpass.dll`, `Rewired_Core.dll`, `BitCode.dll`, `BitCode.AssetManagement.dll`, `mcs.dll`, `Newtonsoft.Json.dll`) are for mods that need them. Add `Newtonsoft.Json.dll` if your mod does JSON work or depends on BroMakerLib or RocketLib. Otherwise, ignore them unless you find you need one. The `.xml` files with the same names as the DLLs give Visual Studio its [descriptions of methods and fields](Setting-Up-a-Development-Environment#intellisense-descriptions), so download those into the same folder too.
 
 Next you'll need to right-click on References, Click Add Reference..., click Browse..., navigate to the folder you created, select the DLLs listed above to add them, and then click Ok.
 
@@ -179,7 +179,7 @@ namespace EXAMPLE_MOD
 After you have copied that code, or written your own based off of it, you should click on Build > Build Solution to compile your project. 
 
 # Loading Your Mod
-Next you should attempt to load your mod in-game. Find your [Broforce mods folder](https://github.com/alexneargarder/BroforceMods/wiki/Finding-the-Mods-Folder).
+Next you should attempt to load your mod in-game. Find your [Broforce mods folder](Finding-the-Mods-Folder).
 
 Create a folder inside it for your mod. If you don't see a mods folder at all, make sure you've installed [Unity Mod Manager](https://thunderstore.io/c/broforce/p/UMM/UMM/) through r2modman and started the game with r2modman's Start modded button at least once after installing.
 
@@ -202,10 +202,10 @@ The AssemblyName should match the name of the dll for your mod.
 
 The EntryMethod should be "the namespace of your mod.the main class of your mod.the function UMM calls to load your mod", like `EXAMPLE_MOD.Main.Load` here.
 
-The other Info.json fields are listed on the [Unity Mod Manager Reference](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference) page.
+The other Info.json fields are listed on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page.
 
 After you've copied the DLL and created the Info.json file, you can start Broforce with r2modman's Start modded button and see if your mod loads. By default the Unity Mod Manager window opens when the game starts (Ctrl+F10 opens and closes it), and your mod should be listed on its Mods tab.
 
 # Automating the Build and Install Step
 
-Copying the DLL every time you make a change is tedious. [The Build System](https://github.com/alexneargarder/BroforceMods/wiki/The-Build-System) page covers the `BroforceModBuild.targets` build system, which compiles your project and installs it into the mods folder every time you build, so you don't have to do it by hand.
+Copying the DLL every time you make a change is tedious. [The Build System](The-Build-System) page covers the `BroforceModBuild.targets` build system, which compiles your project and installs it into the mods folder every time you build, so you don't have to do it by hand.

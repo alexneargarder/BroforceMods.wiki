@@ -3,10 +3,10 @@ Harmony is a library for patching or replacing .NET methods during runtime. It's
 
 This page covers the parts of Harmony I use to make Broforce mods, but if you would like an in-depth look at what Harmony can do, you can read the [official documentation.](https://harmony.pardeike.net/v2/articles/intro.html)
 
-Your patches get applied by the `harmony.PatchAll(assembly)` line in your mod's `Load` method, which you can see on the [Creating a Unity Mod Manager Mod for Broforce](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce) page. `PatchAll` applies each class in your mod's DLL that has a `[HarmonyPatch]` attribute, so there's nothing else you need to do to register them.
+Your patches get applied by the `harmony.PatchAll(assembly)` line in your mod's `Load` method, which you can see on the [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce) page. `PatchAll` applies each class in your mod's DLL that has a `[HarmonyPatch]` attribute, so there's nothing else you need to do to register them.
 
 # Patches
-In order to use Harmony, you have to create a patch. The two types of patches you'll use most are prefix and postfix. Prefix patches run before the patched method, and postfix patches run afterwards. Harmony also has transpilers, finalizers and reverse patches, which are covered [further down](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#other-kinds-of-patches).
+In order to use Harmony, you have to create a patch. The two types of patches you'll use most are prefix and postfix. Prefix patches run before the patched method, and postfix patches run afterwards. Harmony also has transpilers, finalizers and reverse patches, which are covered [further down](#other-kinds-of-patches).
 
 ## Prefix Patches
 A prefix patch could look like this. This patch simply writes a message to the log when the player presses the gesture button, which is the flex button.
@@ -167,7 +167,7 @@ static class TestVanDammeAnim_Gib_Patch
 
 The opposite case is when a child class overrides the method. A patch on the parent's version only runs for the child if the child's override calls `base.MethodName()`. So for example `RemoteControlExplosiveCar` overrides `CheckInput` with an empty method, which means a patch on `TestVanDammeAnim.CheckInput` never runs for the RC car. To change the RC car too, patch its own override as well, with `[HarmonyPatch(typeof(RemoteControlExplosiveCar), "CheckInput")]`.
 
-You can find out where a method is declared, and whether a class overrides it, by [looking through the game's decompiled code](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code).
+You can find out where a method is declared, and whether a class overrides it, by [looking through the game's decompiled code](Viewing-Broforce's-Code).
 
 ## Properties
 
@@ -278,7 +278,7 @@ static class TestVanDammeAnim_Stun_Transpiler
 }
 ```
 
-To see the IL you'd be matching against, you can switch the language in [dnSpyEx](https://github.com/alexneargarder/BroforceMods/wiki/Viewing-Broforce's-Code) from C# to IL.
+To see the IL you'd be matching against, you can switch the language in [dnSpyEx](Viewing-Broforce's-Code) from C# to IL.
 
 For longer searches through the instructions, Harmony has [`CodeMatcher`](https://harmony.pardeike.net/v2/articles/patching-transpiler-matcher.html). RocketLib's [`NetworkPatches.cs`](https://github.com/Gorzontrok/RocketLib/blob/main/RocketLib/Network/NetworkPatches.cs) has transpilers that use it, one of them replacing a `Type.GetMethod` call in the game's `RPCSecurity.IsAllowed`.
 
@@ -346,7 +346,7 @@ Prefixes run in order of [priority](https://harmony.pardeike.net/v2/articles/pri
 
 You can set the priority by adding `[HarmonyPriority(Priority.High)]` to the patch method.
 
-You can also use `[HarmonyBefore("id")]` or `[HarmonyAfter("id")]` to order your patch relative to another mod's Harmony ID. The Harmony ID is the string that mod passed to `new Harmony(...)`. Mods made from the template pass in the `Id` from their [Info.json](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference), and BroMakerLib uses `"BroMakerLib"`.
+You can also use `[HarmonyBefore("id")]` or `[HarmonyAfter("id")]` to order your patch relative to another mod's Harmony ID. The Harmony ID is the string that mod passed to `new Harmony(...)`. Mods made from the template pass in the `Id` from their [Info.json](Unity-Mod-Manager-Reference), and BroMakerLib uses `"BroMakerLib"`.
 
 When a prefix returns false, the original method gets skipped. Later prefixes get skipped too if they return `bool`, take a `ref` or `out` argument, or take an argument of a class type (like `Grenade` or `MonoBehaviour`). Later prefixes that return `void` and only take `__instance`, `__state`, and arguments like `int`, `float`, or `bool` will still run. Postfixes always run.
 
@@ -395,13 +395,13 @@ If you're changing a return value, you should do it in a postfix, because a post
 
 If you want to see which mods have patched a method, [`Harmony.GetPatchInfo`](https://harmony.pardeike.net/v2/articles/basics.html#checking-for-existing-patches) lists every patch on it with its owner (the Harmony ID) and priority, which you'll need to log from your mod after the game has loaded the other mods.
 
-If you're not sure which mod is causing a problem, you can narrow it down by [disabling other mods](https://github.com/alexneargarder/BroforceMods/wiki/Debugging-and-Logs).
+If you're not sure which mod is causing a problem, you can narrow it down by [disabling other mods](Debugging-and-Logs).
 
 # When a patch fails to apply
 
 `PatchAll` stops at the first patch class it can't apply and throws an exception. The patch classes it got to before that one stay applied, and the rest never get applied.
 
-If you don't have a try/catch around it, the exception leaves `Load`, so the mod doesn't load and the UMM log shows the three lines from [Entry method](https://github.com/alexneargarder/BroforceMods/wiki/Unity-Mod-Manager-Reference#entry-method). Those don't tell you which patch failed or why, because Harmony's error is the inner exception, which UMM doesn't write to the log.
+If you don't have a try/catch around it, the exception leaves `Load`, so the mod doesn't load and the UMM log shows the three lines from [Entry method](Unity-Mod-Manager-Reference#entry-method). Those don't tell you which patch failed or why, because Harmony's error is the inner exception, which UMM doesn't write to the log.
 
 To get Harmony's message into the log, you can catch the exception around `PatchAll` and log the whole thing with `ToString()`. Use `modEntry.Logger` for this, because the template only sets `mod` after `PatchAll`, so `Main.Log` doesn't work yet inside this catch. This needs `using System;` as well:
 
@@ -428,7 +428,7 @@ These are some of the messages you might see and what usually causes them:
 
 | Message contains | Cause |
 | --- | --- |
-| `Undefined target method for patch method` | The method name is misspelled, or the method is from a [parent class](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#methods-from-a-parent-class) and the class you named doesn't declare it |
-| `Ambiguous match for HarmonyMethod` | The method is [overloaded](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#overloaded-methods), so you need to add the argument types |
+| `Undefined target method for patch method` | The method name is misspelled, or the method is from a [parent class](#methods-from-a-parent-class) and the class you named doesn't declare it |
+| `Ambiguous match for HarmonyMethod` | The method is [overloaded](#overloaded-methods), so you need to add the argument types |
 | `Parameter "x" not found in method` | One of your patch's arguments has a name that doesn't match any argument of the original method. The names have to match exactly, matching types isn't enough. |
 | `No such field defined in class` | The name after `___` doesn't match a field of the class or any of its parents |
