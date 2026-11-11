@@ -110,7 +110,7 @@ static void OnUpdate(UnityModManager.ModEntry modEntry, float dt)
 }
 ```
 
-You can do the same thing in a patch method or in your entry method.
+You can do the same thing in a patch method or in your entry method. If the exception comes from a game method you've patched, a [finalizer](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#finalizers) gets it and can log it the same way.
 
 # Reading a stack trace
 

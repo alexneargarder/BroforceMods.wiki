@@ -12,6 +12,11 @@
   - [How do I get each player's bro?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-each-players-bro)
   - [How do I get a prefab by its resource name?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-get-a-prefab-by-its-resource-name)
   - [How do I check for ground below a bro?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-check-for-ground-below-a-bro)
+- [Harmony patches](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#harmony-patches)
+  - [How do I call a private method or use a private field?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-call-a-private-method-or-use-a-private-field)
+  - [Why isn't my patch working?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#why-isnt-my-patch-working)
+  - [How do I change something in the middle of a method?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-change-something-in-the-middle-of-a-method)
+  - [How do I make my patch work with another mod that patches the same method?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-make-my-patch-work-with-another-mod-that-patches-the-same-method)
 - [Logs and debugging](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#logs-and-debugging)
   - [How do I find the logs?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-find-the-logs)
   - [How do I write to the log from my mod?](https://github.com/alexneargarder/BroforceMods/wiki/FAQ#how-do-i-write-to-the-log-from-my-mod)
@@ -121,6 +126,38 @@ if ( Physics.Raycast( new Vector3( bro.X, bro.Y + 5f, 0f ), Vector3.down, out hi
 `Map.groundLayer` includes Ground, IndestructibleGround and LargeObjects, but not platforms. If you want to check what the bro itself stands on, including platforms and closed doors and hatches, pass `bro.GetGroundLayer()` as the mask instead. That one leaves out platforms while the bro is holding down. If you only need to know whether the bro is standing on something, just use `bro.IsOnGround()`.
 
 `Main.Log` is the logging method from the mod template's `Main` class ([Creating a basic mod](https://github.com/alexneargarder/BroforceMods/wiki/Creating-a-Unity-Mod-Manager-Mod-for-Broforce#creating-a-basic-mod)). The other masks and layers are in [Layers](https://github.com/alexneargarder/BroforceMods/wiki/Game-Code-Structure#layers).
+
+## Harmony patches
+
+### How do I call a private method or use a private field?
+
+Inside a patch, add a parameter with the field's name and `___` in front of it (add `ref` if you want to change it), but that only works for fields. For a private method, call Harmony's `Traverse` or `AccessTools` on `__instance`, or use a reverse patch. Outside a patch you can use those too. For code that runs often, look the member up once and keep it in a static field.
+
+See [Accessing private fields and methods](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#accessing-private-fields-and-methods).
+
+<br>
+
+### Why isn't my patch working?
+
+Check first whether it applied. `PatchAll` stops at the first patch class it can't apply and throws, and without a try/catch your mod doesn't load and the UMM log doesn't say which patch failed or why. So wrap `harmony.PatchAll(assembly)` in a try/catch and log `ex.ToString()` with `modEntry.Logger.Error`. The usual causes are a misspelled method name, a method that's declared on a parent class, an overloaded method without its argument types, or patch parameter names that don't match the original's. If it applied but never runs for some objects, check whether their class overrides the method without calling `base`, and patch that override too.
+
+See [When a patch fails to apply](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#when-a-patch-fails-to-apply) and [Methods from a parent class](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#methods-from-a-parent-class).
+
+<br>
+
+### How do I change something in the middle of a method?
+
+Use a transpiler, which edits the original method's IL instructions. Harmony runs it while it builds the patched method rather than on each call, so a `Main.enabled` check doesn't belong in it, and switching the mod off in UMM doesn't undo it. To make it follow the switch, have the transpiler insert a call to a static method of yours that checks `Main.enabled` each time it runs.
+
+See [Transpilers](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#transpilers). Finalizers and reverse patches are in [Other kinds of patches](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#other-kinds-of-patches).
+
+<br>
+
+### How do I make my patch work with another mod that patches the same method?
+
+Harmony combines every mod's patches on a method, and you can set the order with a priority (`[HarmonyPriority(Priority.High)]`) or with `[HarmonyBefore("id")]` / `[HarmonyAfter("id")]` and the other mod's Harmony ID. A prefix that returns false skips the original and some of the later prefixes, but postfixes always run. `Harmony.GetPatchInfo` lists the patches on a method with their owner and priority.
+
+See [When two mods patch the same method](https://github.com/alexneargarder/BroforceMods/wiki/Patching-Functions-Using-Harmony#when-two-mods-patch-the-same-method).
 
 ## Logs and debugging
 
