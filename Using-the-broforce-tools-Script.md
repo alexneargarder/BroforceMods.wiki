@@ -193,6 +193,7 @@ The profiles are in r2modman's own folder:
 
 * **Windows:** `%APPDATA%\r2modmanPlus-local\Broforce`
 * **Linux:** `~/.config/r2modmanPlus-local/Broforce`
+* **Linux, Flatpak r2modman:** `~/.var/app/io.github.ebkr.r2modman/config/r2modmanPlus-local/Broforce`, which bt uses when `~/.var/app/io.github.ebkr.r2modman` exists and `~/.config/r2modmanPlus-local` doesn't
 
 A profile in that folder is created if it doesn't exist yet. If you've moved r2modman's data folder somewhere else, bt can only reach it through `BroforcePath`. When `BroforcePath` is a profile's `UMM` folder in that data folder, `bt install` installs there, and `--profile` picks another profile in the same data folder. A profile there has to exist already. Otherwise bt always uses the folder above.
 
