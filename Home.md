@@ -36,6 +36,11 @@ If you don't want to write code, there are two routes that don't need any: a [JS
   * Harmony is what we use to actually change the game's code.
 * [Extracting Sprites and Sounds](Extracting-Sprites-and-Sounds)
 
+## Libraries
+* [RocketLib](RocketLib)
+  * [Keybindings](RocketLib-Keybindings)
+  * [Mod Settings](RocketLib-Mod-Settings)
+
 ## Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
 * [Creating a Bro Via a JSON File (Bro-Maker wiki)](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)

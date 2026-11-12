@@ -14,6 +14,11 @@
 * [Patching Functions Using Harmony](Patching-Functions-Using-Harmony)
 * [Extracting Sprites and Sounds](Extracting-Sprites-and-Sounds)
 
+### Libraries
+* [RocketLib](RocketLib)
+  * [Keybindings](RocketLib-Keybindings)
+  * [Mod Settings](RocketLib-Mod-Settings)
+
 ### Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
 * [Creating a Bro Via a JSON File (Bro-Maker wiki)](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)

@@ -29,6 +29,10 @@
   - [How do I release my mod on Thunderstore?](#how-do-i-release-my-mod-on-thunderstore)
   - [How do I update my mod when a RocketLib or BroMaker update breaks it?](#how-do-i-update-my-mod-when-a-rocketlib-or-bromaker-update-breaks-it)
   - [Why isn't my mod showing up on Thunderstore after uploading it?](#why-isnt-my-mod-showing-up-on-thunderstore-after-uploading-it)
+- [RocketLib](#rocketlib)
+  - [How do I use RocketLib in my mod?](#how-do-i-use-rocketlib-in-my-mod)
+  - [How do I add a custom keybinding?](#how-do-i-add-a-custom-keybinding)
+  - [How do I save my mod's settings?](#how-do-i-save-my-mods-settings)
 
 ---
 
@@ -235,3 +239,27 @@ See [Dependency updates](Releasing-on-Thunderstore#dependency-updates).
 Normally your mod will show up right away, so if it doesn't, check its page for a "Package rejected" notice. Thunderstore sometimes rejects packages that are fine, and you can get yours approved by posting in the `rejected-uploads` forum on [Thunderstore's Discord](https://discord.thunderstore.io/) with a link to it.
 
 See [Rejected uploads](Releasing-on-Thunderstore#rejected-uploads).
+
+## RocketLib
+
+### How do I use RocketLib in my mod?
+
+Add a reference to RocketLib in your `.csproj`, which `bt create` does for you when you pass `--with-rocketlib` (`-r`). Then install RocketLib through r2modman in the profile you test with, and list it in `Requirements` and `LoadAfter` in your `Info.json`, since bt doesn't write those.
+
+See [Adding RocketLib to a project](RocketLib#adding-rocketlib-to-a-project) and [Info.json](RocketLib#infojson).
+
+<br>
+
+### How do I add a custom keybinding?
+
+`AllModKeyBindings.LoadKeyBinding(modName, keyName)` (namespace `RocketLib`) returns a `KeyBindingForPlayers`, and you check it with `IsDown(player)` or `PressedDown(player)`. Its `OnGUI(out int player)` draws rebind buttons in the UMM window.
+
+See [Creating a keybinding](RocketLib-Keybindings#creating-a-keybinding).
+
+<br>
+
+### How do I save my mod's settings?
+
+With UMM, subclass `UnityModManager.ModSettings`, load it with `ModSettings.Load<T>(modEntry)`, and call `Save` from `OnSaveGUI`. RocketLib's `JsonModSettings` uses a JSON file with a version number instead, and migrates the file when you raise its version.
+
+See [Settings](Unity-Mod-Manager-Reference#settings) and [RocketLib Mod Settings](RocketLib-Mod-Settings).
