@@ -121,7 +121,7 @@ if ( Physics.Raycast( new Vector3( bro.X, bro.Y + 5f, 0f ), Vector3.down, out hi
 }
 ```
 
-`bro` is any `TestVanDammeAnim`, like a player's `character` (see [How do I get each player's bro?](#how-do-i-get-each-players-bro)). `X` and `Y` are the bro's position, with `Y` at its feet. The ray starts 5 units above the feet and goes 16 down. The game uses 3D physics, so it's `Physics.Raycast`, not `Physics2D`.
+`bro` is any `TestVanDammeAnim`, like a player's `character` (see [How do I get each player's bro?](#how-do-i-get-each-players-bro)). `X` and `Y` are the bro's position, with `Y` at its feet. The ray starts 5 units above the feet and goes 16 down. The game uses 3D physics, so it's `Physics.Raycast`, not `Physics2D`. `Physics` and `RaycastHit` are in `UnityEngine.PhysicsModule.dll`, so add a reference to it from `libs` if your project doesn't have one.
 
 `Map.groundLayer` includes Ground, IndestructibleGround and LargeObjects, but not platforms. If you want to check what the bro itself stands on, including platforms and closed doors and hatches, pass `bro.GetGroundLayer()` as the mask instead. That one leaves out platforms while the bro is holding down. If you only need to know whether the bro is standing on something, just use `bro.IsOnGround()`.
 

@@ -28,7 +28,7 @@ To view the game's code, open dnSpyEx, click File, click Open..., and select Bro
 
 The "-" section contains the classes that don't have a namespace. The rest are in the named namespaces listed next to it. In ILSpy you open the DLL the same way, with File then Open.
 
-dnSpyEx can search the assembly for classes, methods and strings, and its Analyze command shows where a method is called or a class is used. ILSpy can search for types, methods and properties, and with its search mode set to Constant it also finds string and number constants. In both of them, clicking on a type or method in the code takes you to it.
+dnSpyEx can search the assembly for classes and methods, and with Search For set to Number/String it also finds strings. Its Analyze command shows where a method is called or a class is used. ILSpy can search for types, methods and properties, and with its search mode set to Constant it also finds string and number constants. In both of them, clicking on a type or method in the code takes you to it.
 
 ![dnSpyEx showing Broforce's classes](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/dnspy-broforce-code.png)
 

@@ -43,7 +43,7 @@ When installing Visual Studio 2022, be sure to check the .NET desktop developmen
 
 After that, install [.NET Framework 3.5](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net35-sp1). Without it, .NET Framework 3.5 won't be in Visual Studio's framework list when you create your project.
 
-The other tools should be self-explanatory to install. If you have trouble installing r2modman, Unity Mod Manager or RuntimeUnityEditor, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
+The other tools should be self-explanatory to install. If you have trouble installing r2modman or Unity Mod Manager, you can look at [this guide](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447) for detailed installation instructions.
 
 # Setting Up Your Profile and Repo
 

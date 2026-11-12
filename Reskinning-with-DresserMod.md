@@ -53,7 +53,7 @@ If you aren't using `bt`, write the first attire file by hand or copy the one fr
 
 # Finding wearer and field names
 
-`Wearer` is the name of the object's class in the game's code, like `Rambro` or `MookTrooper`. A few objects share a class with other objects, so they get their own wearer names, for example `Scientist`, `MookStrong` and `SickPig`. The full list of those is in [Wearers.cs](https://github.com/Gorzontrok/Mods-Broforce/blob/main/DresserMod/Wearers.cs). To find an object's class, [look through the game's code](Viewing-Broforce's-Code).
+`Wearer` is the name of the object's class in the game's code, like `Rambro` or `MookTrooper`. A few objects share a class with other objects, so they get their own wearer names, for example `Scientist`, `MookStrong` and `SickPig`. The full list of those is in [Wearers.cs](https://github.com/Gorzontrok/Mods-Broforce/blob/main/DresserMod/Wearers.cs). `MechBrown` is in that list but never matches, so the brown mech's `Wearer` is `MookArmouredGuy`. To find an object's class, [look through the game's code](Viewing-Broforce's-Code).
 
 The keys in `Clothes` are fields on the wearer's class or one of its base classes that hold a `SpriteSM`, a `Material`, a texture, or an object with a renderer. For bros this includes `sprite` and `gunSprite`, which are both declared on `TestVanDammeAnim`, which every bro inherits from. `sprite` is protected, but DresserMod reads private and protected fields too.
 

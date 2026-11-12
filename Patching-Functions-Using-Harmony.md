@@ -41,7 +41,7 @@ static class Player_GetInput_Patch
 }
 ```
 
-If you change the value of the parameters in the prefix patch, that change will be carried over to the original method when it's executed.
+If you change the value of the parameters in the prefix patch, that change will be carried over to the original method when it's executed. `GetInput` overwrites those values though, so if you wanted to change the player's input you'd need to do it in a postfix.
 
 You can also have a prefix patch that completely replaces the original method:
 ```csharp

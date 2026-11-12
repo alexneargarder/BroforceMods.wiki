@@ -1,3 +1,5 @@
+> Parts of this page describe BroMaker 2.7.0, which isn't released yet.
+
 The [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) repo provides the broforce-tools command line tool, `bt`. The overview below covers what you use it for, and the rest of the page goes through each command and its options.
 
 # Overview

@@ -148,7 +148,7 @@ The name format is `<bundle>:<asset name>`. The bundle is one of the `<bundle>.a
 Grenade grenade = InstantiationController.GetPrefabFromResourceName( "networkobjects:Grenade" ).GetComponent<Grenade>();
 ```
 
-For assets that aren't a `GameObject`, like materials, textures and sounds, you can use `GameSystems.ResourceManager.LoadAssetSync<T>(name)` instead. It's in the `TFBGames.Systems` namespace and takes the same name format, for example `sharedtextures:GrenadeIcon`, which is a `Material`.
+For assets that aren't a `GameObject`, like materials, textures and sounds, you can use `GameSystems.ResourceManager.LoadAssetSync<T>(name)` instead. It's in the `TFBGames.Systems` namespace, needs a reference to `BitCode.AssetManagement.dll` from `libs`, and takes the same name format, for example `sharedtextures:GrenadeIcon`, which is a `Material`.
 
 To see the names of the game's spawnable prefabs, go through `InstantiationController.PrefabManifest.Spawnables`. It only has the prefabs from `networkobjects` and `expendabros`, so materials, textures, sounds and the other bundles aren't in it. Each one's `ResourceName` is in this format, so you can print them like this:
 
@@ -159,7 +159,7 @@ foreach ( var spawnable in InstantiationController.PrefabManifest.Spawnables )
 }
 ```
 
-For the other bundles, `GameSystems.BundleManager["sharedtextures"].GetAllAssetNames()` lists a bundle's assets as full lowercase paths, like `assets/world/heroes/3d avatars/grenadeicon.mat`, and needs a reference to `BitCode.dll`. The name to load is the file name without its extension, in any case, and when a `.mat` and a `.png` share a name, the type you pass to `LoadAssetSync<T>` picks which one you get.
+For the other bundles, `GameSystems.BundleManager["sharedtextures"].GetAllAssetNames()` lists a bundle's assets as full lowercase paths, like `assets/world/heroes/3d avatars/grenadeicon.mat`, and needs a reference to `BitCode.dll`. The name to load is the file name without its extension, in any case. When a `.mat` and a `.png` share a name, that name always loads the same one of them, and asking for the other's type throws an `InvalidCastException`. To get a particular one, pass its full path as the name, like `sharedtextures:assets/world/heroes/3d avatars/grenadeicon.png`.
 
 If a name doesn't exist in the bundle, the game's resource manager throws an `ArgumentNullException` rather than returning null.
 
@@ -225,7 +225,7 @@ Projectiles set their own masks in `Projectile.Awake`, and those decide what a b
 - `friendlyBarrierLayer` is FriendlyBarriers. An enemy's bullet bounces off it, and its `playerNum` becomes 5.
 - `fragileLayer` is DirtyHippie. A bullet goes through it and damages what's on it.
 
-Bouncing only applies to a bullet with `canReflect` and `horizontalProjectile` set, which is the default, and a projectile with `horizontalProjectile` off bounces off both barrier masks no matter who fired it. A bullet that reaches a riot shield mook gets stopped by the mook's hit check in `Map.HitUnits` before it can bounce.
+Bouncing only applies to a bullet with `canReflect` and `horizontalProjectile` set, which is the default, and a projectile with `horizontalProjectile` off bounces off `friendlyBarrierLayer` no matter who fired it. Off `barrierLayer` a player's bounces too. A player's bullet that reaches a riot shield mook from the front can bounce off the shield.
 
 Characters have their own masks as well. `TestVanDammeAnim.groundLayer` is Ground + IndestructibleGround + LargeObjects by default. `GetGroundLayer()` returns what a character stands on, which is ground, platforms and DirtyHippie, but it leaves out platforms while down is held so the character can drop through them.
 
