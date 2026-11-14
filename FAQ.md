@@ -33,6 +33,7 @@
   - [How do I use RocketLib in my mod?](#how-do-i-use-rocketlib-in-my-mod)
   - [How do I add a custom keybinding?](#how-do-i-add-a-custom-keybinding)
   - [How do I save my mod's settings?](#how-do-i-save-my-mods-settings)
+  - [How do I add an option to the game's menus?](#how-do-i-add-an-option-to-the-games-menus)
 
 ---
 
@@ -263,3 +264,11 @@ See [Creating a keybinding](RocketLib-Keybindings#creating-a-keybinding).
 With UMM, subclass `UnityModManager.ModSettings`, load it with `ModSettings.Load<T>(modEntry)`, and call `Save` from `OnSaveGUI`. RocketLib's `JsonModSettings` uses a JSON file with a version number instead, and migrates the file when you raise its version.
 
 See [Settings](Unity-Mod-Manager-Reference#settings) and [RocketLib Mod Settings](RocketLib-Mod-Settings).
+
+<br>
+
+### How do I add an option to the game's menus?
+
+Call RocketLib's `MenuRegistry.RegisterAction` to add an entry that runs your code, or `MenuRegistry.RegisterMenu<T>()` to add one that opens a menu of your own.
+
+See [Adding an entry that runs code](RocketLib-Menus#adding-an-entry-that-runs-code).

@@ -18,6 +18,8 @@
 * [RocketLib](RocketLib)
   * [Keybindings](RocketLib-Keybindings)
   * [Mod Settings](RocketLib-Mod-Settings)
+  * [Menus](RocketLib-Menus)
+  * [FlexMenu Layouts](RocketLib-FlexMenu-Layouts)
 
 ### Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)

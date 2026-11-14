@@ -5,6 +5,8 @@ Gorzontrok made RocketLib as a library for other Broforce mods. The source is on
 These parts of RocketLib have their own pages:
 - [Keybindings](RocketLib-Keybindings) - keybindings that each player can rebind, for keyboard, mouse and controller
 - [Mod Settings](RocketLib-Mod-Settings) - settings files with versions and migration, JSON converters for Unity types, and helpers for the settings window
+- [Menus](RocketLib-Menus) - adding entries and submenus to the game's main, pause and options menus
+- [FlexMenu Layouts](RocketLib-FlexMenu-Layouts) - building your own menu layouts
 
 # Adding RocketLib to a project
 
@@ -38,17 +40,6 @@ List RocketLib in both `Requirements` and `LoadAfter` in your mod's `Info.json`.
 ```
 
 The general rules for these fields are on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page, which also has a [complete `Info.json` for a mod that uses RocketLib](Unity-Mod-Manager-Reference#example).
-
-# Namespaces
-
-Here's which namespace each of these parts is in:
-
-| Namespace | What's in it | Page |
-| --- | --- | --- |
-| `RocketLib` | `AllModKeyBindings`, `KeyBindingForPlayers`, `KeyBinding`, `RGUI`, extension methods for `GameObject`, `Component`, `Unit` and other game types | [Keybindings](RocketLib-Keybindings), [Mod Settings](RocketLib-Mod-Settings) |
-| `RocketLib.Settings` | `JsonModSettings`, `XmlModSettings`, `SettingsRecovery` | [Mod Settings](RocketLib-Mod-Settings) |
-| `RocketLib.JsonConverters` | Converters for `Color`, `Vector2`, `Vector3`, `Rect` | [Mod Settings](RocketLib-Mod-Settings) |
-| `RocketLib.UMM` | `WindowScaling` | [Mod Settings](RocketLib-Mod-Settings) |
 
 # What RocketLib fixes for players
 
