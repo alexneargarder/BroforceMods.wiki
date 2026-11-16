@@ -42,6 +42,8 @@ If you don't want to write code, there are two routes that don't need any: a [JS
   * [Mod Settings](RocketLib-Mod-Settings)
   * [Menus](RocketLib-Menus)
   * [FlexMenu Layouts](RocketLib-FlexMenu-Layouts)
+  * [Custom Triggers](RocketLib-Custom-Triggers)
+  * [Multiplayer](RocketLib-Multiplayer)
 
 ## Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)

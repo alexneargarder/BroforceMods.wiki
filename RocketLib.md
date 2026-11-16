@@ -7,6 +7,8 @@ These parts of RocketLib have their own pages:
 - [Mod Settings](RocketLib-Mod-Settings) - settings files with versions and migration, JSON converters for Unity types, and helpers for the settings window
 - [Menus](RocketLib-Menus) - adding entries and submenus to the game's main, pause and options menus
 - [FlexMenu Layouts](RocketLib-FlexMenu-Layouts) - building your own menu layouts
+- [Custom Triggers](RocketLib-Custom-Triggers) - your own trigger actions for the level editor
+- [Multiplayer](RocketLib-Multiplayer) - what RocketLib changes for mods that send their own network calls
 
 # Adding RocketLib to a project
 

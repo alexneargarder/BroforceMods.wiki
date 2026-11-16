@@ -1,3 +1,5 @@
+> Parts of this page describe RocketLib 2.4.4, which isn't released yet.
+
 # Table of Contents
 
 - [Getting started](#getting-started)
@@ -34,6 +36,7 @@
   - [How do I add a custom keybinding?](#how-do-i-add-a-custom-keybinding)
   - [How do I save my mod's settings?](#how-do-i-save-my-mods-settings)
   - [How do I add an option to the game's menus?](#how-do-i-add-an-option-to-the-games-menus)
+  - [How do I add my own action to the level editor's triggers?](#how-do-i-add-my-own-action-to-the-level-editors-triggers)
 
 ---
 
@@ -272,3 +275,11 @@ See [Settings](Unity-Mod-Manager-Reference#settings) and [RocketLib Mod Settings
 Call RocketLib's `MenuRegistry.RegisterAction` to add an entry that runs your code, or `MenuRegistry.RegisterMenu<T>()` to add one that opens a menu of your own.
 
 See [Adding an entry that runs code](RocketLib-Menus#adding-an-entry-that-runs-code).
+
+<br>
+
+### How do I add my own action to the level editor's triggers?
+
+Write an info class extending RocketLib's `CustomTriggerActionInfo` and an action class extending `CustomTriggerAction<TInfo>`, then register the pair with `CustomTriggerManager.RegisterCustomTrigger` in your mod's `Load`.
+
+See [RocketLib Custom Triggers](RocketLib-Custom-Triggers).

@@ -20,6 +20,8 @@
   * [Mod Settings](RocketLib-Mod-Settings)
   * [Menus](RocketLib-Menus)
   * [FlexMenu Layouts](RocketLib-FlexMenu-Layouts)
+  * [Custom Triggers](RocketLib-Custom-Triggers)
+  * [Multiplayer](RocketLib-Multiplayer)
 
 ### Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
