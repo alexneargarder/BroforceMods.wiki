@@ -16,7 +16,9 @@ Settings files go in your mod's settings folder, `modEntry.ConfigPath`, which [S
 
 Make a class that inherits from `JsonModSettings`, and its public fields and properties become your settings. Put `[JsonIgnore]` on one if you want to leave it out.
 
-Load it with `JsonModSettings.Load<T>(modEntry)` in your mod's `Load`. If there isn't a file you get the defaults. If the file can't be read, it logs `Can't read` with the path and the exception, copies the file to `Settings.json.bak` and returns the defaults. A setting whose value can't be converted to its type gets its default and the others still load, with a `Can't read setting` warning in the log and a copy of the file in `Settings.json.bak`.
+Load it with `JsonModSettings.Load<T>(modEntry)` in your mod's `Load`. If there isn't a file you get the defaults. If the file can't be read, it logs `Can't read` with the path and the exception, copies the file to `Settings.json.bak` and returns the defaults. A setting whose value can't be converted to its type gets its default and the others still load, with a `Can't read setting` warning in the log and a copy of the file in `Settings.json.bak`. If an item in a list, set or dictionary can't be converted, it's left out and the collection loads its other items, with the same warning and copy of the file.
+
+A list, set or dictionary in the file replaces the items your class gives it by default, and a collection the file doesn't have keeps its default items. A player's file holds a collection the way your mod saved it, so an item you add to a default in a later version goes in [`MigrateJson`](#changing-your-settings-between-versions).
 
 `settings.Save(modEntry)` writes the file. Your changes don't get saved automatically, so call it from `OnSaveGUI`.
 
@@ -119,7 +121,9 @@ Then load it in `Load`:
 settings = XmlModSettings.Load<Settings>(modEntry);
 ```
 
-If the file is there but doesn't load, for example when a field's type changed and its old value doesn't parse, `XmlModSettings.Load` logs a warning and runs `SettingsRecovery`. It keeps every setting that still parses, and the rest get their default values, with a copy of the file in `Settings.xml.bak`. The warning is logged under RocketLib's name:
+When the file loads, each list gets the file's items added after its default items. Your mod saved those default items in the file too, so a list that starts with items gets another copy of them each time the settings are loaded and saved. Give a list no default items, or use an array, which loads only the file's items.
+
+If the file is there but doesn't load, for example when a field's type changed and its old value doesn't parse, `XmlModSettings.Load` logs a warning and runs `SettingsRecovery`. It keeps every setting that still parses, and the rest get their default values, with a copy of the file in `Settings.xml.bak`. A list it recovers holds only the file's items. The warning is logged under RocketLib's name:
 
 ```
 [RocketLib] [Warning] Couldn't read <path> (<error>), recovering what it still holds and using defaults for the rest.
