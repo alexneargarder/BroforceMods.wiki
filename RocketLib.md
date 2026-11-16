@@ -8,7 +8,10 @@ These parts of RocketLib have their own pages:
 - [Menus](RocketLib-Menus) - adding entries and submenus to the game's main, pause and options menus
 - [FlexMenu Layouts](RocketLib-FlexMenu-Layouts) - building your own menu layouts
 - [Custom Triggers](RocketLib-Custom-Triggers) - your own trigger actions for the level editor
+- [Notifications](RocketLib-Notifications) - notifications on screen
 - [Multiplayer](RocketLib-Multiplayer) - what RocketLib changes for mods that send their own network calls
+- [Extensions and Utilities](RocketLib-Extensions-and-Utilities) - reflection helpers, extension methods, collections of the game's bros, levels and pickups, and texture and sound loading
+- [Debug Tools](RocketLib-Debug-Tools) - drawing debug lines, comparing objects, and the on-screen log
 
 # Adding RocketLib to a project
 

@@ -22,6 +22,7 @@
 - [Logs and debugging](#logs-and-debugging)
   - [How do I find the logs?](#how-do-i-find-the-logs)
   - [How do I write to the log from my mod?](#how-do-i-write-to-the-log-from-my-mod)
+  - [How do I draw a hitbox or a line in the game?](#how-do-i-draw-a-hitbox-or-a-line-in-the-game)
 - [Multiplayer](#multiplayer)
   - [How do I make my mod work online?](#how-do-i-make-my-mod-work-online)
 - [Sprites and sounds](#sprites-and-sounds)
@@ -37,6 +38,7 @@
   - [How do I save my mod's settings?](#how-do-i-save-my-mods-settings)
   - [How do I add an option to the game's menus?](#how-do-i-add-an-option-to-the-games-menus)
   - [How do I add my own action to the level editor's triggers?](#how-do-i-add-my-own-action-to-the-level-editors-triggers)
+  - [How do I show a notification on screen?](#how-do-i-show-a-notification-on-screen)
 
 ---
 
@@ -196,6 +198,14 @@ Main.mod.Logger.Error("Couldn't load the sprite");
 
 See [Logging from your mod](Debugging-and-Logs#logging-from-your-mod).
 
+<br>
+
+### How do I draw a hitbox or a line in the game?
+
+Use RocketLib's `DrawDebug` (namespace `RocketLib.Utils`), which has `DrawLine`, `DrawRectangle` and `DrawCrosshair`.
+
+See [Drawing lines and shapes](RocketLib-Debug-Tools#drawing-lines-and-shapes).
+
 ## Multiplayer
 
 ### How do I make my mod work online?
@@ -283,3 +293,11 @@ See [Adding an entry that runs code](RocketLib-Menus#adding-an-entry-that-runs-c
 Write an info class extending RocketLib's `CustomTriggerActionInfo` and an action class extending `CustomTriggerAction<TInfo>`, then register the pair with `CustomTriggerManager.RegisterCustomTrigger` in your mod's `Load`.
 
 See [RocketLib Custom Triggers](RocketLib-Custom-Triggers).
+
+<br>
+
+### How do I show a notification on screen?
+
+Use RocketLib's `Notification.Show` from the `RocketLib.UI` namespace.
+
+See [Showing a notification](RocketLib-Notifications#showing-a-notification).

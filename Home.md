@@ -43,7 +43,10 @@ If you don't want to write code, there are two routes that don't need any: a [JS
   * [Menus](RocketLib-Menus)
   * [FlexMenu Layouts](RocketLib-FlexMenu-Layouts)
   * [Custom Triggers](RocketLib-Custom-Triggers)
+  * [Notifications](RocketLib-Notifications)
   * [Multiplayer](RocketLib-Multiplayer)
+  * [Extensions and Utilities](RocketLib-Extensions-and-Utilities)
+  * [Debug Tools](RocketLib-Debug-Tools)
 
 ## Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
