@@ -91,7 +91,7 @@ The defaults depend on the element. `ActionButton` is a fixed 200 by 40, `TextEl
 `IsVisible = false` hides an element and its children but keeps its space. `IsPositioned = false` gives its space to the other children without hiding it, and `IsVisibleAndPositioned` sets both.
 
 # Containers
-Containers are elements too, so they nest. Each one has `AddChild`, `RemoveChild`, `ClearChildren` and `Children`, plus `Padding` around its children (default 10) and `Spacing` between them (default 5).
+Containers are elements too, so they nest. Each one has `AddChild`, `RemoveChild`, `ClearChildren` and `Children`. Vertical and horizontal containers put `Padding` around their children (default 10) and `Spacing` between them (default 5), and grid and absolute containers use `Padding` too.
 
 | Container | Arranges children | Its settings |
 |---|---|---|
@@ -329,7 +329,7 @@ public class LevelBrowserMenu : FlexMenu
 }
 ```
 
-- Set `Columns` (default 5), `Rows` (default 3), `GridPadding` and `GridSpacing` before calling `SetItems`, which builds the pages.
+- Set `Columns` (default 5), `Rows` (default 3), `GridPadding` and `GridSpacing` before calling `SetItems`, which builds the pages and then calls `OnPageChanged` with 0. Calling `SetItems` again replaces the pages and goes back to the first page.
 - `SetNavigationButtons` puts the two buttons at the container's left and right edges, 40 by 30, and shows each one only when there's a page in its direction.
 - `SetParentMenu(this)` makes each page change call the menu's `RefreshLayout()`, so navigation moves to the new page's elements.
 - Focus on a page goes to the items that are an `ActionButton`, a `BroCard` or a class derived from one, and to the focusable elements inside an item that's a container.
