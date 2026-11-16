@@ -46,7 +46,7 @@ MenuRegistry.RegisterAction(
 | `priority` | `int` | `100` | Order among entries added to the same menu |
 | `isVisible` | `Func<Menu, bool>` | `null` | Return `false` to leave the entry out |
 
-`isVisible` is called when the menu builds its list of items, and in the main menu and the pause menu again each time the menu opens or the player comes back to it from another menu. When two visible entries have the same text, only the one registered first is added, and an entry whose text is the name of one of the game menu's own items isn't added. Both comparisons ignore case. `priority` only orders the entries that are left. The lowest number is shown first, except for entries placed right after an item, with `After` or with `Auto` in the main menu, where the highest is. In the game's own menus the text is shown the way you pass it, so write it in upper case to match the game's items.
+`isVisible` is called when the menu builds its list of items, and again each time the menu opens or the player comes back to it from another menu. When two visible entries have the same text, only the one registered first is added, and an entry whose text is the name of one of the game menu's own items isn't added. Both comparisons ignore case. `priority` only orders the entries that are left. The lowest number is shown first, except for entries placed right after an item, with `After` or with `Auto` in the main menu, where the highest is. In the game's own menus the text is shown the way you pass it, so write it in upper case to match the game's items.
 
 # Target menus and positions
 | `TargetMenu` | Menu | Item names for `positionReference` |

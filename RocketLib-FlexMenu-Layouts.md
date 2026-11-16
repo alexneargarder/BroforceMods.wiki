@@ -329,12 +329,12 @@ public class LevelBrowserMenu : FlexMenu
 }
 ```
 
-- Set `Columns` (default 5) and `Rows` (default 3) before calling `SetItems`, which builds the pages.
+- Set `Columns` (default 5), `Rows` (default 3), `GridPadding` and `GridSpacing` before calling `SetItems`, which builds the pages.
 - `SetNavigationButtons` puts the two buttons at the container's left and right edges, 40 by 30, and shows each one only when there's a page in its direction.
 - `SetParentMenu(this)` makes each page change call the menu's `RefreshLayout()`, so navigation moves to the new page's elements.
 - Focus on a page goes to the items that are an `ActionButton`, a `BroCard` or a class derived from one, and to the focusable elements inside an item that's a container.
 - `NextPage()` and `PreviousPage()` slide to the next page, `GoToPage(index)` jumps without the slide, and `CurrentPage`, `TotalPages` and `OnPageChanged` (called with the new page index) track where you are. `EnableTransitions = false` turns the slide off, and `TransitionDuration` (0.5 by default) is the length of the slide in seconds.
-- `GridPadding` (15) is the padding inside each page. Each page is a `GridLayoutContainer` in `pages.Children`, made by `SetItems`, and the gap between its cells is its `ColumnSpacing` and `RowSpacing` (10).
+- `GridPadding` (15) is the padding inside each page, and `GridSpacing` (10) is the gap between cells.
 
 # Coming back after a level
 Call `FlexMenu.SetReturnTarget(this)` before loading a level from your menu, and the next time the main menu starts, it opens your menu instead of showing itself. It happens once, and `FlexMenu.ClearReturnTarget()` cancels it.
