@@ -1,3 +1,5 @@
+> Parts of this page describe Unity Inspector Mod 1.0.0, which isn't released yet.
+
 When a mod isn't working there are two logs you can check, Unity Mod Manager's log and Unity's player log. Most mod problems show up in the UMM log. The player log is for crashes, and for anything the UMM log doesn't explain.
 
 # The UMM log
@@ -208,3 +210,11 @@ The bar at the bottom also has time controls. `>` resumes the game, `||` pauses 
 ![The time controls in the bar at the bottom](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-time-controls.png)
 
 Slowing the game down is useful for watching fast projectiles, or for checking that each frame of an animation is playing. You can also pause the game and middle-click a projectile to select it, then change its values and resume to see what that does. That only works for projectiles with a collider. Grenades and Rambro's bullets (`BulletRambro`) don't have one, so you can't middle-click those. You can still select one by pausing the game, typing `BulletRambro` or `Grenade` into the **Search** box at the top of the object browser, and clicking it in the list.
+
+# Unity Inspector Mod
+
+The [Unity Inspector Mod](https://github.com/alexneargarder/BroforceMods/tree/master/Unity%20Inspector%20Mod) is the game side of the `unity-inspector-mcp` MCP server. Once you have both installed, an AI agent like Claude Code, or any other MCP client, can look at GameObjects and their components, change their fields and run C# code inside the game while it's running.
+
+## Installing
+
+The server's [README](https://github.com/alexneargarder/unity-inspector-mcp) covers installing the mod and the server, and connecting your MCP client to the server.
