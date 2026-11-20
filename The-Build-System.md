@@ -167,7 +167,7 @@ These are the targets:
 | `make cleanup` | Runs ReSharper's code cleanup on the code, with the settings in `Scripts/BroforceMods.DotSettings`. It needs `PROJECT=<target>`, such as `PROJECT=my-mod`, or `ALL=1` |
 | `make cleanup-changed` | Runs the cleanup on the lines you've changed and haven't committed |
 
-The two cleanup targets need JetBrains' `jb` tool, which you install with `dotnet tool install -g JetBrains.ReSharper.GlobalTools`. When you build several projects at once, like `make build` or `make my-mod my-bro`, the game is launched once at the end.
+The two cleanup targets need JetBrains' `jb` tool, which you install with `dotnet tool install -g JetBrains.ReSharper.GlobalTools`. On WSL, run that in PowerShell or cmd, not inside WSL, and WSL finds `jb.exe` on the Windows PATH. When you build several projects at once, like `make build` or `make my-mod my-bro`, the game is launched once at the end.
 
 These are the options you can add to a target:
 
