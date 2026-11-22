@@ -1,6 +1,7 @@
 ### [Home](Home)
 
 ### Getting started
+* [Getting started with Broforce modding](https://github.com/alexneargarder/Broforce-Templates/blob/master/ONBOARDING.md)
 * [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
 * [Setting Up a Development Environment](Setting-Up-a-Development-Environment)
 * [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce)

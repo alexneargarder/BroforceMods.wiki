@@ -19,6 +19,7 @@ If you don't want to write code, there are two routes that don't need any: a [JS
 
 # Table of Contents
 ## Getting started
+* [Getting started with Broforce modding](https://github.com/alexneargarder/Broforce-Templates/blob/master/ONBOARDING.md)
 * [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
 * [Setting Up a Development Environment](Setting-Up-a-Development-Environment)
   * If you're experienced with programming and modding games, you may want to skip or just skim through this page.
