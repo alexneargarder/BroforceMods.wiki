@@ -123,13 +123,13 @@ bt doctor --json
 * the config file, and that `repos_parent` is an existing folder
 * that the repo is registered
 * that `LibPath` is an existing folder
-* that `BroforcePath` is an existing folder with a `Mods` folder in it (a missing `Mods` folder is only a warning)
+* that `BroforcePath` is an existing folder with a `Mods` folder in it (a missing `Mods` folder is only a warning), and, if it's an r2modman profile's `UMM` folder (`.../profiles/<name>/UMM`), that Unity Mod Manager is installed there (`Core/UnityModManager.dll` exists)
 * that the props files parse
-* RocketLib and BroMakerLib, when a project in the repo references them: that the DLL is there and the `Info.json` next to it has a `Version`. Any version passes, since `bt doctor` doesn't compare it with a minimum
+* RocketLib and BroMakerLib, when a project in the repo references them: that the DLL is there and the `Info.json` next to it has a `Version`. For BroMakerLib the version also has to be at least the lowest the templates build against
 * that a build tool is installed
 * that each shared build file matches bt's copy
 
-For the build tool, Linux needs `msbuild` on your PATH, or the command in the `MSBUILD` environment variable. On WSL it checks for the Visual Studio MSBuild that `Makefile.common` uses. On Windows any of these passes: `msbuild` on your PATH, a Visual Studio MSBuild that `vswhere` can find, or the .NET SDK.
+For the build tool, Linux needs `msbuild` on your PATH, or the command in the `MSBUILD` environment variable. Unless that command is `dotnet` or a Windows `.exe`, `bt doctor` also fails when the `mono` on your PATH has no .NET 2.0 reference assemblies, which the build compiles against. They're in `lib/mono/2.0-api` in Mono's install folder. On WSL it checks for the Visual Studio MSBuild that `Makefile.common` uses. On Windows any of these passes: `msbuild` on your PATH, a Visual Studio MSBuild that `vswhere` can find, or the .NET SDK.
 
 It exits with 1 when a check fails and 0 otherwise, warnings included. It reads the props files the way [the other commands do](#how-bt-reads-your-props-files), so it won't see paths you set in `BroforceGlobal.targets`.
 
@@ -266,7 +266,7 @@ bt log --tail 50
 bt log --mod "My Mod" -f
 ```
 
-`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log.
+`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log.
 
 * `--tail N`: print only the last N lines
 * `--mod ID`: print only the lines the mod with this UMM `Id` logged, with the stack traces under them
@@ -346,7 +346,7 @@ The version is the highest of these three:
 * `version_number` in `manifest.json`
 * `Version` in `Info.json` or the `.mod.json`
 
-`manifest.json` and `Info.json` or the `.mod.json` get updated to that version, and the changelog header is never changed (apart from `(unreleased)`, below). If the changelog is behind, bt asks before it packages, and with `-y` that's an error unless you pass `--allow-outdated-changelog`. `--version` sets the version yourself, as `Major.Minor.Patch`.
+`manifest.json` and `Info.json` or the `.mod.json` get updated to that version, and the changelog header is never changed (apart from `(unreleased)`, below). If the changelog is behind, bt asks before it packages, and with `-y` that's an error unless you pass `--allow-outdated-changelog`. `--version` sets the version yourself, as `Major.Minor.Patch`, and skips the changelog check.
 
 The checks that fail the command, before anything is written, are:
 

@@ -33,6 +33,14 @@ The same mod or bro can also be installed in another folder. For a mod that mean
 
 When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first. If the build installs your project but can't launch a profile, it warns `BRO0016` and the build still succeeds. You get that when it can't find or start Steam, can't find the game folder, or can't copy the profile's files into the game folder, which can happen while Broforce is running. On Linux it also warns when the profile doesn't have Unity Mod Manager installed, or when the native game's Steam launch options don't run one of r2modman's wrappers or the build can't read them. You get it too when the wrapper is from a different r2modman install than your profile, because the wrapper would run that install's profile with the same name. The build checks that for `linux_wrapper.sh`, and for `web_start_wrapper.sh` with the native game. A space in the profile's path only gets the warning when the build passes the arguments on Steam's command line, which it does with `linux_wrapper.sh` or under Proton with no wrapper. Steam splits those arguments at spaces. The message says what to fix, which is usually setting `SteamPath`, `BroforceGamePath` or Broforce's launch options in Steam.
 
+Before a build installs into `BroforcePath`, it warns `BRO0020` when:
+
+* no props file, command line setting or environment variable sets `BroforcePath`, so it installs into the [Steam default](#broforcepath)
+* the `BroforcePath` you set doesn't exist, so the install creates it
+* `BroforcePath` is an r2modman profile's `UMM` folder (`.../profiles/<name>/UMM`) without Unity Mod Manager (`Core/UnityModManager.dll` is missing), so the game won't load your build from it
+
+The `BRO0001`, `BRO0002`, `BRO0003` and `BRO0020` warnings, and the error `make` prints when it can't find MSBuild, end with a link to the [setup guide](https://github.com/alexneargarder/Broforce-Templates/blob/master/ONBOARDING.md).
+
 To build without installing, closing or launching anything, pass `-p:SkipInstall=true` to `msbuild`, or use `INSTALL=no` with the [Makefile wrapper](#makefile-wrapper).
 
 # LocalBroforcePath.props
@@ -52,7 +60,7 @@ For another profile, replace `Default` with its name. [Finding the Mods Folder](
 
 When `BroforcePath` is a profile's `UMM` folder, [launching from the build](#what-a-build-does) starts the game with that profile's mods. The build treats `BroforcePath` as a profile when the folder above it has a `mods.yml` in it.
 
-If you installed Unity Mod Manager into the game without r2modman, use the game's Steam install folder, such as `C:/Program Files (x86)/Steam/steamapps/common/Broforce`. That's also what the build uses when nothing sets `BroforcePath`, or `$(HOME)/.steam/steam/steamapps/common/Broforce` on Linux. Forward slashes work on Windows too.
+If you installed Unity Mod Manager into the game without r2modman, use the game's Steam install folder, such as `C:/Program Files (x86)/Steam/steamapps/common/Broforce`. That's also what the build uses when nothing sets `BroforcePath`, or `$(HOME)/.steam/steam/steamapps/common/Broforce` on Linux. Forward slashes work on Windows too. When the build uses the Steam folder because nothing sets `BroforcePath`, it warns `BRO0020` before installing there, which [What a build does](#what-a-build-does) covers.
 
 ## LibPath
 
@@ -130,7 +138,7 @@ For the Makefile wrapper, pass `MSBUILD="dotnet msbuild -restore"`, as in `make 
 
 ## Linux
 
-On Linux you build with Mono's `msbuild`, which compiles against Mono's own .NET 3.5 reference assemblies, so there's nothing to restore:
+On Linux you build with Mono's `msbuild`, which compiles against Mono's own .NET 2.0 reference assemblies, so there's nothing to restore:
 
 ```bash
 make my-mod
