@@ -102,8 +102,11 @@ bt init-repo ../MyMods --game-path "C:/Users/YourName/AppData/Roaming/r2modmanPl
 * a `Makefile` that builds every project it finds
 * a `.gitignore`, or the lines a `.gitignore` you already have is missing (`LocalBroforcePath.props`, `bin/`, `obj/` and `**/_ModContent/*.dll`)
 * `LocalBroforcePath.props`, with `BroforcePath` set to the folder your mods install into
+* a `LICENSE` with the GPL-3.0 text, when the repo doesn't have a license file or commits by anyone else
 
 It never overwrites a file that's already there, and at the end it prints what it wrote and what it left alone.
+
+The repo counts as having a license file when a file or folder at its root has a name starting with `LICENSE`, `LICENCE`, `COPYING` or `UNLICENSE`, in any case. Pass `--no-license` to skip the license. If you want a different license, the permission at the end of Broforce-Templates' [`LICENSE`](https://github.com/alexneargarder/Broforce-Templates/blob/master/LICENSE) lets you use any license for the files bt adds to your repo, apart from the parts it names, so pass `--no-license` and add your own. bt leaves the `LICENSE` out by itself in a repo with commits by anyone else, such as a fork, and says whose: a commit is yours when its author name matches your git `user.name` or its email your `user.email`.
 
 For `BroforcePath` it takes `--game-path`, otherwise the `UMM` folder of r2modman's Default profile if that exists, otherwise it asks you. If you don't have an r2modman profile yet, `bt install UMM-UMM` creates the Default profile with Unity Mod Manager in it. When a `BroforceMods` or `Broforce-Templates` clone with a `libs` folder is next to the repo, it also sets `LibPath` to that folder. If neither is there you'll get a warning, since the build needs those DLLs.
 
@@ -220,6 +223,7 @@ Run it with no options and it asks for everything. These are the options:
 * `--no-thunderstore`: don't offer to set up Thunderstore metadata
 * `-y, --non-interactive`: don't ask anything. A value you didn't pass comes from your config or makes the command fail
 * `--game-path PATH`: the `BroforcePath` to write when the repo is new to the build system
+* `--no-license`: don't write a `LICENSE` in a repo without a license file
 
 These are the project types:
 
@@ -235,6 +239,8 @@ A `mod` or `bro` goes in `<repo>/<Name>/`, with the solution there and the proje
 Every type also gets a `Changelog.md` in `Releases/<Name>/` (or `Release/<Name>/` if the repo only has a `Release` folder). That's the project's release folder, where the Thunderstore files go.
 
 When you create a `mod` or `bro` in a repo without `Scripts/BroforceModBuild.targets`, `bt create` writes the same files [bt init-repo](#bt-init-repo) does, each only if it's missing, `LibPath` included. It only writes `LocalBroforcePath.props` when it has a path to put in it, from `--game-path` or r2modman's Default profile, and it doesn't ask. When it can't, the next steps tell you to run `bt init-repo` with `--game-path`. It also doesn't register the repo, it prints the `bt config add-repo` command for that instead. In a repo that's already set up, `--game-path` isn't used, and bt warns you about any shared build file that differs from its copy.
+
+For every type, `bt create` also writes the same `LICENSE` as bt init-repo when the repo doesn't have a license file or commits by anyone else, even in a repo that's already set up, unless you pass `--no-license`.
 
 Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](#bt-init-thunderstore) on the new project.
 
