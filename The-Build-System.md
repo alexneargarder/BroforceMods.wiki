@@ -172,8 +172,10 @@ These are the targets:
 | `make build-no-launch` | Builds every project without closing or launching the game |
 | `make clean` | Deletes the build output |
 | `make rebuild` | Runs `clean`, then `build` |
-| `make cleanup` | Runs ReSharper's code cleanup on the code, with the settings in `Scripts/BroforceMods.DotSettings`. It needs `PROJECT=<target>`, such as `PROJECT=my-mod`, or `ALL=1` |
+| `make cleanup` | Runs ReSharper's code cleanup on the code, with the settings in `Scripts/BroforceMods.DotSettings` and `.editorconfig`. It needs `PROJECT=<target>`, such as `PROJECT=my-mod`, or `ALL=1` |
 | `make cleanup-changed` | Runs the cleanup on the lines you've changed and haven't committed |
+
+The cleanup splits a C# line longer than 180 columns, joins a line you split early when it fits on one, rewraps doc comment text to that width as measured on a member of a top-level type, and moves a `///` line that's indented differently from the code to the code's level. Lines you start with `- ` in a doc comment are joined into one paragraph, so write a list as `<list type="bullet">` with an `<item><description>` for each entry. `make cleanup-changed` keeps only its changes to your changed lines, but when one of them is in a doc comment, it keeps the cleanup's changes to that whole doc comment.
 
 The two cleanup targets need JetBrains' `jb` tool, which you install with `dotnet tool install -g JetBrains.ReSharper.GlobalTools`. On WSL, run that in PowerShell or cmd, not inside WSL, and WSL finds `jb.exe` on the Windows PATH. When you build several projects at once, like `make build` or `make my-mod my-bro`, the game is launched once at the end.
 
