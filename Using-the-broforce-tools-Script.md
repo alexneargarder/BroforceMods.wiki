@@ -62,6 +62,8 @@ These are the keys `bt config set` accepts:
 * `defaults.namespace`: your Thunderstore namespace. `bt create` uses it as the author and `bt init-thunderstore` uses it as the namespace when you don't pass one.
 * `defaults.website_url`: the website URL `bt init-thunderstore` puts in `manifest.json` when you don't pass one.
 
+On WSL, a Windows path you give one of the path keys, like `C:/GitHub`, is saved as `/mnt/c/GitHub`.
+
 The file also holds `repos`, the list of registered repos, and `ignore`, which maps a repo name to a list of project names bt should skip. `bt config add-repo` and `bt config remove-repo` change `repos`, and you edit `ignore` by hand. A config looks like this:
 
 ```json
@@ -84,6 +86,8 @@ If you installed bt through the NixOS module, the settings you set there (`repos
 ## How bt reads your props files
 
 `bt doctor`, `bt install` and `bt log` read `BroforcePath` and the other build settings from `BroforceGlobal.props` and `LocalBroforcePath.props`, the nearest of each at or above the folder you run them in, as the build does. They don't read `BroforceGlobal.targets`, so they won't see a path you only set in there. A setting with a `Condition` bt can't work out is skipped, and `bt doctor` warns you about it.
+
+On WSL, `make` builds with the Windows MSBuild, and bt reads the props files the same way it does. It reads a Windows path like `C:/Games/Broforce` through `/mnt/c`, and if nothing sets `BroforcePath`, `bt doctor` checks the Windows [Steam default](The-Build-System#broforcepath).
 
 # Setting up a repo
 
@@ -196,6 +200,7 @@ The profiles are in r2modman's own folder:
 
 * **Windows:** `%APPDATA%\r2modmanPlus-local\Broforce`
 * **Linux:** `~/.config/r2modmanPlus-local/Broforce`
+* **WSL:** Windows r2modman's folder, the same as on Windows
 * **Linux, Flatpak r2modman:** `~/.var/app/io.github.ebkr.r2modman/config/r2modmanPlus-local/Broforce`, which bt uses when `~/.var/app/io.github.ebkr.r2modman` exists and `~/.config/r2modmanPlus-local` doesn't
 
 A profile in that folder is created if it doesn't exist yet. If you've moved r2modman's data folder somewhere else, bt can only reach it through `BroforcePath`. When `BroforcePath` is a profile's `UMM` folder in that data folder, `bt install` installs there, and `--profile` picks another profile in the same data folder. A profile there has to exist already. Otherwise bt always uses the folder above.
@@ -244,7 +249,7 @@ For every type, `bt create` also writes the same `LICENSE` as bt init-repo when 
 
 Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](#bt-init-thunderstore) on the new project.
 
-For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it.
+For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it, or to enable it in r2modman if its package is disabled there.
 
 At the end it prints the next steps for that type, such as installing a library that's missing or too old, the command that builds it on your OS, and `bt init-thunderstore` if you didn't set up the Thunderstore files. For a `json-bro` it tells you there's nothing to build.
 
@@ -272,7 +277,7 @@ bt log --tail 50
 bt log --mod "My Mod" -f
 ```
 
-`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log.
+`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log. On WSL that's the Windows game's player log.
 
 * `--tail N`: print only the last N lines
 * `--mod ID`: print only the lines the mod with this UMM `Id` logged, with the stack traces under them
@@ -305,7 +310,7 @@ Every project depends on UMM. bt adds RocketLib and BroMaker when the project's 
 * `-n, --namespace`: your Thunderstore namespace. Defaults to `defaults.namespace`
 * `-p, --package-name`: the package name. Defaults to the project name with spaces turned into `_` and any other character that isn't a letter, digit or `_` removed, so `My-Mod.v2` becomes `MyModv2`
 * `-d, --description`: the package description, cut to 250 characters
-* `-w, --website-url`: the website URL. Defaults to `defaults.website_url`
+* `-w, --website-url`: the website URL, which has to be empty or an `http`, `https`, `mailto` or `ipfs` URL. Defaults to `defaults.website_url`
 * `-y, --non-interactive`: don't ask anything. You need to pass the project name and `-d`, and `-n` if you haven't set `defaults.namespace`
 * `--all-repos`: show projects from every registered repo in the menu
 
@@ -359,8 +364,9 @@ The checks that fail the command, before anything is written, are:
 * `icon.png` isn't a 256x256 PNG
 * `manifest.json` breaks Thunderstore's rules: a package name with characters other than letters, digits and `_`, a description over 250 characters, or a dependency that isn't `Namespace-Name-x.y.z`
 * `manifest.json` has no author, when you run with `-y` or `--check`. In an interactive run bt offers to set one instead, and if you say no it packages with `Unknown` as the author
+* `README.md` isn't UTF-8
+* `website_url` isn't empty and isn't an `http`, `https`, `mailto` or `ipfs` URL
 * the project's DLL isn't in `_ModContent`
-* the `BroMakerVersion` in a bro's `.mod.json` is higher than the latest BroMaker published on Thunderstore
 * a wardrobe's `Wearer` is empty
 
 These only print a warning:
@@ -370,8 +376,9 @@ These only print a warning:
 * `manifest.json` has an empty `website_url`
 * for a `wardrobe` or `json-bro`, one of its images is still the template's placeholder. A C# bro's template sprites don't get this warning
 * the DLL in `_ModContent` is older than your build output or your source files
+* `manifest.json` pins RocketLib, BroMaker, UMM or DresserMod at a version newer than the latest on Thunderstore. Thunderstore refuses the upload until that version is published, so run [`bt deps --refresh`](#bt-deps) if it just came out
 
-bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](#bt-deps) first so bt sees it. A bro's `BroMakerVersion` raises the BroMaker dependency the same way. These two raises happen even with `--no-update-deps`.
+bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](#bt-deps) first so bt sees it. This raise happens even with `--no-update-deps`.
 
 The zip is `<Namespace>-<PackageName>-<Version>.zip` in the release folder. Older zips there get moved into a `Previous Versions` folder. Inside the zip, the files from `_ModContent` (or the project folder for a wardrobe or JSON bro) are under `UMM/Mods/<Name>/`, `UMM/BroMaker_Storage/<Name>/` or `UMM/DM_Wardrobes/<Name>/`, depending on the type. `<Name>` is the project name, or `InstallFolderName` if the `.csproj` sets it. If you set `release_dir` in your config, the zip is copied there too, replacing the package's older zips there. Last, bt removes `(unreleased)` from the header in `Changelog.md`.
 
@@ -433,7 +440,7 @@ bt compat-check BroMakerLib --with path/to/RocketLib.dll
 
 This one is for working on RocketLib or BroMakerLib. It checks which published mods your build of the library would break, by looking for the parts of the library each mod's DLL uses that your build no longer has. It does the same check against the published library, so the report keeps mods your build breaks apart from mods that were already broken. It exits with 1 when your build breaks something new. On Linux it needs `mono` and either `mcs` or `csc`.
 
-* `--corpus DIR`: check the mods in this folder instead of downloading them from Thunderstore. It uses r2modman's cache layout, and you can pass it more than once
+* `--corpus DIR`: check the mods in this folder instead of downloading them from Thunderstore. It uses r2modman's cache layout, and you can pass it more than once. For each mod it uses the newest version in the folder that Thunderstore lists, so it still needs Thunderstore's package list, or bt's saved copy of it. It stops when RocketLib or BroMakerLib has no published copy in the folder, or when the published copy of the library you're checking is newer than your build, unless `--with` gives the copy to use.
 * `--with PATH`: use this `RocketLib.dll`, `BroMakerLib.dll` or `dnlib.dll` instead of the published one. You can pass it more than once
 * `--libs DIR`: the folder with the game's DLLs. Defaults to `BroforceMods/libs` in `repos_parent`
 

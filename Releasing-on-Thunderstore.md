@@ -13,7 +13,7 @@ These are the `manifest.json` fields:
 - `name` can only have letters, digits and `_`, up to 128 characters. If you change it later, Thunderstore treats it as a new package.
 - `version_number` is in the form `Major.Minor.Patch`.
 - `description` can be up to 250 characters.
-- `website_url` is a URL or an empty string.
+- `website_url` is an empty string or an `http`, `https`, `mailto` or `ipfs` URL.
 - `dependencies` is a list of `Namespace-Name-Version` strings.
 
 You can check a manifest with the [Manifest Validator](https://thunderstore.io/tools/manifest-v1-validator/) before uploading.
@@ -57,7 +57,7 @@ To require a minimum version of a library, put that version in the library's ent
 Required mod 'RocketLib' must be version '2.4.3' or higher.
 ```
 
-When BroMaker loads a bro, it checks the bro's DLLs and refuses to load it if they use something the installed BroMaker or RocketLib doesn't have, so a bro doesn't need to set `BroMakerVersion`. A JSON bro has no DLL to check. It can set `BroMakerVersion` in its `.mod.json` to the lowest BroMaker version it needs, and an older BroMaker won't load it. BroMaker also won't load a bro or JSON bro made for a BroMaker older than the oldest version it supports. [Creating a Mod File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) on the Bro-Maker wiki has the details.
+BroMaker 2.7.0 and later don't check `BroMakerVersion`, so a bro doesn't need to set it. They check the bro's DLLs instead and refuse to load it if they use something the installed BroMaker or RocketLib doesn't have. A BroMaker older than 2.7.0 refuses a bro without `BroMakerVersion`, so have the bro's package depend on BroMaker 2.7.0 or later. [Creating a Mod File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) on the Bro-Maker wiki has the details.
 
 # Testing the zip
 
@@ -117,6 +117,6 @@ Add your changes under a new heading at the top of the project's `Changelog.md`,
 
 When a RocketLib or BroMaker update breaks your mod, update the library in your r2modman profile, [rebuild against it](The-Build-System#rocketlibpath-and-bromakerlibpath), fix what broke, and test. For UMM, the build compiles against the `UnityModManager.dll` in [LibPath](The-Build-System#libpath), so after a UMM update you'd replace that copy.
 
-`bt package` asks whether you want to raise outdated dependency strings to the latest versions on Thunderstore. It raises one on its own when your DLL was built against a newer version than the manifest names, as long as that version is on Thunderstore. If it isn't published yet, bt only warns and leaves the dependency as it is. For a JSON bro, which has no DLL, `bt package` raises the BroMaker dependency to the bro's `BroMakerVersion` instead. If that BroMaker version isn't on Thunderstore yet though, `bt package` fails. You'll need to lower `BroMakerVersion`, or run `bt deps --refresh` once that BroMaker version is published.
+`bt package` asks whether you want to raise outdated dependency strings to the latest versions on Thunderstore. It raises one on its own when your DLL was built against a newer version than the manifest names, as long as that version is on Thunderstore. If it isn't published yet, bt only warns and leaves the dependency as it is.
 
 Since r2modman leaves a player's installed library as it is, raise the minimum in `Requirements` too when your update needs the newer library, and say in the changelog that players need to update it.
