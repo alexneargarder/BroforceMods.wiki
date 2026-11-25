@@ -91,7 +91,7 @@ It isn't sent until syncing is on for that object. Call `EnableSyncing(true, fal
 
 ### Static RPCs
 
-An RPC to a static method sends the class's full name (namespace and class), and the receiving game looks the class up by that name. It only finds a class from a mod when the full name starts with the mod DLL's assembly name followed by a dot.
+An RPC to a static method sends the class's full name (namespace and class), and the receiving game looks the class up by that name. It only finds a class from a mod when the part of its full name before the first `.` is the mod DLL's assembly name. For example, `SpeedMod.Sync.Handler` in `SpeedMod.dll` is found, but the same class in `SpeedMod.Sync.dll` isn't, because the game looks for an assembly called `SpeedMod`.
 
 In testing, `Cobro.Cobro` in `Cobro.dll` is found. `Utility_Mod.ContextMenu` in `Utility Mod.dll` isn't, because the game tries to load an assembly called `Utility_Mod` and fails.
 

@@ -26,6 +26,7 @@
   * [Multiplayer](RocketLib-Multiplayer)
   * [Extensions and Utilities](RocketLib-Extensions-and-Utilities)
   * [Debug Tools](RocketLib-Debug-Tools)
+* [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki)
 
 ### Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
