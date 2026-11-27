@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib can add entries to Broforce's main menu, pause menu and two options menus. An entry either runs your code or opens a menu you wrote. This page covers adding entries and building list menus. Menus with grids, images or pages are on the [RocketLib FlexMenu Layouts](RocketLib-FlexMenu-Layouts) page.
 

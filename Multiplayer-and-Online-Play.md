@@ -1,4 +1,4 @@
-> Parts of this page describe RocketLib 2.4.4, which isn't released yet.
+> Parts of this page describe RocketLib 2.5.0, which isn't released yet.
 
 The class and method names on this page are from the game's code (`Assembly-CSharp.dll`), and [Game-Code-Structure](Game-Code-Structure) shows how to find them.
 

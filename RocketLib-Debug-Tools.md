@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib has these tools for debugging a mod while the game is running: `DrawDebug` draws lines and shapes in the game world, `ObjectComparer` lists the differences between two objects, and `ScreenLogger` shows log messages on screen. Logging in general, and where the log files are, is covered on [Debugging and Logs](Debugging-and-Logs).
 

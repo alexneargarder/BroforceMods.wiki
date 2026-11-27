@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib has two base classes for your mod's settings, both in `RocketLib.Settings`. `JsonModSettings` saves to a JSON file with a version number, and migrates the file when you raise its version. `XmlModSettings` uses Unity Mod Manager's own XML settings and can recover a damaged file.
 

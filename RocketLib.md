@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 Gorzontrok made RocketLib as a library for other Broforce mods. The source is on [GitHub](https://github.com/Gorzontrok/RocketLib), and the package is on [Thunderstore](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/) as `RocketLib-RocketLib`.
 

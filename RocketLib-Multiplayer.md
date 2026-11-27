@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib patches the game's RPC code so that `Networking.RPC` calls can pass any object registered in the game's `Registry`, whatever its class, and `null` for a parameter of any type the game finds by name ([Null Arguments](#null-arguments)). Calls can also run a private `[AllowedRPC]` method declared on a parent class of the object they target, and an exception thrown while a game reads a call's arguments, checks its method or runs it shows up in its UMM log. RocketLib's `NetworkedUnitExtensions` class also adds methods to units, like `IsPlayer()` and `IsEnemy()`. How the RPC system works in the first place (`[AllowedRPC]`, `PID` targets and so on) is covered on [Multiplayer and Online Play](Multiplayer-and-Online-Play).
 

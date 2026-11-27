@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 A `FlexMenu` is a menu you lay out yourself from containers and elements, like rows of buttons, grids, pages of items, images and bro cards. RocketLib sizes and positions everything, draws the selection box and handles keyboard and controller navigation. BroMaker's CUSTOM BROS menu is a FlexMenu, and its [`CustomBrosGridMenu.cs`](https://github.com/Gorzontrok/Bro-Maker/blob/main/BroMakerLib/Menus/CustomBrosGridMenu.cs) is a bigger example than the ones on this page.
 

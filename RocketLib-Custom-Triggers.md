@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib lets your mod add its own actions to the level editor's triggers. They're listed in the trigger panel under **Modded Actions**, saved with the level, and run when the trigger fires the same way the game's own actions do. Your project needs a reference to RocketLib first, which is covered on the [RocketLib](RocketLib) page.
 

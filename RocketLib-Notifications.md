@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 `Notification.Show` in `RocketLib.UI` puts a notification on screen. It closes itself after a few seconds. It works in menus and in levels, and it keeps showing and counting down while the game is paused. The countdown stops while the mouse is over any notification and while the game window isn't focused.
 

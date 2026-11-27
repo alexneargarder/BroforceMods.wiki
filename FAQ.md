@@ -1,4 +1,4 @@
-> Parts of this page describe RocketLib 2.4.4, which isn't released yet.
+> Parts of this page describe RocketLib 2.5.0, which isn't released yet.
 
 # Table of Contents
 

@@ -1,4 +1,4 @@
-> This page describes RocketLib 2.4.4, which isn't released yet.
+> This page describes RocketLib 2.5.0, which isn't released yet.
 
 RocketLib has extension methods for the game's classes, lists of the game's bros, units and levels, and some smaller utility classes. Setting up a reference to RocketLib is covered on the [RocketLib](RocketLib) page.
 
