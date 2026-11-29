@@ -77,7 +77,7 @@ The file also holds `repos`, the list of registered repos, and `ignore`, which m
 }
 ```
 
-A repo directly under `repos_parent` is stored by name, and any other repo by its full path. Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead. Run outside any repo, they look at every registered repo. A project you give by name is found in any registered repo, with the one you're in checked first.
+A repo directly under `repos_parent` is stored by name, and any other repo by its full path. Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead. Run outside any repo, they look at every registered repo. A project you give by name is found in any registered repo, with the repo you're in checked first, even if it isn't registered.
 
 If you haven't set `repos_parent`, bt uses the folder your Broforce-Templates checkout is in. That only works when bt takes its templates from a checkout, either because it's running from one or because `templates_dir` points to one. A plain pipx install takes them from the install, so it needs `repos_parent`, which `bt init-repo` sets for you.
 
@@ -438,11 +438,11 @@ bt compat-check RocketLib
 bt compat-check BroMakerLib --with path/to/RocketLib.dll
 ```
 
-This one is for working on RocketLib or BroMakerLib. It checks which published mods your build of the library would break, by looking for the parts of the library each mod's DLL uses that your build no longer has. It does the same check against the published library, so the report keeps mods your build breaks apart from mods that were already broken. It exits with 1 when your build breaks something new. On Linux it needs `mono` and either `mcs` or `csc`.
+This one is for working on RocketLib or BroMakerLib. It checks which published mods your build of the library would break, by looking for the parts of the library each mod's DLL uses that your build no longer has. It does the same check against the published library, so the report keeps mods your build breaks apart from mods that were already broken. That comparison uses the published BroMakerLib and RocketLib. A BroMakerLib build that needs a newer RocketLib than the published one stops unless you pass the `RocketLib.dll` it was built against with `--with`. It exits with 1 when your build breaks something new. On Linux it needs `mono` and either `mcs` or `csc`.
 
 * `--corpus DIR`: check the mods in this folder instead of downloading them from Thunderstore. It uses r2modman's cache layout, and you can pass it more than once. For each mod it uses the newest version in the folder that Thunderstore lists, so it still needs Thunderstore's package list, or bt's saved copy of it. It stops when RocketLib or BroMakerLib has no published copy in the folder, or when the published copy of the library you're checking is newer than your build, unless `--with` gives the copy to use.
 * `--with PATH`: use this `RocketLib.dll`, `BroMakerLib.dll` or `dnlib.dll` instead of the published one. You can pass it more than once
-* `--libs DIR`: the folder with the game's DLLs. Defaults to `BroforceMods/libs` in `repos_parent`
+* `--libs DIR`: the folder with the game's DLLs. Defaults to the [LibPath](The-Build-System#libpath) your build uses
 
 The [Makefile wrapper](The-Build-System#makefile-wrapper) has a `make compat-check` target for library repos.
 
