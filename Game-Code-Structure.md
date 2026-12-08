@@ -55,7 +55,7 @@ for ( int i = 0; i < HeroController.players.Length; i++ )
 
 The blocks are in a grid, `Map.blocks`. You can get one with `Map.GetBlock(collumn, row)`, and convert a world position to the grid with `Map.GetRow` and `Map.GetCollumn`.
 
-`Map.units` is the list of units in the level. Units add themselves to it through `Map.RegisterUnit` when they spawn.
+`Map.units` is the list of units in the level. Units add themselves to it through `Map.RegisterUnit` when they spawn, apart from `AlienSandWorm` and its subclasses other than `AlienWormFacehuggerLauncher`.
 
 `Map` also has static helpers that damage units by looping over `Map.units`. These are `Map.HitUnits`, `Map.ExplodeUnits` and `Map.HitClosestUnit`, plus `Map.DamageDoodads` for doodads. Projectiles and grenades use them.
 
@@ -229,7 +229,7 @@ Bouncing only applies to a bullet with `canReflect` and `horizontalProjectile` s
 
 Characters have their own masks as well. `TestVanDammeAnim.groundLayer` is Ground + IndestructibleGround + LargeObjects by default. `GetGroundLayer()` returns what a character stands on, which is ground, platforms and DirtyHippie, but it leaves out platforms while down is held so the character can drop through them.
 
-Hits on units mostly don't use layers. `Map.HitUnits` and the other helpers loop over `Map.units` and compare positions, and `Map.units` has every unit whatever its layer, dead ones included. Only some code raycasts on the Units layer, and bros aren't on it, apart from Predabro, who gets moved to it when his stealth mode ends.
+Hits on units mostly don't use layers. `Map.HitUnits` and the other helpers loop over `Map.units` and compare positions, and `Map.units` has units whatever their layer, dead ones included. Only some code raycasts on the Units layer, and bros aren't on it, apart from Predabro, who gets moved to it when his stealth mode ends.
 
 ## Unity version and API limits
 
