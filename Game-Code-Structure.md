@@ -65,7 +65,7 @@ The common layer masks are static fields on `Map` too, like `Map.groundLayer` (s
 
 `BroforceObject` is the base class for units, projectiles, grenades and a lot of other game objects. It has `health` and `maxHealth`, the position as `X` and `Y`, and the speed as `xI` and `yI`.
 
-`NetworkedUnit` adds `playerNum`, which is 0 to 3 for players and usually -1 for enemies, plus `IsHero` and `IsEnemy`. A few units use other values, like -2 for an `AlienXenomorph` without its brain box and 5 for a caged `RescueBro`.
+`NetworkedUnit` adds `playerNum`, which is 0 to 3 for players and usually -1 for enemies, plus `IsHero` and `IsEnemy`. A few units use other values, like -2 for an `AlienXenomorph` without its brain box and 5 for a caged `RescueBro` or for a bro once it's recalled or reaches the level exit.
 
 `Unit` is for things that can be damaged and killed, so it has `Damage`, `Knock`, `Stun`, `Death` and `GibNow`. Vehicles like `Tank` and `Mech` derive from `Unit` directly.
 
