@@ -1,6 +1,6 @@
 Broforce mods load through Unity Mod Manager (UMM). Broforce uses a fork of UMM, which is published on Thunderstore as the [UMM package](https://thunderstore.io/c/broforce/p/UMM/UMM/) and installed through [r2modman](https://thunderstore.io/c/broforce/p/ebkr/r2modman/). Every mod package on Thunderstore depends on it.
 
-The fork's source is at [alexneargarder/unity-mod-manager](https://github.com/alexneargarder/unity-mod-manager). It's based on upstream UMM 0.32.4 from [newman55/unity-mod-manager](https://github.com/newman55/unity-mod-manager), with these changes:
+The fork's source is at [Broforce-Modding/unity-mod-manager](https://github.com/Broforce-Modding/unity-mod-manager). It's based on upstream UMM 0.32.4 from [newman55/unity-mod-manager](https://github.com/newman55/unity-mod-manager), with these changes:
 
 - Works as a standalone install through r2modman, and has no installer program
 - Saves mod settings outside the mod folder

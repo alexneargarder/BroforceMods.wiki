@@ -1,6 +1,6 @@
 This page covers the game classes you'll run into first when making a mod and how they relate to each other. It also goes over the physics layers, getting a prefab by its resource name, and the parts of the Unity API that the game's version of Unity doesn't have.
 
-The [Decompiling and Searching the Game's Code](Viewing-Broforce's-Code) page explains how to decompile the game and search through its code. For the methods and fields of a specific class, see the [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki). It has pages for `HeroController`, `Player`, `Map`, `Unit`, `TestVanDammeAnim`, `BroBase`, `Rambro`, `Mook`, `Projectile`, `ProjectileController`, `Grenade` and others, and the URL for a class's page is `https://github.com/alexneargarder/Broforce-Docs/wiki/<ClassName>`.
+The [Decompiling and Searching the Game's Code](Viewing-Broforce's-Code) page explains how to decompile the game and search through its code. For the methods and fields of a specific class, see the [Broforce-Docs wiki](https://github.com/Broforce-Modding/Broforce-Docs/wiki). It has pages for `HeroController`, `Player`, `Map`, `Unit`, `TestVanDammeAnim`, `BroBase`, `Rambro`, `Mook`, `Projectile`, `ProjectileController`, `Grenade` and others, and the URL for a class's page is `https://github.com/Broforce-Modding/Broforce-Docs/wiki/<ClassName>`.
 
 ## Finding where the game does something
 
@@ -105,7 +105,7 @@ Most bro classes derive from `BroBase` directly, but some derive from another br
 
 So `Nebro` also runs whatever `Blade` and `ThrowingKnifeBro` code it doesn't override, and if you patch `Blade` it changes Nebro, Bronan and The Brolander too. `PistolWhipBro`, `ThrowingKnifeBro`, `NorrisBro` and `VanDammeBro` aren't playable bros themselves, they just hold the code their subclasses share.
 
-If you're making a custom bro with BroMaker, its `CustomHero` class derives from `BroBase`, and the [Overriding Methods to Add New Functionality](https://github.com/Gorzontrok/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality) page on the Bro-Maker wiki goes over which methods to override.
+If you're making a custom bro with BroMaker, its `CustomHero` class derives from `BroBase`, and the [Overriding Methods to Add New Functionality](https://github.com/Broforce-Modding/Bro-Maker/wiki/Overriding-Methods-to-Add-New-Functionality) page on the Bro-Maker wiki goes over which methods to override.
 
 ### `Mook`
 

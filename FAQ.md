@@ -75,13 +75,13 @@ See [LibPath](The-Build-System#libpath) and [RocketLibPath and BroMakerLibPath](
 
 ### Can I make a mod without knowing how to code?
 
-Yes, you can make a JSON bro with BroMaker ([Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)) or a DresserMod wardrobe ([Reskinning with DresserMod](Reskinning-with-DresserMod)). DresserMod replaces the textures of bros, enemies and other units with your own PNG images, and a reskin is just a JSON file plus the images, so there's nothing to build. If you want to write mods with code instead, you can learn C# from Microsoft's [C# documentation](https://learn.microsoft.com/dotnet/csharp/).
+Yes, you can make a JSON bro with BroMaker ([Creating a Bro Via a JSON File](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)) or a DresserMod wardrobe ([Reskinning with DresserMod](Reskinning-with-DresserMod)). DresserMod replaces the textures of bros, enemies and other units with your own PNG images, and a reskin is just a JSON file plus the images, so there's nothing to build. If you want to write mods with code instead, you can learn C# from Microsoft's [C# documentation](https://learn.microsoft.com/dotnet/csharp/).
 
 <br>
 
 ### How do I get Visual Studio to show descriptions of methods?
 
-Visual Studio shows a method's or field's description on hover and in autocomplete when there's an `.xml` documentation file with the same name next to the DLL, and it has to be next to the same copy of the DLL your project references. The BroforceMods `libs` folder has the `.xml` files for Harmony, UnityModManager, the UnityEngine modules, Newtonsoft.Json and the game's classes (`Assembly-CSharp.xml`, which comes from [Broforce-Docs](https://github.com/alexneargarder/Broforce-Docs)). BroMaker's and RocketLib's Thunderstore packages install `BroMakerLib.xml` and `RocketLib.xml` next to their DLLs. The copy in `libs` can be behind the latest one, so to get the newest descriptions, or if your project references a different `Assembly-CSharp.dll` like the game's own copy, download [Assembly-CSharp.xml](https://github.com/alexneargarder/Broforce-Docs/blob/master/Assembly-CSharp.xml) from Broforce-Docs and put it next to the DLL your project references.
+Visual Studio shows a method's or field's description on hover and in autocomplete when there's an `.xml` documentation file with the same name next to the DLL, and it has to be next to the same copy of the DLL your project references. The BroforceMods `libs` folder has the `.xml` files for Harmony, UnityModManager, the UnityEngine modules, Newtonsoft.Json and the game's classes (`Assembly-CSharp.xml`, which comes from [Broforce-Docs](https://github.com/Broforce-Modding/Broforce-Docs)). BroMaker's and RocketLib's Thunderstore packages install `BroMakerLib.xml` and `RocketLib.xml` next to their DLLs. The copy in `libs` can be behind the latest one, so to get the newest descriptions, or if your project references a different `Assembly-CSharp.dll` like the game's own copy, download [Assembly-CSharp.xml](https://github.com/Broforce-Modding/Broforce-Docs/blob/master/Assembly-CSharp.xml) from Broforce-Docs and put it next to the DLL your project references.
 
 See [IntelliSense descriptions](Setting-Up-a-Development-Environment#intellisense-descriptions).
 
@@ -194,7 +194,7 @@ Main.mod.Logger.Warning("No enemies left to target");
 Main.mod.Logger.Error("Couldn't load the sprite");
 ```
 
-`Debug.Log` only goes to the player log. `Logger.LogException(ex)` leaves out the stack trace, so log `ex.ToString()` instead ([Getting the stack trace into the UMM log](Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log)). For custom bros, use BroMaker's `BMLogger` ([Debugging](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging) on the Bro-Maker wiki).
+`Debug.Log` only goes to the player log. `Logger.LogException(ex)` leaves out the stack trace, so log `ex.ToString()` instead ([Getting the stack trace into the UMM log](Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log)). For custom bros, use BroMaker's `BMLogger` ([Debugging](https://github.com/Broforce-Modding/Bro-Maker/wiki/Debugging) on the Bro-Maker wiki).
 
 See [Logging from your mod](Debugging-and-Logs#logging-from-your-mod).
 
@@ -226,7 +226,7 @@ See [Extracting Sprites and Sounds](Extracting-Sprites-and-Sounds).
 
 ### How do I draw sprites for a bro or a reskin?
 
-Start from an exported vanilla sheet and draw over it, that way every frame is already in place. The game draws sheets without smoothing, so use the pencil tool with anti-aliasing off, and save it as a PNG with a transparent background. The Bro-Maker wiki's [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets) page shows which frame is which.
+Start from an exported vanilla sheet and draw over it, that way every frame is already in place. The game draws sheets without smoothing, so use the pencil tool with anti-aliasing off, and save it as a PNG with a transparent background. The Bro-Maker wiki's [Spritesheets](https://github.com/Broforce-Modding/Bro-Maker/wiki/Spritesheets) page shows which frame is which.
 
 See [Producing sprite art](Extracting-Sprites-and-Sounds#producing-sprite-art).
 

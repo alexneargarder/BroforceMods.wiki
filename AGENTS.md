@@ -2,7 +2,7 @@
 
 This repo is the [BroforceMods wiki](https://github.com/alexneargarder/BroforceMods/wiki). Every `.md` file in the repo, in any folder, is a page: its file name without `.md` is the URL and, with `-` shown as spaces, the title, so a new page's file name joins its words with `-`. This file is not a reader page: never link it from Home or `_Sidebar`.
 
-The wiki covers Broforce modding in general. What a reader needs BroMakerLib for, making custom bros, is on the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki). Where a topic here works differently for a custom bro, give the difference in a few lines and link the Bro-Maker wiki page that covers the rest.
+The wiki covers Broforce modding in general. What a reader needs BroMakerLib for, making custom bros, is on the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki). Where a topic here works differently for a custom bro, give the difference in a few lines and link the Bro-Maker wiki page that covers the rest.
 
 ## Writing
 
@@ -41,23 +41,23 @@ The wiki covers Broforce modding in general. What a reader needs BroMakerLib for
 
 - Link this wiki's pages and sections with a relative markdown link, the page's filename without `.md` and then the anchor if there is one: `[LocalBroforcePath.props](The-Build-System#localbroforcepathprops)`. Spell the filename exactly, case and apostrophe included, and leave `.md` off, since a link that has it opens the page's raw markdown instead of the page. A section of the same page is `[text](#anchor)`. Never link this wiki's own pages by full URL or with `[[Page Name]]`.
 - A heading's anchor is its text lowercased, with every character other than letters, digits, spaces, `-` and `_` dropped (backticks and dots included) and each space turned into `-`. A repeated heading gets `-1`, `-2` and so on. Rewording a heading changes its anchor: search the pages for the old `#anchor` and fix each link.
-- Link Bro-Maker wiki pages by full URL, like [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File).
+- Link Bro-Maker wiki pages by full URL, like [Creating a Bro Via a JSON File](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File).
 
 ## Images
 
-- The repo holds no image files. Images are PNGs in Bro-Maker's [`images/wiki/`](https://github.com/Gorzontrok/Bro-Maker/tree/main/images/wiki) folder, embedded by their URL on its `main` branch: `![The inspector showing the Rambro component](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-component-inspector.png)`.
+- The repo holds no image files. Images are PNGs in Bro-Maker's [`images/wiki/`](https://github.com/Broforce-Modding/Bro-Maker/tree/main/images/wiki) folder, embedded by their URL on its `main` branch: `![The inspector showing the Rambro component](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-component-inspector.png)`.
 - A new image goes into that folder on Bro-Maker's `main` first, and the page shows a broken image until it's there. Name it in lowercase with `-` between words, starting with the program it shows, like the files already there.
 
 ## Checking claims
 
 Check every fact against one of these sources before writing it, and leave out a fact none of them settles. Pages describe each repo's default branch and the current Thunderstore releases.
 
-- `bt` commands, options and messages, and what a build does: [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates). Check each `bt` command line a page shows against `bt <command> --help`.
-- UMM's loading, `Info.json` fields, `ModEntry`, callbacks, settings and log lines: the source of [the fork Broforce uses](https://github.com/alexneargarder/unity-mod-manager). Upstream UMM's docs settle nothing alone: confirm in the fork.
+- `bt` commands, options and messages, and what a build does: [Broforce-Templates](https://github.com/Broforce-Modding/Broforce-Templates). Check each `bt` command line a page shows against `bt <command> --help`.
+- UMM's loading, `Info.json` fields, `ModEntry`, callbacks, settings and log lines: the source of [the fork Broforce uses](https://github.com/Broforce-Modding/unity-mod-manager). Upstream UMM's docs settle nothing alone: confirm in the fork.
 - r2modman's profiles, folder layout, installs and enabling or disabling mods: [r2modmanPlus](https://github.com/ebkr/r2modmanPlus).
 - Harmony: its source and [`docs`](https://github.com/pardeike/Harmony/tree/v2.3.6.0/docs) at tag `v2.3.6.0`, the version in the UMM package's `UMM/Core/0Harmony.dll`. The docs site isn't pinned to that version: check what it says against the tag.
-- The game's classes, methods, fields and the default values of fields Unity doesn't serialize: the game's `Assembly-CSharp.dll`, decompiled with dnSpyEx or ILSpy. Take a serialized field's starting value from the assignment to it that `Awake` or `Start` makes in normal play, its base classes' included, when there is one, else from the prefab in Runtime Unity Editor's inspector (the object browser lists loaded prefabs under its `Inactive` scene filter), never from the field's initializer or from an object in the scene. The [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki) is generated and can be wrong: use it to find a class or member, then confirm in the decompiled code.
-- RocketLib and BroMakerLib: [RocketLib](https://github.com/Gorzontrok/RocketLib) and [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) `main`.
+- The game's classes, methods, fields and the default values of fields Unity doesn't serialize: the game's `Assembly-CSharp.dll`, decompiled with dnSpyEx or ILSpy. Take a serialized field's starting value from the assignment to it that `Awake` or `Start` makes in normal play, its base classes' included, when there is one, else from the prefab in Runtime Unity Editor's inspector (the object browser lists loaded prefabs under its `Inactive` scene filter), never from the field's initializer or from an object in the scene. The [Broforce-Docs wiki](https://github.com/Broforce-Modding/Broforce-Docs/wiki) is generated and can be wrong: use it to find a class or member, then confirm in the decompiled code.
+- RocketLib and BroMakerLib: [RocketLib](https://github.com/Broforce-Modding/RocketLib) and [Bro-Maker](https://github.com/Broforce-Modding/Bro-Maker) `main`.
 - Runtime Unity Editor: [its source](https://github.com/ManlyMarco/RuntimeUnityEditor) and a run with its Thunderstore package. DresserMod: its source in [Mods-Broforce](https://github.com/Gorzontrok/Mods-Broforce). Extracting assets: [AssetStudioMod](https://github.com/aelurum/AssetStudioMod) and a run.
 - Package names, versions, dependencies and what a package installs where: Thunderstore's [package API](https://thunderstore.io/c/broforce/api/v1/package/) and the released zips.
 - What Thunderstore accepts in an upload, and how and when its site shows a package: Thunderstore's [backend](https://github.com/thunderstore-io/Thunderstore) and [frontend](https://github.com/thunderstore-io/thunderstore-ui) source, the live [thunderstore.io](https://thunderstore.io/), and [its wiki](https://wiki.thunderstore.io/).

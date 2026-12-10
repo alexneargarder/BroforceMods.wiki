@@ -23,7 +23,7 @@
 
 ### Optional Tools
 
-* [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
+* [Broforce-Templates](https://github.com/Broforce-Modding/Broforce-Templates)
   * This provides the `bt` (broforce-tools) command line tool, which sets up your repo, creates mod projects, packages them for Thunderstore and installs other mods from Thunderstore. It also provides the build targets that compile your mod and install it into your r2modman profile.
   * You don't need it to make a mod, but it's recommended, since it does most of the setup for you. You can set it up by following [Using the broforce-tools Script](Using-the-broforce-tools-Script), and [The Build System](The-Build-System) explains how a build works. [Creating a Unity Mod Manager Mod for Broforce](Creating-a-Unity-Mod-Manager-Mod-for-Broforce) walks through setting up a mod by hand without either of them.
   * To use it you'll also need [Git](https://git-scm.com/downloads) to clone it, and [Python](https://www.python.org/downloads/) 3.9 or newer with [pipx](https://pipx.pypa.io/stable/) to install `bt`. After installing pipx, run `pipx ensurepath` to add pipx's bin folder to your `PATH`, then open a new terminal.
@@ -39,7 +39,7 @@
 
 When installing Visual Studio 2022, be sure to check the .NET desktop development option under the Desktop & Mobile section.
 
-![Visual Studio Installer with the .NET desktop development workload checked](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-dotnet-desktop-workload.png)
+![Visual Studio Installer with the .NET desktop development workload checked](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/vs-dotnet-desktop-workload.png)
 
 After that, install [.NET Framework 3.5](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net35-sp1). Without it, .NET Framework 3.5 won't be in Visual Studio's framework list when you create your project.
 
@@ -80,7 +80,7 @@ For the Unity API, you can only use what Unity 2017.4 has, which is in the [Unit
 
 Visual Studio shows a method's or field's description when you hover over it and in autocomplete, as long as the DLL you're referencing has an `.xml` documentation file with the same name next to it.
 
-![Visual Studio tooltip showing a method's description](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-intellisense-tooltip.png)
+![Visual Studio tooltip showing a method's description](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/vs-intellisense-tooltip.png)
 
 The `.xml` file needs to be next to the same copy of the DLL your project references, since you might have copies of a DLL in more than one place.
 
@@ -95,10 +95,10 @@ If your project references the DLLs in `libs`, you'll get those descriptions alr
 
 BroMaker's and RocketLib's Thunderstore packages install `BroMakerLib.xml` and `RocketLib.xml` next to `BroMakerLib.dll` and `RocketLib.dll`. They're in `Mods\BroMaker-BroMaker\BroMakerLib\` and `Mods\RocketLib-RocketLib\RocketLib\` in your [r2modman profile](Finding-the-Mods-Folder).
 
-The copy in `libs` can be behind the latest one. To get the newest descriptions, or if you're referencing a different `Assembly-CSharp.dll`, like the game's own copy, download [`Assembly-CSharp.xml`](https://github.com/alexneargarder/Broforce-Docs/blob/master/Assembly-CSharp.xml) from [Broforce-Docs](https://github.com/alexneargarder/Broforce-Docs) and put it next to the DLL your project references. Broforce-Docs only covers some of the game's classes.
+The copy in `libs` can be behind the latest one. To get the newest descriptions, or if you're referencing a different `Assembly-CSharp.dll`, like the game's own copy, download [`Assembly-CSharp.xml`](https://github.com/Broforce-Modding/Broforce-Docs/blob/master/Assembly-CSharp.xml) from [Broforce-Docs](https://github.com/Broforce-Modding/Broforce-Docs) and put it next to the DLL your project references. Broforce-Docs only covers some of the game's classes.
 
 # Making a Custom Bro
 
-You make custom bros with BroMaker, which has its own documentation on the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki). Your bro needs [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/) installed in your r2modman profile, and r2modman installs RocketLib with it as a dependency. Once you've installed the tools on this page, you can continue on the Bro-Maker wiki's [Creating a New Custom Bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-New-Custom-Bro) page.
+You make custom bros with BroMaker, which has its own documentation on the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki). Your bro needs [BroMaker](https://thunderstore.io/c/broforce/p/BroMaker/BroMaker/) installed in your r2modman profile, and r2modman installs RocketLib with it as a dependency. Once you've installed the tools on this page, you can continue on the Bro-Maker wiki's [Creating a New Custom Bro](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-New-Custom-Bro) page.
 
 ### After installing at least the Required tools, you can move on to [Creating a Unity Mod Manager mod](Creating-a-Unity-Mod-Manager-Mod-for-Broforce)

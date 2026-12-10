@@ -74,7 +74,7 @@ static class Main
 
 # Keybindings for a custom bro
 
-For a [BroMaker](https://github.com/Gorzontrok/Bro-Maker/wiki) custom bro, declare the binding as a static field and use the bro's name as the mod name. This is Furibrosa's weapon switch key:
+For a [BroMaker](https://github.com/Broforce-Modding/Bro-Maker/wiki) custom bro, declare the binding as a static field and use the bro's name as the mod name. This is Furibrosa's weapon switch key:
 
 ```csharp
 public static KeyBindingForPlayers switchWeaponKey = AllModKeyBindings.LoadKeyBinding("Furibrosa", "Switch Weapon");
@@ -93,7 +93,7 @@ protected override void Update()
 }
 ```
 
-The rebind button goes in the bro's `UIOptions()` override, which is described on the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki/Glossary-of-Important-Methods#public-override-void-uioptions). Passing `GUI.tooltip == string.Empty` means the binding's tooltip only shows when no other tooltip is showing, so it doesn't draw over BroMaker's tooltips.
+The rebind button goes in the bro's `UIOptions()` override, which is described on the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki/Glossary-of-Important-Methods#public-override-void-uioptions). Passing `GUI.tooltip == string.Empty` means the binding's tooltip only shows when no other tooltip is showing, so it doesn't draw over BroMaker's tooltips.
 
 ```csharp
 public override void UIOptions()

@@ -47,7 +47,7 @@ To build without installing, closing or launching anything, pass `-p:SkipInstall
 
 `LocalBroforcePath.props` is at the root of your repo and tells the build where your game is. It's different on every machine, so `.gitignore` leaves it out of git.
 
-[bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/alexneargarder/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. Every build option is in it with its default value, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
+[bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) writes it, and [bt create](Using-the-broforce-tools-Script#bt-create) can too. To write it yourself, copy `LocalBroforcePath.example.props` from the root of your repo to `LocalBroforcePath.props` and change `BroforcePath`. You can also see the example in Broforce-Templates, at [Scripts/LocalBroforcePath.example.props](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/Scripts/LocalBroforcePath.example.props). It has the other settings commented out, and the sections below explain what each one means. Every build option is in it with its default value, and the `BroMakerLibPath` and `RocketLibPath` lines show a path to a DLL you built yourself, not the default.
 
 ## BroforcePath
 
@@ -64,7 +64,7 @@ If you installed Unity Mod Manager into the game without r2modman, use the game'
 
 ## LibPath
 
-`LibPath` is the folder with the game and Unity DLLs your project compiles against, such as `Assembly-CSharp.dll`, `UnityEngine.dll` and `UnityModManager.dll`. Both [BroforceMods](https://github.com/alexneargarder/BroforceMods) and [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) have them in their `libs` folder, and their own projects compile against that folder.
+`LibPath` is the folder with the game and Unity DLLs your project compiles against, such as `Assembly-CSharp.dll`, `UnityEngine.dll` and `UnityModManager.dll`. Both [BroforceMods](https://github.com/alexneargarder/BroforceMods) and [Broforce-Templates](https://github.com/Broforce-Modding/Broforce-Templates) have them in their `libs` folder, and their own projects compile against that folder.
 
 By default the build uses `BroforceMods/libs` in the folder your repo is in (or in the folder with your `BroforceGlobal.props`, if you have one), so cloning BroforceMods next to your repo is enough. When bt writes `LocalBroforcePath.props` it can also set `LibPath` for you, as [bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) describes.
 

@@ -1,4 +1,4 @@
-Making a custom bro? Start at the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki).
+Making a custom bro? Start at the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki).
 
 Welcome to the BroforceMods wiki!
 
@@ -15,11 +15,11 @@ I would recommend having some amount of programming experience, ideally in C#, b
 
 For reference, when I started making mods, I only had a little bit of experience with C#, but a decent amount of experience with Java and C++. I had no modding experience and no experience with the Unity Engine. There were also no existing mods for Broforce to work off of. Despite that I was able to figure it out and make some fairly complex mods. So I would say it's not quite as hard as it might sound at first, and it should be even easier for you hopefully, since you have my mods and this wiki to work off of.
 
-If you don't want to write code, there are two routes that don't need any: a [JSON bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) or a wardrobe made with [DresserMod](Reskinning-with-DresserMod).
+If you don't want to write code, there are two routes that don't need any: a [JSON bro](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) or a wardrobe made with [DresserMod](Reskinning-with-DresserMod).
 
 # Table of Contents
 ## Getting started
-* [Getting started with Broforce modding](https://github.com/alexneargarder/Broforce-Templates/blob/master/ONBOARDING.md)
+* [Getting started with Broforce modding](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/ONBOARDING.md)
 * [How to install Unity Mod Manager and my mods](https://steamcommunity.com/sharedfiles/filedetails/?id=2434812447)
 * [Setting Up a Development Environment](Setting-Up-a-Development-Environment)
   * If you're experienced with programming and modding games, you may want to skip or just skim through this page.
@@ -48,11 +48,11 @@ If you don't want to write code, there are two routes that don't need any: a [JS
   * [Multiplayer](RocketLib-Multiplayer)
   * [Extensions and Utilities](RocketLib-Extensions-and-Utilities)
   * [Debug Tools](RocketLib-Debug-Tools)
-* [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki)
+* [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki)
 
 ## Without code
 * [Reskinning with DresserMod](Reskinning-with-DresserMod)
-* [Creating a Bro Via a JSON File (Bro-Maker wiki)](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)
+* [Creating a Bro Via a JSON File (Bro-Maker wiki)](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File)
 
 ## Testing
 * [Debugging and Logs](Debugging-and-Logs)
@@ -63,8 +63,8 @@ If you don't want to write code, there are two routes that don't need any: a [JS
 
 ## Reference
 * [Unity Mod Manager Reference](Unity-Mod-Manager-Reference)
-* [Broforce-Docs wiki](https://github.com/alexneargarder/Broforce-Docs/wiki)
-* [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates)
+* [Broforce-Docs wiki](https://github.com/Broforce-Modding/Broforce-Docs/wiki)
+* [Broforce-Templates](https://github.com/Broforce-Modding/Broforce-Templates)
 * [Thunderstore Broforce community](https://thunderstore.io/c/broforce/)
 * [FAQ](FAQ)
 

@@ -78,7 +78,7 @@ Those show up in the UMM log like this, for a mod whose `Id` is `My Mod`:
 
 Unity's `Debug.Log` only goes to the player log, not the UMM log, so use your mod's logger instead.
 
-If you're making a custom bro, BroMaker has its own `BMLogger`, which is covered on the [Bro-Maker wiki's Debugging page](https://github.com/Gorzontrok/Bro-Maker/wiki/Debugging).
+If you're making a custom bro, BroMaker has its own `BMLogger`, which is covered on the [Bro-Maker wiki's Debugging page](https://github.com/Broforce-Modding/Bro-Maker/wiki/Debugging).
 
 ## Getting the stack trace into the UMM log
 
@@ -183,13 +183,13 @@ It opens with F12 by default. I'd recommend changing that to F11, because F12 is
 
 The first time you open it there are several windows. You can close most of them, but keep the object browser on the right.
 
-![Runtime Unity Editor the first time it's opened](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-initial-window.png)
+![Runtime Unity Editor the first time it's opened](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-initial-window.png)
 
 ## Object browser
 
 The object browser lists the GameObjects in the scene and their components. With **Mouse inspect** turned on in the bar at the bottom, you can middle-click something in the game to select it in the object browser. Middle-clicking again cycles between that object and any UI elements under the cursor. It only picks the nearest object with a collider, so you can't get to objects behind it this way. To get to one of those, type its name, or the name of one of its components, into the **Search** box at the top of the object browser. Here a bro is selected:
 
-![The object browser with a bro selected and its components listed](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-object-browser.png)
+![The object browser with a bro selected and its components listed](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-object-browser.png)
 
 The components listed (`Transform`, `MeshFilter`, `MeshRenderer`, `SpriteSM`, `Rambro`) are the ones on the bro's GameObject. The one named after the bro's class has the bro's logic. That's `Rambro` here, or your class name if it's a custom bro.
 
@@ -197,17 +197,17 @@ The components listed (`Transform`, `MeshFilter`, `MeshRenderer`, `SpriteSM`, `R
 
 Click on a component to open it in the inspector. It shows the component's fields and methods, and you can change the fields and call the methods while the game is running.
 
-![The inspector showing the Rambro component](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-component-inspector.png)
+![The inspector showing the Rambro component](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-component-inspector.png)
 
 For example, if you want to try a different fire rate without restarting the game, you can type the field name into the filter at the top, or just scroll to it, and set a new value.
 
-![The inspector filtered down to one field with a new value set](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-inspector-filter.png)
+![The inspector filtered down to one field with a new value set](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-inspector-filter.png)
 
 ## Time controls
 
 The bar at the bottom also has time controls. `>` resumes the game, `||` pauses it, and the number is the game speed, so 0.5 is half speed and 2 is double speed.
 
-![The time controls in the bar at the bottom](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/rue-time-controls.png)
+![The time controls in the bar at the bottom](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/rue-time-controls.png)
 
 Slowing the game down is useful for watching fast projectiles, or for checking that each frame of an animation is playing. You can also pause the game and middle-click a projectile to select it, then change its values and resume to see what that does. That only works for projectiles with a collider. Grenades and Rambro's bullets (`BulletRambro`) don't have one, so you can't middle-click those. You can still select one by pausing the game, typing `BulletRambro` or `Grenade` into the **Search** box at the top of the object browser, and clicking it in the list.
 
@@ -217,4 +217,4 @@ The [Unity Inspector Mod](https://github.com/alexneargarder/BroforceMods/tree/ma
 
 ## Installing
 
-The server's [README](https://github.com/alexneargarder/unity-inspector-mcp) covers installing the mod and the server, and connecting your MCP client to the server.
+The server's [README](https://github.com/Broforce-Modding/unity-inspector-mcp) covers installing the mod and the server, and connecting your MCP client to the server.

@@ -77,7 +77,7 @@ Without `--filter-by-name` it exports all 2,696 clips, which comes to about 270 
 
 # Producing Sprite Art
 
-You can start from an exported vanilla sheet and draw over it. If your bro is based on a vanilla bro, use that bro's sheet so every frame is already in the right spot. The Bro-Maker wiki's [Spritesheets](https://github.com/Gorzontrok/Bro-Maker/wiki/Spritesheets) page explains which frames are which.
+You can start from an exported vanilla sheet and draw over it. If your bro is based on a vanilla bro, use that bro's sheet so every frame is already in the right spot. The Bro-Maker wiki's [Spritesheets](https://github.com/Broforce-Modding/Bro-Maker/wiki/Spritesheets) page explains which frames are which.
 
 The game draws these sheets without any smoothing, so every pixel shows up exactly as you draw it. Draw with a pencil tool and anti-aliasing off. When you're done, save the sheet as a PNG with the background left transparent like the exported one.
 
@@ -88,6 +88,6 @@ Any editor that can do that works. Some options:
 * [GIMP](https://www.gimp.org/), a free image editor. The Spritesheets page links the labeled Rambro sheet as a PNG and as a GIMP `.xcf` file.
 * [Piskel](https://www.piskelapp.com/), a free sprite editor that runs in the browser and also has desktop versions
 
-BroMaker loads WAV files, so you can use the exported sounds in a custom bro as they are. [Loading Custom Sprites & Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-&-Custom-Audio) shows how.
+BroMaker loads WAV files, so you can use the exported sounds in a custom bro as they are. [Loading Custom Sprites & Custom Audio](https://github.com/Broforce-Modding/Bro-Maker/wiki/Loading-Custom-Sprites-&-Custom-Audio) shows how.
 
 [DresserMod](Reskinning-with-DresserMod) wardrobes replace the sprites of vanilla bros, enemies and other objects without any code, and you can draw those from exported sheets the same way.

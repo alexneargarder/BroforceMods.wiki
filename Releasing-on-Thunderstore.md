@@ -101,7 +101,7 @@ To require a minimum version of a library, put that version in the library's ent
 Required mod 'RocketLib' must be version '2.4.3' or higher.
 ```
 
-BroMaker 2.7.0 and later don't check `BroMakerVersion`, so a bro doesn't need to set it. They check the bro's DLLs instead and refuse to load it if they use something the installed BroMaker or RocketLib doesn't have. A BroMaker older than 2.7.0 refuses a bro without `BroMakerVersion`, so have the bro's package depend on BroMaker 2.7.0 or later. [Creating a Mod File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Mod-File) on the Bro-Maker wiki has the details.
+BroMaker 2.7.0 and later don't check `BroMakerVersion`, so a bro doesn't need to set it. They check the bro's DLLs instead and refuse to load it if they use something the installed BroMaker or RocketLib doesn't have. A BroMaker older than 2.7.0 refuses a bro without `BroMakerVersion`, so have the bro's package depend on BroMaker 2.7.0 or later. [Creating a Mod File](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Mod-File) on the Bro-Maker wiki has the details.
 
 # Testing the zip
 

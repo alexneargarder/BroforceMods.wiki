@@ -280,7 +280,7 @@ static class TestVanDammeAnim_Stun_Transpiler
 
 To see the IL you'd be matching against, you can switch the language in [dnSpyEx](Viewing-Broforce's-Code) from C# to IL.
 
-For longer searches through the instructions, Harmony has [`CodeMatcher`](https://harmony.pardeike.net/v2/articles/patching-transpiler-matcher.html). RocketLib's [`NetworkPatches.cs`](https://github.com/Gorzontrok/RocketLib/blob/main/RocketLib/Network/NetworkPatches.cs) has transpilers that use it, one of them replacing a `Type.GetMethod` call in the game's `RPCSecurity.IsAllowed`.
+For longer searches through the instructions, Harmony has [`CodeMatcher`](https://harmony.pardeike.net/v2/articles/patching-transpiler-matcher.html). RocketLib's [`NetworkPatches.cs`](https://github.com/Broforce-Modding/RocketLib/blob/main/RocketLib/Network/NetworkPatches.cs) has transpilers that use it, one of them replacing a `Type.GetMethod` call in the game's `RPCSecurity.IsAllowed`.
 
 ## Finalizers
 

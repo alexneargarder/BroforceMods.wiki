@@ -1,1 +1,1 @@
-Questions or stuck? Join the [Free Lives Discord Server](https://discord.gg/freelives) and ask in the bf-mods channel. Making a custom bro? See the [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki).
+Questions or stuck? Join the [Free Lives Discord Server](https://discord.gg/freelives) and ask in the bf-mods channel. Making a custom bro? See the [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki).

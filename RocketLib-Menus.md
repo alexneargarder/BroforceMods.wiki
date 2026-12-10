@@ -168,4 +168,4 @@ private void DeleteStats()
 A `WithToggle` item runs when the player selects it or presses left or right on it, and your action gets the opposite of what the state getter returns.
 
 # Example menus
-RocketLib includes example menus. Turn on **RocketLib Debugging** in RocketLib's settings in the UMM window and they're added to the main menu after START, plus a TEST MOD OPTIONS entry under MOD OPTIONS. Their source is in the [`RocketLib/Menus/Tests`](https://github.com/Gorzontrok/RocketLib/tree/main/RocketLib/Menus/Tests) folder of the RocketLib repo.
+RocketLib includes example menus. Turn on **RocketLib Debugging** in RocketLib's settings in the UMM window and they're added to the main menu after START, plus a TEST MOD OPTIONS entry under MOD OPTIONS. Their source is in the [`RocketLib/Menus/Tests`](https://github.com/Broforce-Modding/RocketLib/tree/main/RocketLib/Menus/Tests) folder of the RocketLib repo.

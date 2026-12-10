@@ -16,7 +16,7 @@ The other commands find and install mods from Thunderstore ([bt search](#bt-sear
 
 # Installing bt
 
-The Broforce-Templates README covers [installing bt](https://github.com/alexneargarder/Broforce-Templates#installation) with pipx or on NixOS, updating it, and tab completion.
+The Broforce-Templates README covers [installing bt](https://github.com/Broforce-Modding/Broforce-Templates#installation) with pipx or on NixOS, updating it, and tab completion.
 
 Running `bt` with no command opens a menu with the most common commands. `bt --help` lists all of them, and `bt <command> --help` lists a command's options. `bt --version` prints the version.
 
@@ -255,13 +255,13 @@ At the end it prints the next steps for that type, such as installing a library 
 
 ## Custom bro projects
 
-`bt create -t bro` makes a bro in C#, built against BroMakerLib. `bt create -t json-bro` makes a bro defined only in JSON, with nothing to build. You write the JSON file as the Bro-Maker wiki's [Creating a Bro Via a JSON File](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) page describes. In the folder your mods install into, a C# bro installs into `BroMaker_Storage/<Name>/` when you build it. A JSON bro installed from its Thunderstore package lands in `BroMaker_Storage/<Namespace>-<PackageName>/<Name>/`, because the package manager puts the package's files in a folder named after the package.
+`bt create -t bro` makes a bro in C#, built against BroMakerLib. `bt create -t json-bro` makes a bro defined only in JSON, with nothing to build. You write the JSON file as the Bro-Maker wiki's [Creating a Bro Via a JSON File](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) page describes. In the folder your mods install into, a C# bro installs into `BroMaker_Storage/<Name>/` when you build it. A JSON bro installed from its Thunderstore package lands in `BroMaker_Storage/<Namespace>-<PackageName>/<Name>/`, because the package manager puts the package's files in a folder named after the package.
 
-A C# bro needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Gorzontrok/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](The-Build-System#makefile-wrapper) for a repo that builds one solution.
+A C# bro needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Broforce-Modding/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](The-Build-System#makefile-wrapper) for a repo that builds one solution.
 
 A new JSON bro starts with the template's placeholder sprites (`sprite.png`, `gunSprite.png`, `special.png`, `avatar.png` and `cutscene.png`). Replace them with your own and edit the bro's `.json` before you package it. `bt package` warns while the sprites are unchanged.
 
-Packaging works the same as for a mod, with the BroMaker rules [bt package](#bt-package) lists. The [Bro-Maker wiki](https://github.com/Gorzontrok/Bro-Maker/wiki) covers making the bro itself.
+Packaging works the same as for a mod, with the BroMaker rules [bt package](#bt-package) lists. The [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki) covers making the bro itself.
 
 # Building
 

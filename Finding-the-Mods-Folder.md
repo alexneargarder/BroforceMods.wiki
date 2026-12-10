@@ -19,4 +19,4 @@ You can also get there from r2modman itself. Go to **Settings** in the left-hand
 
 # Making a Custom Bro
 
-If you're making your own bro, its files go in a folder in `BroMaker_Storage\`. The Bro-Maker wiki's [Creating a New Custom Bro](https://github.com/Gorzontrok/Bro-Maker/wiki/Creating-a-New-Custom-Bro) page covers setting up a bro project.
+If you're making your own bro, its files go in a folder in `BroMaker_Storage\`. The Bro-Maker wiki's [Creating a New Custom Bro](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-New-Custom-Bro) page covers setting up a bro project.

@@ -2,13 +2,13 @@ This page walks through setting up a mod project by hand. If you'd rather skip t
 
 # Creating a Visual Studio Project
 In Visual Studio 2022, click Create a new project.
-![tutorial1](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-create-new-project.png)
+![tutorial1](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/vs-create-new-project.png)
 
 Choose the Class Library (.NET Framework) template
-![tutorial2](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-class-library-template.png)
+![tutorial2](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/vs-class-library-template.png)
 
 Name your mod whatever you want. Choose .NET Framework 3.5. If you don't see it listed, make sure you [download and install it.](Setting-Up-a-Development-Environment#installing-visual-studio)
-![tutorial3](https://raw.githubusercontent.com/Gorzontrok/Bro-Maker/main/images/wiki/vs-framework-version-mod.png)
+![tutorial3](https://raw.githubusercontent.com/Broforce-Modding/Bro-Maker/main/images/wiki/vs-framework-version-mod.png)
 
 # Adding Required References
 Now you should have your project open in Visual Studio.
@@ -31,7 +31,7 @@ The other DLLs in `libs/` (such as the extra `UnityEngine.*` modules, `Assembly-
 Next you'll need to right-click on References, Click Add Reference..., click Browse..., navigate to the folder you created, select the DLLs listed above to add them, and then click Ok.
 
 # Creating a Basic Mod
-The code for a basic mod looks like this. You can copy and paste it into your project. The class doesn't need to match its file's name, so you can keep it named `Main` (the code and the `Info.json` below refer to it by that name). If you'd like to copy the code without all the comments, you can find the same code, with `Mod_Template` as its namespace, [here](https://github.com/alexneargarder/Broforce-Templates/blob/master/Mod%20Template/Mod%20Template/Main.cs)
+The code for a basic mod looks like this. You can copy and paste it into your project. The class doesn't need to match its file's name, so you can keep it named `Main` (the code and the `Info.json` below refer to it by that name). If you'd like to copy the code without all the comments, you can find the same code, with `Mod_Template` as its namespace, [here](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/Mod%20Template/Mod%20Template/Main.cs)
 ```csharp
 using System;
 using System.Collections.Generic;

@@ -42,7 +42,7 @@ You can create a new wardrobe project with the [broforce-tools script](Using-the
 bt create -t wardrobe
 ```
 
-This copies the [Wardrobe Template](https://github.com/alexneargarder/Broforce-Templates/tree/master/Wardrobe%20Template) into a folder named after your project, which gives you:
+This copies the [Wardrobe Template](https://github.com/Broforce-Modding/Broforce-Templates/tree/master/Wardrobe%20Template) into a folder named after your project, which gives you:
 
 - A `.fa.json` named after the project, with `Name` set to the project name, `Wearer` left empty, `Clothes` holding a `sprite` entry that points at `placeholder.png`, and an empty `Stats`.
 - `placeholder.png`, a 16x16 image.

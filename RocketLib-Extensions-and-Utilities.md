@@ -114,7 +114,7 @@ foreach (PickupType pickup in Pickups.SpecialAmmo)
 
 # Loading Textures and Sounds
 
-Custom bros load their sprites and sounds through BroMaker, as [Loading Custom Sprites & Custom Audio](https://github.com/Gorzontrok/Bro-Maker/wiki/Loading-Custom-Sprites-&-Custom-Audio) on the BroMaker wiki explains. Other mods can use RocketLib's `ResourcesController` and `CreateTexture`, both in `RocketLib.Utils`:
+Custom bros load their sprites and sounds through BroMaker, as [Loading Custom Sprites & Custom Audio](https://github.com/Broforce-Modding/Bro-Maker/wiki/Loading-Custom-Sprites-&-Custom-Audio) on the BroMaker wiki explains. Other mods can use RocketLib's `ResourcesController` and `CreateTexture`, both in `RocketLib.Utils`:
 
 ```csharp
 string assetsFolder = Path.Combine(modEntry.Path, "assets");
