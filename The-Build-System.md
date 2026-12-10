@@ -64,7 +64,7 @@ If you installed Unity Mod Manager into the game without r2modman, use the game'
 
 ## LibPath
 
-`LibPath` is the folder with the game and Unity DLLs your project compiles against, such as `Assembly-CSharp.dll`, `UnityEngine.dll` and `UnityModManager.dll`. Both [BroforceMods](https://github.com/alexneargarder/BroforceMods) and [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) have them in their `libs` folder.
+`LibPath` is the folder with the game and Unity DLLs your project compiles against, such as `Assembly-CSharp.dll`, `UnityEngine.dll` and `UnityModManager.dll`. Both [BroforceMods](https://github.com/alexneargarder/BroforceMods) and [Broforce-Templates](https://github.com/alexneargarder/Broforce-Templates) have them in their `libs` folder, and their own projects compile against that folder.
 
 By default the build uses `BroforceMods/libs` in the folder your repo is in (or in the folder with your `BroforceGlobal.props`, if you have one), so cloning BroforceMods next to your repo is enough. When bt writes `LocalBroforcePath.props` it can also set `LibPath` for you, as [bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) describes.
 
