@@ -241,7 +241,7 @@ For every type, `bt create` also writes the same `LICENSE` as bt init-repo when 
 
 Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](#bt-init-thunderstore) on the new project.
 
-For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it, or to enable it in r2modman if its package is disabled there.
+For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it, or to enable it in r2modman if its package is disabled there. A `json-bro` has no minimum: its next steps say to install BroMakerLib only when it isn't installed, or to enable it when its package is disabled.
 
 At the end it prints the next steps for that type, such as installing a library that's missing or too old, the command that builds it on your OS, and `bt init-thunderstore` if you didn't set up the Thunderstore files. For a `json-bro` it tells you there's nothing to build.
 
@@ -366,6 +366,8 @@ These only print a warning:
 * `icon.png` is still the placeholder
 * `README.md` still has the template's placeholder text
 * `manifest.json` has an empty `website_url`
+* `README.md` has a link with nothing between its parentheses, and the warning names the line. Setting up the Thunderstore files without a website URL leaves the source code link that way, so fill it in
+* `manifest.json` has an empty `description`
 * for a `wardrobe` or `json-bro`, one of its images is still the template's placeholder. A C# bro's template sprites don't get this warning
 * the DLL in `_ModContent` is older than your build output or your source files
 * `manifest.json` pins RocketLib, BroMaker, UMM or DresserMod at a version newer than the latest on Thunderstore. Thunderstore refuses the upload until that version is published, so run [`bt deps --refresh`](#bt-deps) if it just came out
