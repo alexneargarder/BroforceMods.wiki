@@ -302,7 +302,7 @@ bt init-thunderstore "My Mod" -y -n YourName -d "What the mod does" -w https://g
 
 * `manifest.json`, with the dependencies filled in
 * `README.md`, from a template with placeholder text for you to replace
-* `icon.png`, a placeholder you need to replace with your own 256x256 icon
+* `icon.png`, a placeholder you need to replace with [your own icon](Releasing-on-Thunderstore#icon)
 * `Changelog.md`, if the project doesn't have one
 
 Every project depends on UMM. bt adds RocketLib and BroMaker when the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro. The versions are the latest ones on Thunderstore.

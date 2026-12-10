@@ -234,7 +234,7 @@ See [Producing sprite art](Extracting-Sprites-and-Sounds#producing-sprite-art).
 
 ### How do I release my mod on Thunderstore?
 
-You need a Thunderstore account and a team, and the team name is the namespace in your package's dependency string, which you can't change later. `bt init-thunderstore` creates `manifest.json`, `README.md`, a changelog and a placeholder `icon.png` (replace it with your own 256x256 PNG), `bt package` makes the zip, and `bt package "<name>" --check` runs its checks without writing anything. Before you upload it on the [upload page](https://thunderstore.io/package/create/), remove the copy you've been testing with and test the zip with r2modman's Import local mod option in Settings.
+You need a Thunderstore account and a team, and the team name is the namespace in your package's dependency string, which you can't change later. `bt init-thunderstore` creates `manifest.json`, `README.md`, a changelog and a placeholder `icon.png` (replace it with [your own icon](Releasing-on-Thunderstore#icon)), `bt package` makes the zip, and `bt package "<name>" --check` runs its checks without writing anything. Before you upload it on the [upload page](https://thunderstore.io/package/create/), remove the copy you've been testing with and test the zip with r2modman's Import local mod option in Settings.
 
 See [Releasing on Thunderstore](Releasing-on-Thunderstore).
 
@@ -250,7 +250,7 @@ See [Dependency updates](Releasing-on-Thunderstore#dependency-updates).
 
 ### Why isn't my mod showing up on Thunderstore after uploading it?
 
-Normally your mod will show up right away, so if it doesn't, check its page for a "Package rejected" notice. Thunderstore sometimes rejects packages that are fine, and you can get yours approved by posting in the `rejected-uploads` forum on [Thunderstore's Discord](https://discord.thunderstore.io/) with a link to it.
+[After uploading](Releasing-on-Thunderstore#after-uploading) says how long a new package takes to show up. If yours still hasn't, check its page for a "Package rejected" notice. Thunderstore sometimes rejects packages that are fine, and you can get yours approved by posting in the `rejected-uploads` forum on [Thunderstore's Discord](https://discord.thunderstore.io/) with a link to it.
 
 See [Rejected uploads](Releasing-on-Thunderstore#rejected-uploads).
 

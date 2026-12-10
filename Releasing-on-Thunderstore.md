@@ -6,7 +6,7 @@ Every package belongs to a team. The team name is the namespace in your package'
 
 # Package format
 
-Packages have to follow Thunderstore's [package format](https://wiki.thunderstore.io/mods/creating-a-package), which is a zip with `manifest.json`, `README.md` and `icon.png` at its root, plus an optional `CHANGELOG.md`. The icon has to be a PNG that's exactly 256x256.
+Packages have to follow Thunderstore's [package format](https://wiki.thunderstore.io/mods/creating-a-package), which is a zip with `manifest.json`, `README.md` and `icon.png` at its root, plus an optional `CHANGELOG.md`.
 
 These are the `manifest.json` fields:
 
@@ -16,7 +16,51 @@ These are the `manifest.json` fields:
 - `website_url` is an empty string or an `http`, `https`, `mailto` or `ipfs` URL.
 - `dependencies` is a list of `Namespace-Name-Version` strings.
 
+For example, this is Utility Mod's `manifest.json`:
+
+```json
+{
+  "name": "Utility_Mod",
+  "version_number": "2.4.1",
+  "website_url": "https://github.com/alexneargarder/BroforceMods",
+  "description": "This mod adds a few quality of life features.",
+  "dependencies": [
+    "UMM-UMM-1.1.0",
+    "RocketLib-RocketLib-2.4.3"
+  ],
+  "author": "AlexN"
+}
+```
+
 You can check a manifest with the [Manifest Validator](https://thunderstore.io/tools/manifest-v1-validator/) before uploading.
+
+## Icon
+
+Your `icon.png` has to be a PNG that's exactly 256x256, otherwise Thunderstore will refuse the upload.
+
+A transparent background is fine, but the edges need to stay readable on any background color, since mod managers show icons on their own themes.
+
+## README
+
+Images need a full `https://` URL to a publicly hosted file. A relative path like `images/screenshot.png`, an image inside the zip or a `data:` URI image will show up broken. For an image from your GitHub repo, use its raw file URL:
+
+```
+https://raw.githubusercontent.com/<user>/<repo>/<branch>/<path>
+```
+
+Make sure you push the image before uploading, otherwise the page will show a broken image until it's pushed.
+
+Videos, iframe embeds like YouTube players, and audio players don't work. Thunderstore only keeps the HTML tags in its [allowed list](https://github.com/thunderstore-io/Thunderstore/blob/master/django/thunderstore/markdown/allowed_tags.py): the usual heading, text, link, image, list and table tags, plus a few others like `<div>`, `<span>`, `<details>` and `<kbd>`. Any other tag, such as `<video>`, `<iframe>` or `<center>`, shows up on the page as literal text. The `class`, `style` and `id` attributes also get removed.
+
+For a gameplay video, you can put the video's thumbnail in as an image and link it to the video:
+
+```markdown
+[![Gameplay video](<thumbnail image URL>)](<video URL>)
+```
+
+Headings don't get anchors, so a link to a heading inside the README, like `[Features](#features)`, doesn't go anywhere.
+
+To check it before you upload, paste your README into Thunderstore's [Markdown Preview tool](https://thunderstore.io/tools/markdown-preview/).
 
 # Creating the package with bt
 
@@ -28,8 +72,8 @@ Use your Thunderstore team name as the namespace you give `bt`. It goes in the m
 
 Before packaging, go over the files `bt` created:
 
-- Edit `README.md`. It becomes your package's page, and its "Current Features" section only has a placeholder line in it.
-- Replace `icon.png` with your own 256x256 PNG.
+- Edit `README.md`. It becomes your package's page, and its "Current Features" section only has a placeholder line in it. [README](#readme) covers how Thunderstore renders it.
+- Replace `icon.png` with [your own icon](#icon).
 - Check the description and dependencies in `manifest.json`.
 
 Then `bt package` creates `<Namespace>-<Name>-<Version>.zip` in that same folder. The zip has `manifest.json`, `README.md`, `icon.png`, your changelog as `CHANGELOG.md`, and your files in the folder r2modman installs that type of package into:
@@ -83,13 +127,31 @@ It's a good idea to test in a new r2modman profile with only your dependencies i
 
 Upload the zip on the [upload page](https://thunderstore.io/package/create/). The page has fields for the zip, the team, the community (Broforce) and categories.
 
-The Broforce categories are Mods, Bros, Libraries, Tools, Audio, Misc and Modpacks. On the packages already there, custom bros use Bros (some also use Mods) and RocketLib uses Libraries. UMM and r2modman are in Tools, and the DresserMod wardrobes are in Bros and Mods.
+## Categories
 
-After uploading, open the package page and check the icon, README and dependencies.
+The Broforce categories are Mods, Bros, Libraries, Tools, Audio, Misc and Modpacks. Where the name doesn't settle it, these are the categories the packages already on Thunderstore use:
+
+| Package | Categories |
+| --- | --- |
+| A bro, including a JSON bro | Bros (some also use Mods) |
+| A DresserMod wardrobe | Bros and Mods |
+| A gameplay or interface mod | Mods |
+
+Any member of the package's team can change its categories later under Manage Package on the package page. Categories you pick when you upload a new version only get added to the ones it has, so you can leave them empty on an update.
+
+## After uploading
+
+When the upload finishes, the upload page links to your package's page, which works right away. It can take several minutes for the package to show up in the Broforce package list and in search though.
+
+r2modman and other mod managers can take up to 35 minutes to see it, and different players can see it at different times. Thunderstore's wiki goes over this on its [page about packages that aren't visible](https://wiki.thunderstore.io/mods/mod-not-visible).
+
+If it never shows up, see [Rejected uploads](#rejected-uploads).
+
+Once it's up, open the package page and check the icon, README and dependencies.
 
 ## Rejected uploads
 
-Normally your package will show up right away, but Thunderstore automatically moderates uploads and sometimes rejects packages that are fine. So far this has happened to the big library mods, RocketLib and BroMaker, while most custom bros have gone through fine. New versions of a rejected package can get rejected again too.
+If your package hasn't shown up after the wait [After uploading](#after-uploading) gives, it may have been rejected. Thunderstore automatically moderates uploads and sometimes rejects packages that are fine. So far this has happened to the big library mods, RocketLib and BroMaker, while most custom bros have gone through fine. New versions of a rejected package can get rejected again too.
 
 If your package was rejected, it won't show up in the Broforce package list or r2modman, and only your team and Thunderstore's moderators can open its page. On that page you'll see "Package rejected" and a reason, which is often just `Invalid submission`.
 
