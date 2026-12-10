@@ -348,7 +348,7 @@ You can set the priority by adding `[HarmonyPriority(Priority.High)]` to the pat
 
 You can also use `[HarmonyBefore("id")]` or `[HarmonyAfter("id")]` to order your patch relative to another mod's Harmony ID. The Harmony ID is the string that mod passed to `new Harmony(...)`. Mods made from the template pass in the `Id` from their [Info.json](Unity-Mod-Manager-Reference), and BroMakerLib uses `"BroMakerLib"`.
 
-When a prefix returns false, the original method gets skipped. Later prefixes get skipped too if they return `bool`, take a `ref` or `out` argument, or take an argument of a class type (like `Grenade` or `MonoBehaviour`). Later prefixes that return `void` and only take `__instance`, `__state`, and arguments like `int`, `float`, or `bool` will still run. Postfixes always run.
+When a prefix returns false, the original method is skipped, and so is each later prefix that returns `bool` or takes a `ref`, `out` or class-type argument other than `__instance`, `__state` and `__originalMethod`. Postfixes always run.
 
 So if two mods both replace a method with a prefix that returns false, only the first one's prefix runs.
 

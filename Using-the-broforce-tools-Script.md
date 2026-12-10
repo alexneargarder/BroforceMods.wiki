@@ -12,7 +12,7 @@ This is the order you'll usually use it in:
 4. While you test, [bt log](#bt-log) prints the Unity Mod Manager log.
 5. To release it on Thunderstore, [bt init-thunderstore](#bt-init-thunderstore) sets up the project's Thunderstore files and [bt package](#bt-package) makes the zip you upload.
 
-The other commands find and install mods from Thunderstore ([bt search](#bt-search), [bt install](#bt-install)), keep track of your releases ([bt changelog](#bt-changelog), [bt unreleased](#bt-unreleased), [bt list](#bt-list), [bt deps](#bt-deps)), and check which published mods a change to RocketLib or BroMakerLib would break ([bt compat-check](#bt-compat-check)). For scripts, several commands can print JSON with `--json`, which [Scripting with bt](#scripting-with-bt) covers.
+The other commands find and install mods from Thunderstore ([bt search](#bt-search), [bt install](#bt-install)) and keep track of your releases ([bt changelog](#bt-changelog), [bt unreleased](#bt-unreleased), [bt list](#bt-list), [bt deps](#bt-deps)). For scripts, several commands can print JSON with `--json`, which [Scripting with bt](#scripting-with-bt) covers.
 
 # Installing bt
 
@@ -77,17 +77,9 @@ The file also holds `repos`, the list of registered repos, and `ignore`, which m
 }
 ```
 
-A repo directly under `repos_parent` is stored by name, and any other repo by its full path. Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead. Run outside any repo, they look at every registered repo. A project you give by name is found in any registered repo, with the repo you're in checked first, even if it isn't registered.
-
-If you haven't set `repos_parent`, bt uses the folder your Broforce-Templates checkout is in. That only works when bt takes its templates from a checkout, either because it's running from one or because `templates_dir` points to one. A plain pipx install takes them from the install, so it needs `repos_parent`, which `bt init-repo` sets for you.
+Most commands look at the repo you're in, and those with `--all-repos` look at every registered repo instead. Run outside any repo, they look at every registered repo. A project you give by name is found in any registered repo, with the repo you're in checked first, even if it isn't registered.
 
 If you installed bt through the NixOS module, the settings you set there (`reposParent`, `repos`, `releaseDir`, `ignore` and `defaults`) can't be changed with `bt config`. Change them in your NixOS configuration.
-
-## How bt reads your props files
-
-`bt doctor`, `bt install` and `bt log` read `BroforcePath` and the other build settings from `BroforceGlobal.props` and `LocalBroforcePath.props`, the nearest of each at or above the folder you run them in, as the build does. They don't read `BroforceGlobal.targets`, so they won't see a path you only set in there. A setting with a `Condition` bt can't work out is skipped, and `bt doctor` warns you about it.
-
-On WSL, `make` builds with the Windows MSBuild, and bt reads the props files the same way it does. It reads a Windows path like `C:/Games/Broforce` through `/mnt/c`, and if nothing sets `BroforcePath`, `bt doctor` checks the Windows [Steam default](The-Build-System#broforcepath).
 
 # Setting up a repo
 
@@ -110,7 +102,7 @@ bt init-repo ../MyMods --game-path "C:/Users/YourName/AppData/Roaming/r2modmanPl
 
 It never overwrites a file that's already there, and at the end it prints what it wrote and what it left alone.
 
-The repo counts as having a license file when a file or folder at its root has a name starting with `LICENSE`, `LICENCE`, `COPYING` or `UNLICENSE`, in any case. Pass `--no-license` to skip the license. If you want a different license, the permission at the end of Broforce-Templates' [`LICENSE`](https://github.com/alexneargarder/Broforce-Templates/blob/master/LICENSE) lets you use any license for the files bt adds to your repo, apart from the parts it names, so pass `--no-license` and add your own. bt leaves the `LICENSE` out by itself in a repo with commits by anyone else, such as a fork, and says whose: a commit is yours when its author name matches your git `user.name` or its email your `user.email`.
+Pass `--no-license` to skip the license. If you want a different license, the permission at the end of Broforce-Templates' [`LICENSE`](https://github.com/Broforce-Modding/Broforce-Templates/blob/master/LICENSE) lets you use any license for the files bt adds to your repo, apart from the parts it names, so pass `--no-license` and add your own. bt leaves the `LICENSE` out by itself in a repo with commits by anyone else, such as a fork, and says whose.
 
 For `BroforcePath` it takes `--game-path`, otherwise the `UMM` folder of r2modman's Default profile if that exists, otherwise it asks you. If you don't have an r2modman profile yet, `bt install UMM-UMM` creates the Default profile with Unity Mod Manager in it. When a `BroforceMods` or `Broforce-Templates` clone with a `libs` folder is next to the repo, it also sets `LibPath` to that folder. If neither is there you'll get a warning, since the build needs those DLLs.
 
@@ -136,9 +128,9 @@ bt doctor --json
 * that a build tool is installed
 * that each shared build file matches bt's copy
 
-For the build tool, Linux needs `msbuild` on your PATH, or the command in the `MSBUILD` environment variable. Unless that command is `dotnet` or a Windows `.exe`, `bt doctor` also fails when the `mono` on your PATH has no .NET 2.0 reference assemblies, which the build compiles against. They're in `lib/mono/2.0-api` in Mono's install folder. On WSL it checks for the Visual Studio MSBuild that `Makefile.common` uses. On Windows any of these passes: `msbuild` on your PATH, a Visual Studio MSBuild that `vswhere` can find, or the .NET SDK.
+The build tool check passes when it finds one of the tools [Building on Windows and Linux](The-Build-System#building-on-windows-and-linux) covers for your OS. With Mono's `msbuild` it also needs Mono's .NET 2.0 reference assemblies, which are in `lib/mono/2.0-api` in Mono's install folder.
 
-It exits with 1 when a check fails and 0 otherwise, warnings included. It reads the props files the way [the other commands do](#how-bt-reads-your-props-files), so it won't see paths you set in `BroforceGlobal.targets`.
+It exits with 1 when a check fails and 0 otherwise, warnings included.
 
 Each check prints one line, and a failed check prints its fix on the line under it. Here's part of the output for a repo with no `BroforceMods` clone next to it, where `<repos>` is your `repos_parent`:
 
@@ -175,7 +167,7 @@ bt search rocketlib
 bt search rocketlib --json
 ```
 
-`bt search` lists the Broforce packages on Thunderstore, which it reads from <https://thunderstore.io/c/broforce/api/v1/package/>, one per line, with the latest version, the description and the dependencies. Give it some text and it only lists the packages whose name or description contains it, ignoring case. Deprecated packages aren't listed.
+`bt search` lists the Broforce packages on Thunderstore, one per line, with the latest version, the description and the dependencies. Give it some text and it only lists the packages whose name or description contains it, ignoring case. Deprecated packages aren't listed.
 
 ```
 RocketLib-RocketLib	2.4.3	A Broforce modding library with a variety of useful tools.	deps=UMM-UMM-1.1.0
@@ -194,14 +186,14 @@ bt install UMM-UMM --version 1.1.0
 * `--version VERSION`: install this version instead of the latest. Dependencies always get their latest version, as in r2modman.
 * `--profile NAME`: install into this profile
 
-Without `--profile` it installs into the profile that `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files). If no props file sets `BroforcePath` it uses `Default`. If your `BroforcePath` points to the Steam game folder instead of a profile, you have to pass `--profile`.
+Without `--profile` it installs into the profile that `BroforcePath` points to, read from your props files. If no props file sets `BroforcePath` it uses `Default`. If your `BroforcePath` points to the Steam game folder instead of a profile, you have to pass `--profile`.
 
 The profiles are in r2modman's own folder:
 
 * **Windows:** `%APPDATA%\r2modmanPlus-local\Broforce`
 * **Linux:** `~/.config/r2modmanPlus-local/Broforce`
 * **WSL:** Windows r2modman's folder, the same as on Windows
-* **Linux, Flatpak r2modman:** `~/.var/app/io.github.ebkr.r2modman/config/r2modmanPlus-local/Broforce`, which bt uses when `~/.var/app/io.github.ebkr.r2modman` exists and `~/.config/r2modmanPlus-local` doesn't
+* **Linux, Flatpak r2modman:** `~/.var/app/io.github.ebkr.r2modman/config/r2modmanPlus-local/Broforce`
 
 A profile in that folder is created if it doesn't exist yet. If you've moved r2modman's data folder somewhere else, bt can only reach it through `BroforcePath`. When `BroforcePath` is a profile's `UMM` folder in that data folder, `bt install` installs there, and `--profile` picks another profile in the same data folder. A profile there has to exist already. Otherwise bt always uses the folder above.
 
@@ -277,7 +269,7 @@ bt log --tail 50
 bt log --mod "My Mod" -f
 ```
 
-`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from [your props files](#how-bt-reads-your-props-files), or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log. On WSL that's the Windows game's player log.
+`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from your props files, or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log. On WSL that's the Windows game's player log.
 
 * `--tail N`: print only the last N lines
 * `--mod ID`: print only the lines the mod with this UMM `Id` logged, with the stack traces under them
@@ -430,21 +422,6 @@ bt deps --refresh
 ```
 
 `bt deps` prints the latest Thunderstore versions of UMM, RocketLib, BroMaker and DresserMod. These are the versions bt puts in `manifest.json`. bt keeps them for 24 hours, and if it can't reach Thunderstore it uses the last versions it got. `-r, --refresh` fetches them now. `bt --clear-cache` deletes the saved versions, so commands that need them fail until bt reaches Thunderstore again.
-
-## bt compat-check
-
-```bash
-bt compat-check RocketLib
-bt compat-check BroMakerLib --with path/to/RocketLib.dll
-```
-
-This one is for working on RocketLib or BroMakerLib. It checks which published mods your build of the library would break, by looking for the parts of the library each mod's DLL uses that your build no longer has. It does the same check against the published library, so the report keeps mods your build breaks apart from mods that were already broken. That comparison uses the published BroMakerLib and RocketLib. A BroMakerLib build that needs a newer RocketLib than the published one stops unless you pass the `RocketLib.dll` it was built against with `--with`. It exits with 1 when your build breaks something new. On Linux it needs `mono` and either `mcs` or `csc`.
-
-* `--corpus DIR`: check the mods in this folder instead of downloading them from Thunderstore. It uses r2modman's cache layout, and you can pass it more than once. For each mod it uses the newest version in the folder that Thunderstore lists, so it still needs Thunderstore's package list, or bt's saved copy of it. It stops when RocketLib or BroMakerLib has no published copy in the folder, or when the published copy of the library you're checking is newer than your build, unless `--with` gives the copy to use.
-* `--with PATH`: use this `RocketLib.dll`, `BroMakerLib.dll` or `dnlib.dll` instead of the published one. You can pass it more than once
-* `--libs DIR`: the folder with the game's DLLs. Defaults to the [LibPath](The-Build-System#libpath) your build uses
-
-The [Makefile wrapper](The-Build-System#makefile-wrapper) has a `make compat-check` target for library repos.
 
 # Scripting with bt
 

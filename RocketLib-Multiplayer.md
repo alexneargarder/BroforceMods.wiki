@@ -6,7 +6,7 @@ Passing these arguments needs RocketLib on the game that makes the call. Running
 
 # Null Arguments
 
-For a `null` argument the game goes by the parameter's declared type, and if that type isn't on its [list](Multiplayer-and-Online-Play#rpcs), the argument is written as nothing. RocketLib writes it as the game's null marker, which carries the type's name, and the receiving game turns that back into `null`, so the call arrives with all of its arguments.
+For a `null` argument the game goes by the parameter's declared type, and if that type isn't on its [list](Multiplayer-and-Online-Play#rpcs), the argument is written as nothing. With RocketLib, the call arrives with all of its arguments.
 
 Every game that runs the call has to find that type from its name, including the sender's. It always finds the game's own types. For a type from your mod, it only finds the type when the part of its full name before the first `.` is your mod DLL's assembly name.
 

@@ -39,7 +39,7 @@ The folder name doesn't matter, and the `Id` doesn't have to match it. The upstr
 | `Author` | Optional | UMM doesn't use it. |
 | `Version` | Required | Numbers separated by dots (`1.0.0`). Compared against the minimum versions in other mods' `Requirements`. |
 | `ManagerVersion` | Optional | Minimum UMM version, compared against 0.32.4. |
-| `GameVersion` | Optional | No effect in Broforce. UMM's Broforce config doesn't define how to read the game's version. |
+| `GameVersion` | Optional | No effect in Broforce. |
 | `Requirements` | Recommended if your mod uses another mod | Array of mod Ids the mod needs, optionally with a minimum version. See [Load order](#load-order) for why. |
 | `LoadAfter` | Recommended if your mod uses another mod | Array of mod Ids to load before this one when they're present. See [Load order](#load-order) for why. |
 | `AssemblyName` | Recommended | File name of the mod's DLL in the mod folder. If you leave it out and there's a `<Id>.dll` there, UMM uses that. If there isn't one either, a mod with an `EntryMethod` fails to load with the error `AssemblyName is null.` |
@@ -161,7 +161,7 @@ You set callbacks in the entry method. UMM only calls the GUI and update callbac
 | `OnUpdate`, `OnLateUpdate`, `OnFixedUpdate` | `Action<ModEntry, float>` | `OnUpdate` and `OnLateUpdate` run every frame, from Unity's `Update` and `LateUpdate`, with `Time.deltaTime`. `OnFixedUpdate` runs from `FixedUpdate` once per physics step, which can be zero or several times a frame, with `Time.fixedDeltaTime`. |
 | `OnUnload` | `Func<ModEntry, bool>` | Before UMM reloads the mod's DLL from the Reload button. |
 
-`OnSessionStart` and `OnSessionStop` are never called in Broforce. UMM's Broforce config doesn't define any session points, and on Linux the player log shows `IsSupportOnSessionStart: False`.
+`OnSessionStart` and `OnSessionStop` are never called in Broforce.
 
 Reloading with the Reload button needs `[EnableReloading]` on a class in the mod and a `ManagerVersion` of `0.13.0` or higher in `Info.json`. The upstream page [How to reload mod at runtime](https://github.com/newman55/unity-mod-manager/wiki/How-to-reload-mod-at-runtime) goes over it.
 

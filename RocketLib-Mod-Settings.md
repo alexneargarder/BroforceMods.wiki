@@ -16,7 +16,7 @@ Settings files go in your mod's settings folder, `modEntry.ConfigPath`, which [S
 
 Make a class that inherits from `JsonModSettings`, and its public fields and properties become your settings. Put `[JsonIgnore]` on one if you want to leave it out.
 
-Load it with `JsonModSettings.Load<T>(modEntry)` in your mod's `Load`. If there isn't a file you get the defaults. If the file can't be read, it logs `Can't read` with the path and the exception, copies the file to `Settings.json.bak` and returns the defaults. A setting whose value can't be converted to its type gets its default and the others still load, with a `Can't read setting` warning in the log and a copy of the file in `Settings.json.bak`. If an item in a list, set or dictionary can't be converted, it's left out and the collection loads its other items, with the same warning and copy of the file.
+Load it with `JsonModSettings.Load<T>(modEntry)` in your mod's `Load`. If there isn't a file you get the defaults. If the file or a value in it can't be read, it logs a `Can't read` line and copies the file to `Settings.json.bak`, and what it couldn't read gets its default or is left out of its list, set or dictionary.
 
 A list, set or dictionary in the file replaces the items your class gives it by default, and a collection the file doesn't have keeps its default items. A player's file holds a collection the way your mod saved it, so an item you add to a default in a later version goes in [`MigrateJson`](#changing-your-settings-between-versions).
 
