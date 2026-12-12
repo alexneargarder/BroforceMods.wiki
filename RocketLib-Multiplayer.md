@@ -12,7 +12,7 @@ Every game that runs the call has to find that type from its name, including the
 
 # Private RPC Methods on a Parent Class
 
-Before running an RPC, the game checks the method for `[AllowedRPC]`, looking it up on the target object's actual class. That lookup can't see a `private` method declared on a parent class, so the call gets refused, and the game writes `Method <namespace>.<class>.<method> does not exist.` to Unity's player log rather than the UMM log ([Debugging and Logs](Debugging-and-Logs) has where to find it). RocketLib's lookup also goes through the parent classes.
+Before running an RPC, the game checks the method for `[AllowedRPC]`, looking it up on the target object's actual class. That lookup can't see a `private` method declared on a parent class, so the call gets refused, and the game writes `Method <namespace>.<class>.<method> does not exist.` to Unity's log rather than the UMM log. [The player log and crash reports](Debugging-and-Logs#the-player-log-and-crash-reports) says where to find that line on each version. RocketLib's lookup also goes through the parent classes.
 
 Here `SetChargeRPC` is private to `ChargeBroBase`, and the RPC targets a `ChargeBro`:
 

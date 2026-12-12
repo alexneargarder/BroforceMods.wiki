@@ -173,14 +173,9 @@ See [When two mods patch the same method](Patching-Functions-Using-Harmony#when-
 
 ### How do I find the logs?
 
-The UMM log is `Core\Log.txt` in your profile's `UMM` folder. UMM clears it every time the game starts, so copy it before you start the game again. You can also see it in-game on the Logs tab of the UMM window (Ctrl+F10), or print it in a terminal with `bt log`.
+The UMM log is `Core\Log.txt` in your profile's `UMM` folder. UMM clears it every time the game starts, so copy it before you start the game again. You can also see it in-game on the Logs tab of the UMM window (Ctrl+F10), or print it in a terminal with `bt log`. There's more about it in [The UMM log](Debugging-and-Logs#the-umm-log).
 
-Unity's player log has crashes, exceptions that nothing caught (with their stack trace), and `Debug.Log` output. It's here:
-
-- **Windows:** `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt`
-- **Linux, native version:** `~/.config/unity3d/Free Lives/Broforce/Player.log`
-
-The Proton path is in [The player log](Debugging-and-Logs#the-player-log), and there's more on the UMM log in [The UMM log](Debugging-and-Logs#the-umm-log).
+Unity's player log has crashes, exceptions that nothing caught (with their stack trace), and `Debug.Log` output. [The player log and crash reports](Debugging-and-Logs#the-player-log-and-crash-reports) says which versions write it and where, and where the crash reports are.
 
 <br>
 
@@ -194,7 +189,7 @@ Main.mod.Logger.Warning("No enemies left to target");
 Main.mod.Logger.Error("Couldn't load the sprite");
 ```
 
-`Debug.Log` only goes to the player log. `Logger.LogException(ex)` leaves out the stack trace, so log `ex.ToString()` instead ([Getting the stack trace into the UMM log](Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log)). For custom bros, use BroMaker's `BMLogger` ([Debugging](https://github.com/Broforce-Modding/Bro-Maker/wiki/Debugging) on the Bro-Maker wiki).
+UMM doesn't log `Debug.Log` output. [The player log and crash reports](Debugging-and-Logs#the-player-log-and-crash-reports) says where you can still find it on each version. `Logger.LogException(ex)` leaves out the stack trace, so log `ex.ToString()` instead ([Getting the stack trace into the UMM log](Debugging-and-Logs#getting-the-stack-trace-into-the-umm-log)). For custom bros, use BroMaker's `BMLogger` ([Debugging](https://github.com/Broforce-Modding/Bro-Maker/wiki/Debugging) on the Bro-Maker wiki).
 
 See [Logging from your mod](Debugging-and-Logs#logging-from-your-mod).
 

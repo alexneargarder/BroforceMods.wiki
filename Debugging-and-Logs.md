@@ -1,6 +1,6 @@
 > Parts of this page describe Unity Inspector Mod 1.0.0, which isn't released yet.
 
-When a mod isn't working there are two logs you can check, Unity Mod Manager's log and Unity's player log. Most mod problems show up in the UMM log. The player log is for crashes, and for anything the UMM log doesn't explain.
+When a mod isn't working, check Unity Mod Manager's log first, since most mod problems show up there. The native Linux version of the game also writes Unity's player log, which is for crashes and anything the UMM log doesn't explain. Steam's Windows version doesn't write one, but it leaves a crash report when it crashes.
 
 # The UMM log
 
@@ -14,7 +14,7 @@ If you have [`bt`](Using-the-broforce-tools-Script#bt-log) installed, `bt log` p
 
 While the game is running, UMM adds new lines to the file about twice a second. That timer counts game time, so at half speed it's about once a second. While the game is paused with [Runtime Unity Editor](#runtime-unity-editor)'s `||` button, the file doesn't update until 100 new lines have built up or the game closes, but the Logs tab still shows them. If you open it in an editor that reloads files when they change, like Visual Studio Code, you can watch it update live.
 
-UMM only writes the file once the main menu has loaded. So if the game crashes during startup the file can be missing or empty, and a crash later on can cut off the last lines. Check the player log in either of those cases.
+UMM only writes the file once the main menu has loaded. So if the game crashes during startup the file can be missing or empty, and a crash later on can cut off the last lines. In either of those cases, check [the player log or the crash report](#the-player-log-and-crash-reports).
 
 ## Reading the UMM log
 
@@ -40,23 +40,24 @@ These are some of the load errors you can get, for a mod whose `Id` is `My Mod`:
 
 They come from the mod's `Info.json` or its entry method. You can read more about both on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page.
 
-# The player log
+# The player log and crash reports
 
-Unity writes the player log. It's located here, depending on your OS and which version of the game you're running:
+The native Linux version of the game writes Unity's player log to `~/.config/unity3d/Free Lives/Broforce/Player.log`. The **Open Unity log** button in UMM's Logs tab opens this file too. Unity starts it fresh each time the game launches.
 
-| Platform | Path |
+The player log has Unity's own messages and errors, anything logged with Unity's `Debug.Log`, and any exception that nothing caught, along with its stack trace. If the game crashes, the crash is at the end of the file. It also has a copy of each line from the UMM log. You'll want to check it when the game crashes or closes, when the UMM log is missing, or when the UMM log doesn't have anything about the problem.
+
+Steam's Windows version doesn't write a player log, on Windows or through Proton, so Unity's messages, `Debug.Log` output and exceptions that nothing caught aren't written to any file. Log through [your mod's logger](#logging-from-your-mod) and catch exceptions yourself to get [their stack trace into the UMM log](#getting-the-stack-trace-into-the-umm-log).
+
+You can still get all three into the UMM log by installing [Utility Mod](https://thunderstore.io/c/broforce/p/AlexN/Utility_Mod/) and turning on its "Capture Unity Logs" option (off by default). It copies `Debug.Log` output along with Unity's own messages, warnings, errors and exceptions, and each error and exception gets the stack trace Unity gives for it.
+
+When Steam's Windows version crashes, it leaves `error.log` and `crash.dmp` in a `Crash_<start time>` folder inside its `Crashes` folder:
+
+| Platform | Crashes folder |
 | --- | --- |
-| Windows | `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt` |
-| Linux, native version | `~/.config/unity3d/Free Lives/Broforce/Player.log` |
-| Linux, Windows version through Proton | `steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt` in the Steam library Broforce is installed in |
+| Windows | `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\Crashes\` |
+| Linux, Windows version through Proton | `steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/Crashes/` in the Steam library Broforce is installed in |
 
 With Proton it's the Windows path, just inside Broforce's Proton prefix. The default Steam library is `~/.local/share/Steam/`.
-
-The **Open Unity log** button in UMM's Logs tab opens this file too. Unity starts it fresh each time the game launches.
-
-The player log has Unity's own messages and errors, anything logged with Unity's `Debug.Log`, and any exception that nothing caught, along with its stack trace. If the game crashes, the crash is at the end of the file. With the native Linux version it also has a copy of each line from the UMM log. If you have [Utility Mod](https://thunderstore.io/c/broforce/p/AlexN/Utility_Mod/) installed, its "Capture Unity Logs" option (off by default) also copies Unity's log messages, warnings and errors into the UMM log.
-
-You'll want to check it when the game crashes or closes, when the UMM log is missing, or when the UMM log doesn't have anything about the problem.
 
 # Logging from your mod
 
@@ -76,7 +77,7 @@ Those show up in the UMM log like this, for a mod whose `Id` is `My Mod`:
 [My Mod] [Error] Couldn't load the sprite
 ```
 
-Unity's `Debug.Log` only goes to the player log, not the UMM log, so use your mod's logger instead.
+UMM doesn't log Unity's `Debug.Log` output, so use your mod's logger instead. [The player log and crash reports](#the-player-log-and-crash-reports) says where you can still find it on each version.
 
 If you're making a custom bro, BroMaker has its own `BMLogger`, which is covered on the [Bro-Maker wiki's Debugging page](https://github.com/Broforce-Modding/Bro-Maker/wiki/Debugging).
 
@@ -94,7 +95,7 @@ If an exception is thrown inside one of your UMM callbacks, like `OnUpdate` or `
 [My Mod] [Exception] OnUpdate: NullReferenceException - Object reference not set to an instance of an object
 ```
 
-UMM doesn't catch exceptions thrown inside Harmony patches, so they go to the player log with their stack trace instead of the UMM log. And if your entry method throws, the UMM log shows the `Error trying to call` line from above and your mod doesn't load.
+UMM doesn't catch exceptions thrown inside Harmony patches, so it doesn't log them. [The player log and crash reports](#the-player-log-and-crash-reports) says where you can still find them, with their stack trace, on each version. And if your entry method throws, the UMM log shows the `Error trying to call` line from above and your mod doesn't load.
 
 To get the whole stack trace into the UMM log, catch the exception yourself and log `ex.ToString()`:
 
@@ -137,7 +138,7 @@ Parameter types use their .NET names, so `Int32` is `int` and `Single` is `float
 
 There aren't any line numbers. Each line ends with `[0x00000] in <filename unknown>:0`, so the method name is all you have to go by. If it's a long method, you can add some log lines to it to narrow down where it's failing.
 
-When a stack trace in the player log goes through a game method you've patched, the patched method shows up as a `(wrapper dynamic-method)` line. For example, with one patch on `Player.GetInput` you'd see this:
+When a stack trace goes through a game method you've patched, the patched method shows up as a `(wrapper dynamic-method)` line. For example, with one patch on `Player.GetInput` you'd see this:
 
 ```
 at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Player.GetInput_Patch1 (...)
@@ -170,7 +171,8 @@ Once you know which mod it is, check its Thunderstore page for who made it or a 
 You can ask for help in the `bf-mods` channel on the [Free Lives Discord](https://discord.gg/freelives). It helps to send:
 
 - The UMM log (`Log.txt`) from the run that had the problem. It gets cleared when the game starts, so copy it before you start the game again.
-- The player log as well if the game crashed or closed, or if the UMM log doesn't show anything.
+- On the native Linux version, the player log as well if the game crashed or closed, or if the UMM log doesn't show anything.
+- On Steam's Windows version, `error.log` and `crash.dmp` from the crash's folder if the game crashed.
 - Your mod list. In r2modman, click **Export profile** and then **Export to code**, which gives you a code someone else can import to get the same mods.
 - What you did and what happened.
 - If it's your own mod, the code for the method the stack trace points to.

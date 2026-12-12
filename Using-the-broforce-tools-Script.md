@@ -269,7 +269,7 @@ bt log --tail 50
 bt log --mod "My Mod" -f
 ```
 
-`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from your props files, or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. It also prints where Unity's player log is, on stderr, so piping the output only gets the UMM log. On WSL that's the Windows game's player log.
+`bt log` prints Unity Mod Manager's `Log.txt`. It reads `Core/Log.txt` in the folder your `BroforcePath` points to, read from your props files, or in the profile you pass with `--profile`. If your `BroforcePath` is the game folder, with Unity Mod Manager installed there by its own installer, `bt log` reads `Log.txt` in `Broforce_beta_Data/Managed/UnityModManager` instead (`Broforce_Data` for the native Linux game). If no props file sets `BroforcePath` it reads the Default profile's log. On Windows and WSL it also prints where Steam's Windows version leaves its crash reports, and on Linux where the native version's player log and the Proton crash reports are. That goes to stderr, so piping the output only gets the UMM log.
 
 * `--tail N`: print only the last N lines
 * `--mod ID`: print only the lines the mod with this UMM `Id` logged, with the stack traces under them
