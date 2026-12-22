@@ -1,8 +1,8 @@
-Every C# mod and bro project that [bt create](Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself. A `json-bro` project has no `.csproj`, so it isn't built at all. To try one in the game, copy its folder into the `BroMaker_Storage` folder next to your `Mods` folder.
+Every C# mod, bro and ability project that [bt create](Using-the-broforce-tools-Script#bt-create) makes imports `Scripts/BroforceModBuild.targets` from its repo. With it, building a project also installs it into your game, so you never have to copy the DLL into the mods folder yourself. A `json-bro` project has no `.csproj`, so it isn't built at all. To try one in the game, copy its folder into the `BroMaker_Storage` folder next to your `Mods` folder.
 
 # Overview
 
-When you [build a project](#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro. It can also [start the game](#build-options) once it's installed, with your r2modman profile's mods if you use r2modman.
+When you [build a project](#what-a-build-does), the build compiles it, closes Broforce if it's running, and installs it into `Mods/<Name>/` if it's a mod or `BroMaker_Storage/<Name>/` if it's a bro or ability. It can also [start the game](#build-options) once it's installed, with your r2modman profile's mods if you use r2modman.
 
 The one file you set up is [LocalBroforcePath.props](#localbroforcepathprops), which tells the build where your game is. [bt init-repo](Using-the-broforce-tools-Script#bt-init-repo) writes it for you.
 
@@ -15,7 +15,7 @@ When you build a project, these steps run in order:
 1. The project compiles. If that fails, nothing else happens.
 2. On Windows, the build closes Broforce if it's running.
 3. The DLL is copied into the project's `_ModContent` folder.
-4. Everything in `_ModContent` is installed into the game. A project whose `_ModContent` has an `Info.json` is a mod and goes in `<BroforcePath>/Mods/<Name>/`. One with a `.mod.json` is a bro and goes in `<BroforcePath>/BroMaker_Storage/<Name>/`.
+4. Everything in `_ModContent` is installed into the game. A project whose `_ModContent` has an `Info.json` is a mod and goes in `<BroforcePath>/Mods/<Name>/`. One with a `.mod.json`, a bro or an ability, goes in `<BroforcePath>/BroMaker_Storage/<Name>/`.
 5. On Linux, the build closes Broforce if it's running.
 6. If you've turned on `LaunchBroforceOnBuild`, the build starts Broforce through Steam. If `BroforcePath` is in an r2modman profile, the game starts with that profile's mods, the same as it does from r2modman's Start modded button.
 
@@ -27,7 +27,7 @@ On Linux the build goes by Broforce's Steam launch options when it launches a pr
 
 When the build installs over an earlier build, it removes the files the earlier build installed that aren't in `_ModContent` any more. Files it didn't install, like a settings file your mod saves in its folder, are left alone.
 
-The same mod or bro can also be installed in another folder. For a mod that means another folder in `Mods` with the same `Id` in its `Info.json`. UMM only loads the first of those it reads and skips the other with `Id '<Id>' already uses another mod.` in the log, so the game might be running the Thunderstore copy instead of your build. For a bro it means another folder in `BroMaker_Storage` with the same `.mod.json` file name, and BroMaker loads both of them. The build removes that folder when the build system installed it. Otherwise it leaves it and warns `BRO0014`. You'll see that warning if the Thunderstore release of your mod is also installed through r2modman. Uninstall it in r2modman while you work on the mod.
+The same mod, bro or ability can also be installed in another folder. For a mod that means another folder in `Mods` with the same `Id` in its `Info.json`. UMM only loads the first of those it reads and skips the other with `Id '<Id>' already uses another mod.` in the log, so the game might be running the Thunderstore copy instead of your build. For a bro or ability it means another folder in `BroMaker_Storage` with the same `.mod.json` file name, and BroMaker loads both of them. The build removes that folder when the build system installed it. Otherwise it leaves it and warns `BRO0014`. You'll see that warning if the Thunderstore release of your mod is also installed through r2modman. Uninstall it in r2modman while you work on the mod.
 
 When a project references RocketLib or BroMakerLib and the build can't find the DLL, you get warning `BRO0002` or `BRO0001`, and `BRO0003` when `LibPath` doesn't exist. The compile usually fails after them with missing references, so fix the path the warning names first. If the build installs your project but can't launch a profile, it warns `BRO0016` and the build still succeeds. The message says what to fix, which is usually setting `SteamPath`, `BroforceGamePath` or Broforce's launch options in Steam.
 

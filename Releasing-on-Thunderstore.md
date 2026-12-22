@@ -173,7 +173,7 @@ Add your changes under a new heading at the top of the project's `Changelog.md`,
 ## v1.0.1 (unreleased)
 ```
 
-`bt package` uses the highest version among `Changelog.md`, `manifest.json` and the project's `Info.json` (or a bro's `.mod.json`). It writes that version into `manifest.json` and `Info.json` (or `.mod.json`) and removes `(unreleased)` from the changelog. The previous zip gets moved into a `Previous Versions` folder.
+`bt package` uses the highest version among `Changelog.md`, `manifest.json` and the project's `Info.json` (or a bro's or ability's `.mod.json`). It writes that version into `manifest.json` and `Info.json` (or `.mod.json`) and removes `(unreleased)` from the changelog. The previous zip gets moved into a `Previous Versions` folder.
 
 ## Dependency updates
 

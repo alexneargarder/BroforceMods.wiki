@@ -206,17 +206,18 @@ bt create
 bt create -t mod -n "My Mod" -a "YourName"
 bt create -t mod -n "My Mod" -a "YourName" -r
 bt create -t bro -n "My Bro" -a "YourName" -o BroforceMods
+bt create -t ability -n "My Ability" -a "YourName"
 bt create -t wardrobe -n "My Outfit" -a "YourName"
 bt create -t json-bro -n "My JSON Bro" -a "YourName"
 ```
 
 Run it with no options and it asks for everything. These are the options:
 
-* `-t, --type`: `mod`, `bro`, `wardrobe` or `json-bro`
+* `-t, --type`: `mod`, `bro`, `ability`, `wardrobe` or `json-bro`
 * `-n, --name`: the project name. It can have letters, digits, spaces, `.`, `_` and `-`
 * `-a, --author`: the author name. Defaults to `defaults.namespace`
 * `-o, --output-repo`: the repo to create it in, as a name under `repos_parent` or a path. Defaults to the repo you're in
-* `-r, --with-rocketlib`: add a RocketLib reference. Only `mod` and `bro` have code, so the other types ignore it
+* `-r, --with-rocketlib`: add a RocketLib reference. Only `mod`, `bro` and `ability` have code, so the other types ignore it
 * `--no-thunderstore`: don't offer to set up Thunderstore metadata
 * `-y, --non-interactive`: don't ask anything. A value you didn't pass comes from your config or makes the command fail
 * `--game-path PATH`: the `BroforcePath` to write when the repo is new to the build system
@@ -228,30 +229,33 @@ These are the project types:
 | --- | --- | --- | --- |
 | `mod` | Unity Mod Manager mod with a `Main.cs` and an `Info.json` | Yes | `UMM/Mods` |
 | `bro` | BroMaker bro in C#, with placeholder sprites | Yes | `UMM/BroMaker_Storage` |
+| `ability` | BroMaker special, melee or passive in C#, starting with one example special | Yes | `UMM/BroMaker_Storage` |
 | `wardrobe` | DresserMod outfit, a `.fa.json` and a `placeholder.png` | No | `UMM/DM_Wardrobes` |
 | `json-bro` | BroMaker bro defined in JSON, with placeholder sprites | No | `UMM/BroMaker_Storage` |
 
-A `mod` or `bro` goes in `<repo>/<Name>/`, with the solution there and the project in `<Name>/<Name>/`. Its `_ModContent` folder holds the files that get installed into the game. A `wardrobe` or `json-bro` has no code, so its files go straight in `<repo>/<Name>/`. Their JSON files are named after the project name with spaces and other characters C# names can't have taken out, so a JSON bro called `My JSON Bro` gets `MyJSONBro.json` and `MyJSONBro.mod.json`.
+A `mod`, `bro` or `ability` goes in `<repo>/<Name>/`, with the solution there and the project in `<Name>/<Name>/`. Its `_ModContent` folder holds the files that get installed into the game. A `wardrobe` or `json-bro` has no code, so its files go straight in `<repo>/<Name>/`. Their JSON files are named after the project name with spaces and other characters C# names can't have taken out, so a JSON bro called `My JSON Bro` gets `MyJSONBro.json` and `MyJSONBro.mod.json`.
 
 Every type also gets a `Changelog.md` in `Releases/<Name>/` (or `Release/<Name>/` if the repo only has a `Release` folder). That's the project's release folder, where the Thunderstore files go.
 
-When you create a `mod` or `bro` in a repo without `Scripts/BroforceModBuild.targets`, `bt create` writes the same files [bt init-repo](#bt-init-repo) does, each only if it's missing, `LibPath` included. It only writes `LocalBroforcePath.props` when it has a path to put in it, from `--game-path` or r2modman's Default profile, and it doesn't ask. When it can't, the next steps tell you to run `bt init-repo` with `--game-path`. It also doesn't register the repo, it prints the `bt config add-repo` command for that instead. In a repo that's already set up, `--game-path` isn't used, and bt warns you about any shared build file that differs from its copy.
+When you create a `mod`, `bro` or `ability` in a repo without `Scripts/BroforceModBuild.targets`, `bt create` writes the same files [bt init-repo](#bt-init-repo) does, each only if it's missing, `LibPath` included. It only writes `LocalBroforcePath.props` when it has a path to put in it, from `--game-path` or r2modman's Default profile, and it doesn't ask. When it can't, the next steps tell you to run `bt init-repo` with `--game-path`. It also doesn't register the repo, it prints the `bt config add-repo` command for that instead. In a repo that's already set up, `--game-path` isn't used, and bt warns you about any shared build file that differs from its copy.
 
 For every type, `bt create` also writes the same `LICENSE` as bt init-repo when the repo doesn't have a license file or commits by anyone else, even in a repo that's already set up, unless you pass `--no-license`.
 
 Unless you pass `--no-thunderstore` or `-y`, it asks whether to set up the Thunderstore files now. Saying yes runs [bt init-thunderstore](#bt-init-thunderstore) on the new project.
 
-For a `mod` or `bro`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it, or to enable it in r2modman if its package is disabled there. A `json-bro` has no minimum: its next steps say to install BroMakerLib only when it isn't installed, or to enable it when its package is disabled.
+For a `mod`, `bro` or `ability`, it checks the installed version of each library the new project references (RocketLib only with `-r`) against the minimum the template builds against. When one is older, it warns with the version, the DLL's path and the minimum. When one is older or isn't installed, the next steps say which library and version to install, with the `bt install` command for it, or to enable it in r2modman if its package is disabled there. A `json-bro` has no minimum: its next steps say to install BroMakerLib only when it isn't installed, or to enable it when its package is disabled.
 
-At the end it prints the next steps for that type, such as installing a library that's missing or too old, the command that builds it on your OS, and `bt init-thunderstore` if you didn't set up the Thunderstore files. For a `json-bro` it tells you there's nothing to build.
+At the end it prints the next steps for that type, such as installing a library that's missing or too old, the command that builds it on your OS, and `bt init-thunderstore` if you didn't set up the Thunderstore files. For a `json-bro` it tells you there's nothing to build, and for an `ability` it shows the line a JSON bro on a vanilla `characterPreset` needs to use it.
 
 ## Custom bro projects
 
 `bt create -t bro` makes a bro in C#, built against BroMakerLib. `bt create -t json-bro` makes a bro defined only in JSON, with nothing to build. You write the JSON file as the Bro-Maker wiki's [Creating a Bro Via a JSON File](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-a-Bro-Via-a-JSON-File) page describes. In the folder your mods install into, a C# bro installs into `BroMaker_Storage/<Name>/` when you build it. A JSON bro installed from its Thunderstore package lands in `BroMaker_Storage/<Namespace>-<PackageName>/<Name>/`, because the package manager puts the package's files in a folder named after the package.
 
-A C# bro needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Broforce-Modding/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](The-Build-System#makefile-wrapper) for a repo that builds one solution.
+A C# bro or ability needs BroMakerLib 2.7.0 or later in your profile before it builds. How the build finds it, and how to point it at a BroMakerLib you built yourself, is under [RocketLibPath and BroMakerLibPath](The-Build-System#rocketlibpath-and-bromakerlibpath). [Bro-Maker's Makefile](https://github.com/Broforce-Modding/Bro-Maker/blob/main/Makefile) is a working example of a [Makefile wrapper](The-Build-System#makefile-wrapper) for a repo that builds one solution.
 
 A new JSON bro starts with the template's placeholder sprites (`sprite.png`, `gunSprite.png`, `special.png`, `avatar.png` and `cutscene.png`). Replace them with your own and edit the bro's `.json` before you package it. `bt package` warns while the sprites are unchanged.
+
+`bt create -t ability` makes a project for a special, melee or passive that bros can use, written in C# and built against BroMakerLib. It starts with one example special, registered under the project's name, with a field a bro's JSON can set and a sound it loads from its own folder. Its mod file lists the DLL and no bros, and it installs into `BroMaker_Storage/<Name>/` like a C# bro. A JSON bro whose `characterPreset` is a vanilla bro, in any mod, uses a special by naming it in its JSON, as `"special": { "preset": "<Name>" }`. The Bro-Maker wiki's [Creating Custom Abilities](https://github.com/Broforce-Modding/Bro-Maker/wiki/Creating-Custom-Abilities) page covers writing abilities and which bros can use them.
 
 Packaging works the same as for a mod, with the BroMaker rules [bt package](#bt-package) lists. The [Bro-Maker wiki](https://github.com/Broforce-Modding/Bro-Maker/wiki) covers making the bro itself.
 
@@ -341,7 +345,7 @@ bt package "My Mod" --check
 bt package --check --all-repos
 ```
 
-`bt package` makes the zip you upload to Thunderstore. For a `mod` or `bro`, build it first, since the zip takes the DLL from `_ModContent`.
+`bt package` makes the zip you upload to Thunderstore. For a `mod`, `bro` or `ability`, build it first, since the zip takes the DLL from `_ModContent`.
 
 The version is the highest of these three:
 
