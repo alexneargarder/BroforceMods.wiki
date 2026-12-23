@@ -44,7 +44,7 @@ List RocketLib in both `Requirements` and `LoadAfter` in your mod's `Info.json`.
 }
 ```
 
-The general rules for these fields are on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page, which also has a [complete `Info.json` for a mod that uses RocketLib](Unity-Mod-Manager-Reference#example).
+A mod made with [bt create](Using-the-broforce-tools-Script#bt-create) and `-r` already has both. The general rules for these fields are on the [Unity Mod Manager Reference](Unity-Mod-Manager-Reference) page, which also has a [complete `Info.json` for a mod that uses RocketLib](Unity-Mod-Manager-Reference#example).
 
 # What RocketLib fixes for players
 

@@ -253,7 +253,7 @@ See [Rejected uploads](Releasing-on-Thunderstore#rejected-uploads).
 
 ### How do I use RocketLib in my mod?
 
-Add a reference to RocketLib in your `.csproj`, which `bt create` does for you when you pass `--with-rocketlib` (`-r`). Then install RocketLib through r2modman in the profile you test with, and list it in `Requirements` and `LoadAfter` in your `Info.json`, since bt doesn't write those.
+Add a reference to RocketLib in your `.csproj`, which `bt create` does for you when you pass `--with-rocketlib` (`-r`). Then install RocketLib through r2modman in the profile you test with. List RocketLib in `Requirements` and `LoadAfter` in your `Info.json` too, if [bt create](Using-the-broforce-tools-Script#bt-create) didn't do it for you.
 
 See [Adding RocketLib to a project](RocketLib#adding-rocketlib-to-a-project) and [Info.json](RocketLib#infojson).
 

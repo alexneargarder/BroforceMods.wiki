@@ -106,7 +106,7 @@ The `[Exception]` line only has the type and message of the outer exception, whi
 
 Without `Requirements` or `LoadAfter`, UMM has nothing to order mods by, so a mod that uses RocketLib can end up loading before RocketLib.
 
-[broforce-tools](Using-the-broforce-tools-Script) (`bt`) never writes `Requirements` or `LoadAfter`. The `Info.json` that `bt create` makes has neither, even when it adds a RocketLib reference to the project. You'll need to add them by hand for RocketLib, BroMakerLib (Id `BroMaker`), or any other mod your code calls.
+Add them by hand for BroMakerLib (Id `BroMaker`) and any other mod your code calls. For RocketLib, [bt create](Using-the-broforce-tools-Script#bt-create) can write them for you.
 
 The dependencies you set on your package when [releasing on Thunderstore](Releasing-on-Thunderstore) are separate. They make r2modman download [RocketLib](https://thunderstore.io/c/broforce/p/RocketLib/RocketLib/), but UMM never reads them, so they don't change load order.
 

@@ -66,7 +66,7 @@ To check it before you upload, paste your README into Thunderstore's [Markdown P
 
 `bt init-thunderstore` creates `manifest.json`, `README.md`, a placeholder `icon.png`, and a `Changelog.md` if the project doesn't have one yet. These go in the project's folder inside the repo's `Releases` folder. If you set up Thunderstore metadata when you ran `bt create`, these files already exist.
 
-The manifest starts at version `1.0.0` with `UMM-UMM` as a dependency. RocketLib or BroMaker get added too if the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro, which has no `.csproj`. Each one is set to the latest version on Thunderstore.
+The manifest starts at version `1.0.0` with `UMM-UMM` as a dependency. RocketLib or BroMaker get added too if the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro, which has no `.csproj`. Each one is set to the latest version on Thunderstore. `bt init-thunderstore` leaves out a library that counts as optional, as [bt package](Using-the-broforce-tools-Script#bt-package) describes.
 
 Use your Thunderstore team name as the namespace you give `bt`. It goes in the manifest's `author` field and in the zip's file name. On Thunderstore, the namespace comes from the team you upload under.
 
@@ -179,6 +179,6 @@ Add your changes under a new heading at the top of the project's `Changelog.md`,
 
 When a RocketLib or BroMaker update breaks your mod, update the library in your r2modman profile, [rebuild against it](The-Build-System#rocketlibpath-and-bromakerlibpath), fix what broke, and test. For UMM, the build compiles against the `UnityModManager.dll` in [LibPath](The-Build-System#libpath), so after a UMM update you'd replace that copy.
 
-`bt package` asks whether you want to raise outdated dependency strings to the latest versions on Thunderstore. It raises one on its own when your DLL was built against a newer version than the manifest names, as long as that version is on Thunderstore. If it isn't published yet, bt only warns and leaves the dependency as it is.
+`bt package` asks whether you want to raise outdated dependency strings to the latest versions on Thunderstore. It also raises a dependency to the version your DLL was built against, as the [bt package](Using-the-broforce-tools-Script#bt-package) section describes.
 
 Since r2modman leaves a player's installed library as it is, raise the minimum in `Requirements` too when your update needs the newer library, and say in the changelog that players need to update it.

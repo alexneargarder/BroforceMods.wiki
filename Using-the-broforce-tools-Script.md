@@ -217,7 +217,7 @@ Run it with no options and it asks for everything. These are the options:
 * `-n, --name`: the project name. It can have letters, digits, spaces, `.`, `_` and `-`
 * `-a, --author`: the author name. Defaults to `defaults.namespace`
 * `-o, --output-repo`: the repo to create it in, as a name under `repos_parent` or a path. Defaults to the repo you're in
-* `-r, --with-rocketlib`: add a RocketLib reference. Only `mod`, `bro` and `ability` have code, so the other types ignore it
+* `-r, --with-rocketlib`: add a RocketLib reference. For a `mod` it also lists RocketLib in `Requirements` and `LoadAfter` in `Info.json`. Only `mod`, `bro` and `ability` have code, so the other types ignore it
 * `--no-thunderstore`: don't offer to set up Thunderstore metadata
 * `-y, --non-interactive`: don't ask anything. A value you didn't pass comes from your config or makes the command fail
 * `--game-path PATH`: the `BroforcePath` to write when the repo is new to the build system
@@ -301,7 +301,7 @@ bt init-thunderstore "My Mod" -y -n YourName -d "What the mod does" -w https://g
 * `icon.png`, a placeholder you need to replace with [your own icon](Releasing-on-Thunderstore#icon)
 * `Changelog.md`, if the project doesn't have one
 
-Every project depends on UMM. bt adds RocketLib and BroMaker when the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro. The versions are the latest ones on Thunderstore.
+Every project depends on UMM. bt adds RocketLib and BroMaker when the project's `.csproj` references them, DresserMod for a wardrobe, and BroMaker for a JSON bro. It leaves out a library that counts as optional, as [bt package](#bt-package) describes, and prints a note. The versions are the latest ones on Thunderstore.
 
 * `-n, --namespace`: your Thunderstore namespace. Defaults to `defaults.namespace`
 * `-p, --package-name`: the package name. Defaults to the project name with spaces turned into `_` and any other character that isn't a letter, digit or `_` removed, so `My-Mod.v2` becomes `MyModv2`
@@ -360,6 +360,7 @@ The checks that fail the command, before anything is written, are:
 * `icon.png` isn't a 256x256 PNG
 * `manifest.json` breaks Thunderstore's rules: a package name with characters other than letters, digits and `_`, a description over 250 characters, or a dependency that isn't `Namespace-Name-x.y.z`
 * `manifest.json` has no author, when you run with `-y` or `--check`. In an interactive run bt offers to set one instead, and if you say no it packages with `Unknown` as the author
+* a zip for this version already exists in the release folder, when you run with `-y` or `--check` and without `--overwrite`
 * `README.md` isn't UTF-8
 * `website_url` isn't empty and isn't an `http`, `https`, `mailto` or `ipfs` URL
 * the project's DLL isn't in `_ModContent`
@@ -376,7 +377,9 @@ These only print a warning:
 * the DLL in `_ModContent` is older than your build output or your source files
 * `manifest.json` pins RocketLib, BroMaker, UMM or DresserMod at a version newer than the latest on Thunderstore. Thunderstore refuses the upload until that version is published, so run [`bt deps --refresh`](#bt-deps) if it just came out
 
-bt also checks the dependencies in `manifest.json`. It offers to update any that are behind the latest version, and to add ones the project needs that are missing. When the DLL was built against a newer RocketLib or BroMakerLib than the manifest asks for, it raises that dependency to match, as long as that version is published on Thunderstore. If it isn't, bt warns and leaves the dependency as it is. If that version came out in the last 24 hours, run [`bt deps --refresh`](#bt-deps) first so bt sees it. This raise happens even with `--no-update-deps`.
+bt also checks the dependencies in `manifest.json`, and offers to update outdated ones and add missing ones. If you built your DLL against a newer RocketLib or BroMakerLib than `manifest.json` lists, bt raises that dependency to match. If that version isn't on Thunderstore yet, wait for its release before you upload, or build against the published version and package again.
+
+A library that your mod's `Info.json` lists in `LoadAfter` and not in `Requirements` counts as optional, so bt doesn't add it to the dependencies.
 
 The zip is `<Namespace>-<PackageName>-<Version>.zip` in the release folder. Older zips there get moved into a `Previous Versions` folder. Inside the zip, the files from `_ModContent` (or the project folder for a wardrobe or JSON bro) are under `UMM/Mods/<Name>/`, `UMM/BroMaker_Storage/<Name>/` or `UMM/DM_Wardrobes/<Name>/`, depending on the type. `<Name>` is the project name, or `InstallFolderName` if the `.csproj` sets it. If you set `release_dir` in your config, the zip is copied there too, replacing the package's older zips there. Last, bt removes `(unreleased)` from the header in `Changelog.md`.
 
@@ -427,7 +430,7 @@ bt deps
 bt deps --refresh
 ```
 
-`bt deps` prints the latest Thunderstore versions of UMM, RocketLib, BroMaker and DresserMod. These are the versions bt puts in `manifest.json`. bt keeps them for 24 hours, and if it can't reach Thunderstore it uses the last versions it got. `-r, --refresh` fetches them now. `bt --clear-cache` deletes the saved versions, so commands that need them fail until bt reaches Thunderstore again.
+`bt deps` prints the latest Thunderstore versions of UMM, RocketLib, BroMaker and DresserMod. bt puts these versions in `manifest.json`, except when your DLL was built against a newer RocketLib or BroMakerLib, as [bt package](#bt-package) describes. bt keeps them for 24 hours, and if it can't reach Thunderstore it uses the last versions it got. `-r, --refresh` fetches them now. `bt --clear-cache` deletes the saved versions, so commands that need them fail until bt reaches Thunderstore again.
 
 # Scripting with bt
 
